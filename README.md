@@ -1,0 +1,229 @@
+# WorldReset
+
+WorldReset is a chronological-replay environment for forecasting agents. At a simulated time `t`
+it serves only what was publicly knowable at `t` from heterogeneous historical Sources (news,
+statistical releases with revisions, expert surveys, filings, reference pages, discussions,
+market data, advisories and images). Agents and their harnesses live outside it and use it through
+an HTTP API with thin MCP, Python and CLI clients.
+
+One rule governs everything: a Record is visible only when `available_at <= As-of time`, where
+`available_at` is the evidence-backed moment its information became public. Future Records must not
+change anything an earlier query can observe: results, counts, rankings, snippets or errors.
+Read [CONTEXT.md](CONTEXT.md) before writing code; it defines these terms and the synonyms to avoid.
+
+## Status
+
+| Built | Not built yet |
+|---|---|
+| Typed Records, Lance storage in month segments, atomic Published head | Episodes (Clock, Budget, Forecast state) |
+| Source Adapters on small bounded samples (see Sources) | Question / Forecast / Resolution / Score |
+| Time-gated HTTP, Python, MCP and CLI reads | News qrels labelled and its Retriever gates run on real vectors; scale qualification |
+| Research Tools for agents: `sources`, `search` (exact visible-set BM25; a BM25 + dense hybrid for news by configuration), `read` | Historical backfill beyond the samples, rolling ingestion |
+| Retrieval evaluation: qrels, nDCG@10 / recall@50, future-only invariance and latency gates | Persistent deployment, CI, backup |
+
+## Quick start
+
+Python 3.11+ and [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv sync --dev
+uv run pytest -q
+uv run ruff check src scripts tests
+```
+
+The tests need no download or network: they build synthetic Raw captures, and
+`tests/integration/test_mini_world.py` uses the real ones in `samples/`.
+
+### Try the mini world
+
+`samples/` holds a small real sample of each Source, Raw captures exactly as their
+Adapters read them; [samples/README.md](samples/README.md) says what each holds, where it came
+from and on what terms. One command publishes them all into a new store and searches it, with no
+download and no embedding server (every Source is served with exact BM25):
+
+```bash
+uv run python scripts/build-mini-world.py --data-root /tmp/mini-world
+```
+
+It prints each Source's Records and Gaps (555 and 14), one example search per Source with its
+top results and the same search one microsecond before the found Record became visible, and the
+`export` line that serves the store as shown below. Running it again on that store reuses every
+segment and index.
+
+### Capture, publish and serve
+
+To capture the bounded samples yourself (data goes to the git-ignored `data/` directory) and run
+an Adapter without publishing anything:
+
+```bash
+uv run python scripts/acquire-samples.py --source all --contact-email you@ucsd.edu
+uv run python scripts/run-adapter.py --source reddit --raw-root data/raw/reddit --records 2
+```
+
+`scripts/publish-source.py` publishes one run of any registered Source into a store (Adding a
+Source, step 6) through `worldreset.publication`, which builds the indexes before the head moves
+and refuses a head that another publication moved meanwhile. Each Source version is stored as
+month segments, one immutable Lance dataset per UTC month of `available_at`: a run published
+against the current Source version (`--mode merge`) writes only the months it adds or changes,
+and older Environment versions keep reading their own files. Indexes are keyed by what shapes
+them, including each Source's title function and payload shape, so a stale one is never reused:
+the next publication builds it again.
+
+Every Source is ranked by exact BM25 except news, whose SPEC names `news-hybrid`: BM25 fused with
+dense vectors, which needs an OpenAI-compatible embedding server (`WORLDRESET_EMBEDDER`) and
+vector segments. On a machine without them, serve news with exact BM25, for publication and
+search alike. `WORLDRESET_RETRIEVERS` maps Source ids to Retrievers; a Source it does not list
+keeps the Retriever its SPEC names, so this is enough:
+
+```bash
+export WORLDRESET_RETRIEVERS='{"forecast-news": "exact-bm25"}'
+```
+
+Then serve the store and query it:
+
+```bash
+export WORLDRESET_DATA_ROOT=/path/to/store WORLDRESET_API_KEY=dev-key
+uv run python -m worldreset.api                    # HTTP on 127.0.0.1:18780 (WORLDRESET_PORT)
+uv run python -m worldreset.clients.cli browse --source-id reddit --as-of 2019-06-16T00:00:00Z
+WORLDRESET_AS_OF=2019-06-16T00:00:00Z uv run python -m worldreset.clients.mcp   # MCP over stdio
+```
+
+## Layout
+
+```
+src/worldreset/
+  core/        Record, availability evidence and time rules (pure, no I/O)
+  adapters/    one package per Source, plus the registry, the SourceSpec contract and capture helpers
+  storage/     the Lance Record store: month segments, Source versions, Environment publication
+  research/    catalog, deterministic Record projection, base index, chunker, search and read
+    embedding/ Embedders: texts to vectors (fake, OpenAI-compatible HTTP, precomputed table)
+    retrieval/ Retrievers that rank eligible Records: exact BM25 by default, dense vectors, fusion
+    evaluation/ qrels, metrics and the gates a Retriever passes before a Source makes it its default
+  publication.py  publishes Adapter runs: stage, carry other Sources forward, index, move the head
+  api/         the HTTP service: the single place the time gate is enforced
+  clients/     thin HTTP-only wrappers: Python client, MCP server, CLI
+scripts/       acquire, dry-run and publish a Source, build the mini world, the new-Source scaffold
+samples/       a small real sample of each Source's Raw captures: the mini world
+tests/         mirrors src/; tests/adapters/test_registry.py checks every Source package;
+               tests/fixture_sources/ holds test-only Sources the shared tests run on
+```
+
+## Sources
+
+Each Source is one package under `src/worldreset/adapters/`, named after its id with "-" replaced
+by "_". Its `README.md` (the Source card) states what a Record is, the exact Available-at rule and
+its evidence, the selection and Raw captures, license terms and known gaps.
+
+| Source | Archetype | Package |
+|---|---|---|
+| `forecast-news` | dated document stream | [forecast_news](src/worldreset/adapters/forecast_news/README.md) |
+| `reddit` | discussion thread | [reddit](src/worldreset/adapters/reddit/README.md) |
+
+### Adding a Source
+
+```bash
+uv run python scripts/new-source.py bls-cpi --name "BLS CPI original releases" \
+    --archetype vintaged_numeric_release
+```
+
+This creates the package (`__init__.py`, `adapter.py`, `README.md`) and
+`tests/adapters/test_bls_cpi.py`; add `--with-acquire` for an `acquire.py` too. The registry
+discovers the package by itself; no shared file changes. For complete SPEC declarations of
+other data forms (a vintaged table, a filing with amendments, an advisory with images), see the
+test-only Sources under `tests/fixture_sources/`; they show structure only, and the rules to follow
+are those of your assigned Source. Then:
+
+1. Write the failing test first: synthetic Raw captures in, Records with exact `available_at` out,
+   including a revision, a missing file and a day or time-zone boundary. Its `write_sample(raw_root)`
+   writes a small sample and returns the selection; `tests/adapters/test_registry.py` runs the
+   Adapter over it and checks the Adapter-run Manifest. Its `sample_records` return one Record of
+   each payload kind, which the registry test checks against the Source's payload shape.
+2. Implement `adapter.py` until the test passes. Build the run with `RunRecorder`
+   (`src/worldreset/adapters/run_recorder.py`): it lists the checksum of every Raw capture loaded
+   through it, counts Records and Gaps, applies the conflicting-duplicate rule and writes the
+   Adapter-run Manifest. Emit explicit Gaps; never fill or backdate.
+3. If a small real sample can be fetched, implement `acquire.py` (`--with-acquire`) to capture
+   it, and check the Adapter on it with `scripts/run-adapter.py`. It is optional: a Source
+   whose Raw captures cannot be fetched in a small sample has none and its card says how to
+   obtain them, as `forecast-news` does. `scripts/acquire-samples.py --source all` runs every
+   `acquire.py`, and reports one that still raises `NotImplementedError` without stopping the
+   others.
+4. Fill in `SPEC` in `__init__.py`: the filters (catalog `fields`), form and version policy
+   agents see, `title`, and `shape`, the payload shape: which shared handler reads the payload
+   as text (`html`, `wikitext`, `text`, `section`, or `values` for a table-form Source) and
+   which fields it reads (body, public URL, the document's own title, a native table). Nothing
+   reads a payload key the shape does not name, and `tests/adapters/test_registry.py` checks
+   your `sample_records` against it. The fields are documented in
+   `src/worldreset/adapters/spec.py`. Store each filter's values in the type it declares (an
+   `integer` as 101, never "101"): any other type matches no filter once served, so the
+   registry test checks your `sample_records` for it and publication refuses it.
+5. Write the Source card. Its Available-at section must cite public evidence for the rule; its
+   License and use section names the `license_tag`, links the provider's terms and says what we
+   may do with the data internally and what binds that use. Add the Source's row to
+   [DATA-LICENSES.md](DATA-LICENSES.md). The registry test fails while the card still holds a
+   placeholder sentence of the scaffold, or while the card or DATA-LICENSES.md does not name a
+   license tag the Source's Records carry.
+6. Publish it. The first run is `fresh`; later runs `merge` onto the published Source version:
+
+   ```bash
+   uv run python scripts/publish-source.py --source bls-cpi --raw-root data/raw/bls-cpi \
+       --data-root /path/to/store --run-id bls-cpi-2026-10-09 --mode fresh
+   ```
+
+   It reads the selection as `run-adapter.py` does, carries every other published Source
+   forward, copies the bytes of image Records, and builds the indexes before the head moves.
+   If anything fails, the head stays where it was. If another publication moved the head
+   meanwhile, run it again. If the index build failed, fix its cause first, for example start
+   the embedding server or serve the Source with exact BM25 through `WORLDRESET_RETRIEVERS`.
+   From Python, call `worldreset.publication.publish`.
+
+### Retrievers
+
+Ranking is separate from visibility. The service computes each Source's eligible Records first;
+the Retriever the Source names in `SPEC.retriever` ranks only inside them. A new Source keeps the
+default, `exact-bm25`, and Sources sharing a Retriever are ranked together; a search over Sources
+with different Retrievers merges their lists by reciprocal rank fusion. Each search's Receipt
+names the Retrievers and any override in effect. When a Retriever cannot run (for news: the
+embedding server is down, or a visible month has no vectors), the search fails with
+`retriever_unavailable`; it never falls back silently. Operational tooling (dense vectors for a
+whole store, the full news archive, evaluating a Retriever) is kept by the maintainers.
+
+## Agent research Tools
+
+The MCP server exposes three Tools. The launcher binds the As-of time; no Tool lets the model set it.
+
+- `search`: with `query`, the Records visible at the As-of time ranked by each Source's Retriever
+  (exact BM25 unless the Source names another); without it, newest first. Optional `source`, `filters` (natural spellings such as `{"capture_day": "2026/8/1"}`,
+  lists, `{"from", "to"}` ranges), `since`/`until`, `sort`, `versions`, `limit` and `cursor`.
+  Revised Sources show the latest visible version by default. Numeric Sources return one compact
+  table and are searched only when named.
+- `read`: opens a result `ref` as numbered lines with a section map; `<id>#L<n>` opens around a
+  line, `<id>#L<a>-L<b>` shows exactly those lines, `find` jumps to text.
+- `sources`: each Source's purpose, filters and visible date range.
+
+Results are rendered text. The trusted Receipt, with the Environment identity, travels in
+`CallToolResult._meta["org.worldreset/receipt"]`. HTTP equivalents are `POST /v0/sources`,
+`/v0/search` and `/v0/read`; raw Record routes `/v0/records/list|get|image` remain for trusted
+callers. Every route takes the key in an `X-API-Key` header and a JSON body holding
+`context.as_of`, an ISO time with its zone; the research routes add the Tool's arguments
+(`research/models.py`) and return the structured results, the rendered `view` and the
+`receipt`. The service listens on 127.0.0.1, port `WORLDRESET_PORT` (default 18780):
+
+```bash
+curl -s http://127.0.0.1:18780/v0/search -H "X-API-Key: $WORLDRESET_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{"context": {"as_of": "2019-06-16T00:00:00Z"}, "query": "cruise missile",
+         "source": "reddit", "limit": 5}'
+```
+
+## Data and licensing
+
+This repository is for internal use; any public release of data is decided separately by the
+project owners. Code is Apache-2.0. Data keeps its provider's terms:
+[DATA-LICENSES.md](DATA-LICENSES.md) lists, per Source, the license or terms, what we may do with
+the data internally (store it, serve it to agents, have closed or local models read it, train and
+run RSI on it, share it in the group, and run outside agents on it for scores only) and the
+obligations that bind that use (attribution, share-alike, non-commercial use, purpose limits).
+Each Source card's "License and use" section has the details. Every Record keeps its provenance
+(URL, revision, SHA-256). The Raw-capture samples are in [samples/](samples/README.md); the tests
+build their own synthetic Raw captures or read those samples, so they need no download.

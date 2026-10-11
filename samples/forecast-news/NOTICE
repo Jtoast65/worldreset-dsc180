@@ -1,0 +1,18 @@
+These files are a modified sample of the Hugging Face dataset shash42/forecast-news
+(https://huggingface.co/datasets/shash42/forecast-news) at revision
+d0aac8c2f01c20f696806ef1f1c64af68bcdaff8: FutureSim's corpus of Common Crawl CC-NEWS captures
+(https://commoncrawl.org; terms of use: https://commoncrawl.org/terms-of-use).
+
+License: the dataset declares the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0; full text in this repository's LICENSE file).
+The article text remains its publishers'; every row keeps its publisher (`source`) and `url`.
+
+Changes (Apache-2.0 section 4): each day file below is a seeded row subsample of the dataset's
+day file, cut by WorldReset's maintainer tooling; rows are unchanged and kept in file order.
+_manifest.json records each source file's URL, SHA-256 and row count, the seed and the row
+numbers drawn.
+
+2026/08/01/articles_b0000.parquet: 150 of 1844 rows of https://huggingface.co/datasets/shash42/forecast-news/resolve/d0aac8c2f01c20f696806ef1f1c64af68bcdaff8/2026/08/01/articles_b0000.parquet
+  (SHA-256 29bfd50c3df0c185c158de8292aa2bf8cfefbe267b3bc14da59a7f73a0cbe382), seed 120260801
+2026/08/02/articles_b0000.parquet: 150 of 1938 rows of https://huggingface.co/datasets/shash42/forecast-news/resolve/d0aac8c2f01c20f696806ef1f1c64af68bcdaff8/2026/08/02/articles_b0000.parquet
+  (SHA-256 e1ebcb670dfc8e391bd74b1d7c9da7629b3b41c73c529db861d48823b42a25ef), seed 120260802

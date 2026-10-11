@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets and machine-local settings
+.env
+.env.*
+
+# Captured data and indexes stay out of git: rebuild them with scripts/ from each Source's Raw
+# captures. samples/ is the exception: a small Raw-capture sample of each Source, kept on the
+# terms in DATA-LICENSES.md (samples/README.md). It holds no store, so *.lance/ applies there.
+/data/
+blobs/
+*.lance/
+*.parquet
+!/samples/**/*.parquet
+*.arrow
+
+# AI-agent workspaces and local working notes. Keep them on your own machine; knowledge the
+# team needs goes into CONTEXT.md or a Source's README.md through a pull request.
+.scratch/
+.claude/
+.agents/
+.codex/
+.cursor/
+.playwright-mcp/
+CLAUDE.local.md
+
+# Operational tooling the maintainers keep in a separate local repository of its own.
+/maintainers/
+
+# OS
+.DS_Store
