@@ -33,7 +33,13 @@ import pytest
 from fixture_sources import fixture_source_ids, real_source_ids
 from fixture_sources import write_sample as write_fixture_sample
 
-from worldreset.adapters.registry import adapter_class, package_name, specs
+from worldreset.adapters.registry import (
+    acquire_function,
+    adapter_class,
+    package_name,
+    sample_selection,
+    specs,
+)
 from worldreset.adapters.spec import (
     CARD_SECTIONS,
     OPTIONAL_CARD_SECTIONS,
@@ -402,7 +408,7 @@ def test_new_source_scaffold_registers_cleanly(tmp_path: Path) -> None:
     """The scaffold's package satisfies the declarations above before any Adapter code exists;
     only its card fails, on the placeholder sentences the author replaces."""
     subprocess.run([sys.executable, str(ROOT / "scripts" / "new-source.py"), "demo-feed",
-                    "--name", "Demo feed", "--archetype", "dated_document_stream",
+                    "--name", "Demo feed", "--archetype", "text_documents",
                     "--root", str(tmp_path)], check=True, capture_output=True)
     package = tmp_path / "src" / "worldreset" / "adapters" / "demo_feed"
     spec = importlib.util.spec_from_file_location("demo_feed", package / "__init__.py")
@@ -419,15 +425,43 @@ def test_new_source_scaffold_registers_cleanly(tmp_path: Path) -> None:
     test_text = (tmp_path / "tests" / "adapters" / "test_demo_feed.py").read_text()
     assert "def write_sample(raw_root: Path)" in test_text
     assert "DemoFeedAdapter(tmp_path, write_sample(tmp_path)).run(" in test_text
-    # acquire.py is optional (spec.py) and written only on request, so a Source with no small
-    # sample to fetch does not carry a stub that scripts/acquire-samples.py --source all runs.
-    assert not (package / "acquire.py").exists()
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "new-source.py"), "demo-fetch",
-                    "--name", "Demo fetch", "--archetype", "dated_document_stream", "--with-acquire",
-                    "--root", str(tmp_path)], check=True, capture_output=True)
-    acquire = tmp_path / "src" / "worldreset" / "adapters" / "demo_fetch" / "acquire.py"
-    compile(acquire.read_text(), str(acquire), "exec")
-    assert "def acquire(raw_root: Path, *, contact_email: str | None = None)" in acquire.read_text()
+    # Every new Source captures through acquire.py: SAMPLE for samples/, any range for a backfill.
+    acquire = (package / "acquire.py").read_text()
+    assert "SAMPLE: dict[str, Any] = {}" in acquire
+    assert "def acquire(raw_root: Path, selection: Mapping[str, Any], *," in acquire
+
+
+def test_every_acquire_names_the_selection_of_its_sample() -> None:
+    """acquire.py captures whatever selection it is given; its SAMPLE is the one the Source's
+    sample in samples/ came from, which scripts/acquire-samples.py captures by default."""
+    with_acquire = [source for source in specs() if acquire_function(source)]
+    assert with_acquire
+    for source_id in with_acquire:
+        assert isinstance(sample_selection(source_id), dict) and sample_selection(source_id), source_id
+
+
+def test_acquire_samples_captures_a_given_selection_for_one_source(tmp_path: Path, monkeypatch, capsys) -> None:
+    """--selection replaces SAMPLE (a backfill's range) and names one Source's files only."""
+    script = load_module("_acquire_samples_given", ROOT / "scripts" / "acquire-samples.py", monkeypatch)
+    seen = []
+
+    def fetched(raw_root: Path, selection: dict, *, contact_email: str | None = None) -> dict:
+        seen.append((raw_root, selection))
+        return dict(selection)
+
+    monkeypatch.setattr(script, "source_ids", lambda: frozenset({"fixture-vintaged-table"}))
+    monkeypatch.setattr(script, "acquire_function", lambda source: fetched)
+    monkeypatch.setattr(script, "sample_selection", lambda source: {"start_day": "2026-08-01"})
+    chosen = tmp_path / "full.json"
+    chosen.write_text(json.dumps({"start_day": "2017-01-01", "end_day": "2026-08-31"}))
+    monkeypatch.setattr(sys, "argv", ["acquire-samples.py", "--source", "fixture-vintaged-table",
+                                      "--selection", str(chosen), "--raw-root", str(tmp_path)])
+    script.main()
+    assert seen == [(tmp_path / "fixture-vintaged-table", {"start_day": "2017-01-01", "end_day": "2026-08-31"})]
+    monkeypatch.setattr(sys, "argv", ["acquire-samples.py", "--source", "all", "--selection", str(chosen)])
+    with pytest.raises(SystemExit):
+        script.main()
+    assert "give --source <id>" in capsys.readouterr().err
 
 
 def test_acquire_samples_reports_an_unwritten_acquire_and_acquires_the_others(
@@ -437,15 +471,16 @@ def test_acquire_samples_reports_an_unwritten_acquire_and_acquires_the_others(
     Source and what to do, acquires every other Source, then exits with status 1."""
     script = load_module("_acquire_samples_script", ROOT / "scripts" / "acquire-samples.py", monkeypatch)
 
-    def stub(raw_root: Path, *, contact_email: str | None = None) -> dict:
+    def stub(raw_root: Path, selection: dict, *, contact_email: str | None = None) -> dict:
         raise NotImplementedError("capture the sample's files")
 
-    def fetched(raw_root: Path, *, contact_email: str | None = None) -> dict:
-        return {"files": ["one.html"]}
+    def fetched(raw_root: Path, selection: dict, *, contact_email: str | None = None) -> dict:
+        return dict(selection)
 
     acquire = {"demo-feed": stub, "fixture-vintaged-table": fetched}
     monkeypatch.setattr(script, "source_ids", lambda: frozenset(acquire))
     monkeypatch.setattr(script, "acquire_function", acquire.get)
+    monkeypatch.setattr(script, "sample_selection", lambda source: {"files": ["one.html"]})
     monkeypatch.setattr(sys, "argv", ["acquire-samples.py", "--source", "all", "--raw-root", str(tmp_path)])
     with pytest.raises(SystemExit, match="not acquired: demo-feed"):
         script.main()

@@ -67,17 +67,30 @@ def adapter_class(source_id: str) -> type[Any]:
     return getattr(module, declared.adapter)
 
 
-def acquire_function(source_id: str) -> Callable[..., dict[str, Any]] | None:
-    """The Source's bounded-sample acquisition, or None when it has no ``acquire.py``."""
+def _acquire_module(source_id: str) -> Any:
+    """The Source's ``acquire`` module, or None when it has none."""
     spec(source_id)
     name = f"worldreset.adapters.{package_name(source_id)}.acquire"
     try:
-        module = import_module(name)
+        return import_module(name)
     except ModuleNotFoundError as error:
         if error.name == name:
             return None
         raise
-    return module.acquire
+
+
+def acquire_function(source_id: str) -> Callable[..., dict[str, Any]] | None:
+    """The Source's ``acquire(raw_root, selection, *, contact_email=None)``, or None when it has
+    no ``acquire.py``."""
+    module = _acquire_module(source_id)
+    return module.acquire if module else None
+
+
+def sample_selection(source_id: str) -> dict[str, Any] | None:
+    """The selection of the Source's small sample (``SAMPLE`` in its ``acquire.py``), or None
+    when it has no ``acquire.py`` or no ``SAMPLE``."""
+    module = _acquire_module(source_id)
+    return getattr(module, "SAMPLE", None) if module else None
 
 
 def load_adapter(source_id: str, raw_root: Path, selection_file: Path | None = None) -> Any:

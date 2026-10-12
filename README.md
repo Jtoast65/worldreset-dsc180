@@ -16,10 +16,9 @@ Read [CONTEXT.md](CONTEXT.md) before writing code; it defines these terms and th
 | Built | Not built yet |
 |---|---|
 | Typed Records, Lance storage in month segments, atomic Published head | Episodes (Clock, Budget, Forecast state) |
-| Source Adapters on small bounded samples (see Sources) | Question / Forecast / Resolution / Score |
-| Time-gated HTTP, Python, MCP and CLI reads | News qrels labelled and its Retriever gates run on real vectors; scale qualification |
-| Research Tools for agents: `sources`, `search` (exact visible-set BM25; a BM25 + dense hybrid for news by configuration), `read` | Historical backfill beyond the samples, rolling ingestion |
-| Retrieval evaluation: qrels, nDCG@10 / recall@50, future-only invariance and latency gates | Persistent deployment, CI, backup |
+| Source Adapters on small bounded samples (see Sources) | Questions of the three Question types (judgmental, quant, QA), Forecasts, Resolutions, Scores |
+| Time-gated HTTP, Python, MCP and CLI reads | Historical backfill beyond the samples, rolling ingestion |
+| Research Tools for agents: `sources`, `search` (exact visible-set BM25; a BM25 + dense hybrid for news by configuration), `read` | Persistent deployment, CI, backup |
 
 ## Quick start
 
@@ -61,7 +60,7 @@ uv run python scripts/run-adapter.py --source reddit --raw-root data/raw/reddit 
 ```
 
 `scripts/publish-source.py` publishes one run of any registered Source into a store (Adding a
-Source, step 6) through `worldreset.publication`, which builds the indexes before the head moves
+Source, below) through `worldreset.publication`, which builds the indexes before the head moves
 and refuses a head that another publication moved meanwhile. Each Source version is stored as
 month segments, one immutable Lance dataset per UTC month of `available_at`: a run published
 against the current Source version (`--mode merge`) writes only the months it adds or changes,
@@ -98,7 +97,6 @@ src/worldreset/
   research/    catalog, deterministic Record projection, base index, chunker, search and read
     embedding/ Embedders: texts to vectors (fake, OpenAI-compatible HTTP, precomputed table)
     retrieval/ Retrievers that rank eligible Records: exact BM25 by default, dense vectors, fusion
-    evaluation/ qrels, metrics and the gates a Retriever passes before a Source makes it its default
   publication.py  publishes Adapter runs: stage, carry other Sources forward, index, move the head
   api/         the HTTP service: the single place the time gate is enforced
   clients/     thin HTTP-only wrappers: Python client, MCP server, CLI
@@ -119,19 +117,46 @@ its evidence, the selection and Raw captures, license terms and known gaps.
 | `forecast-news` | dated document stream | [forecast_news](src/worldreset/adapters/forecast_news/README.md) |
 | `reddit` | discussion thread | [reddit](src/worldreset/adapters/reddit/README.md) |
 
+Which Sources to build, who builds each and its Status are in the
+[Sources tab](https://docs.google.com/spreadsheets/d/1zPwYnjgffily-Ia6JLvOyrjvhm0O6R2zX9WHuZZIUy8/edit#gid=1749661697);
+how to claim a row, split it into Sources, get it reviewed and when it counts as Published are in
+the [capstone guide, tab Data sources](https://docs.google.com/document/d/19Hm9989g9bUl91c6oSDK2abjg87IDqBh8Izwe4ZJ0sI/edit).
+This README covers the code. The Status values map to it as follows:
+
+| Status | In the repository |
+|---|---|
+| Scaffolded | your split plan is agreed and `scripts/new-source.py` has created each package |
+| Adapter written | steps 1–3 below: the Adapter turns your sample into Records |
+| Contract tests pass | steps 4–7: `uv run pytest -q` passes, every test of the repository |
+| Published | after the merge: the full 2017-01..2026-08 backfill, run with your `acquire.py` on the server, is published and your historical query works there |
+
 ### Adding a Source
 
+Use the Sources tab's id: the row's id when the row is one Source, `<row id>-<product>` for each
+Source of a row you split. `--archetype` is the row's "Data type":
+
+| Data type | `--archetype` |
+|---|---|
+| Text documents | `text_documents` |
+| Numeric releases (revised over time) | `numeric_releases` |
+| Event / record tables | `event_tables` |
+| Market prices | `market_prices` |
+| Prediction-market prices | `prediction_market_prices` |
+| Web page snapshots | `web_page_snapshots` |
+| PDF / spreadsheet releases | `pdf_spreadsheet_releases` |
+| Weather & geo data | `weather_geo_data` |
+
 ```bash
-uv run python scripts/new-source.py bls-cpi --name "BLS CPI original releases" \
-    --archetype vintaged_numeric_release
+uv run python scripts/new-source.py treasury-rates --name "Treasury daily par yield curve" \
+    --archetype numeric_releases
 ```
 
-This creates the package (`__init__.py`, `adapter.py`, `README.md`) and
-`tests/adapters/test_bls_cpi.py`; add `--with-acquire` for an `acquire.py` too. The registry
-discovers the package by itself; no shared file changes. For complete SPEC declarations of
-other data forms (a vintaged table, a filing with amendments, an advisory with images), see the
-test-only Sources under `tests/fixture_sources/`; they show structure only, and the rules to follow
-are those of your assigned Source. Then:
+This creates the package (`__init__.py`, `adapter.py`, `acquire.py`, `README.md`) and
+`tests/adapters/test_treasury_rates.py`. The registry discovers the package by itself; no shared
+file changes. For complete SPEC declarations of other data forms (a vintaged table, a filing with
+amendments, an advisory with images, price bars), see the test-only Sources under
+`tests/fixture_sources/`; they show structure only, and the rules to follow are those of your
+row. Then:
 
 1. Write the failing test first: synthetic Raw captures in, Records with exact `available_at` out,
    including a revision, a missing file and a day or time-zone boundary. Its `write_sample(raw_root)`
@@ -141,41 +166,67 @@ are those of your assigned Source. Then:
 2. Implement `adapter.py` until the test passes. Build the run with `RunRecorder`
    (`src/worldreset/adapters/run_recorder.py`): it lists the checksum of every Raw capture loaded
    through it, counts Records and Gaps, applies the conflicting-duplicate rule and writes the
-   Adapter-run Manifest. Emit explicit Gaps; never fill or backdate.
-3. If a small real sample can be fetched, implement `acquire.py` (`--with-acquire`) to capture
-   it, and check the Adapter on it with `scripts/run-adapter.py`. It is optional: a Source
-   whose Raw captures cannot be fetched in a small sample has none and its card says how to
-   obtain them, as `forecast-news` does. `scripts/acquire-samples.py --source all` runs every
-   `acquire.py`, and reports one that still raises `NotImplementedError` without stopping the
-   others.
-4. Fill in `SPEC` in `__init__.py`: the filters (catalog `fields`), form and version policy
+   Adapter-run Manifest. Emit explicit Gaps; never fill or backdate. Keep every Vintage: a
+   revision is a new Record with its own `available_at`, never an overwrite of the first print.
+3. Implement `acquire.py`: `acquire(raw_root, selection)` captures exactly what the selection
+   names, for any time range, and writes the `selection.json` the Adapter reads; `SAMPLE` is the
+   selection of your small sample. The same code later runs the full 2017-01..2026-08 backfill
+   with a wider selection (`--selection`), so put the time range in the selection rather than in
+   the code. Capture the sample straight into `samples/` and run the Adapter on it:
+
+   ```bash
+   uv run python scripts/acquire-samples.py --source treasury-rates --raw-root samples
+   uv run python scripts/run-adapter.py --source treasury-rates --raw-root samples/treasury-rates
+   ```
+
+   Keep the sample small (the whole of `samples/` is 1.6 MB today), and make it show what your
+   rules handle: a revision, a day boundary, a Gap.
+4. Add the sample to the mini world. `tests/integration/test_mini_world.py` fails for every
+   Source until all of these are in place: one `Example` in `EXAMPLES` of
+   `scripts/build-mini-world.py` (a query, an As-of time shortly after a Record became visible,
+   that Record's id and its `available_at`); the Source's Records, Gaps and first and last
+   `available_at` in `EXPECTED` of that test; and its row in [samples/README.md](samples/README.md).
+   The example is the historical query your PR shows and that must work after the backfill.
+5. Fill in `SPEC` in `__init__.py`: the filters (catalog `fields`), form and version policy
    agents see, `title`, and `shape`, the payload shape: which shared handler reads the payload
    as text (`html`, `wikitext`, `text`, `section`, or `values` for a table-form Source) and
-   which fields it reads (body, public URL, the document's own title, a native table). Nothing
-   reads a payload key the shape does not name, and `tests/adapters/test_registry.py` checks
-   your `sample_records` against it. The fields are documented in
-   `src/worldreset/adapters/spec.py`. Store each filter's values in the type it declares (an
-   `integer` as 101, never "101"): any other type matches no filter once served, so the
-   registry test checks your `sample_records` for it and publication refuses it.
-5. Write the Source card. Its Available-at section must cite public evidence for the rule; its
+   which fields it reads (body, public URL, the document's own title, a native table). The form
+   follows the row's "Index & retrieval": `"documents"` for "Keyword (BM25)"; `"table"` when it
+   names a table or price lookup, with or without keyword search (a table-form Source's rows are
+   searched by keyword when the Source is named). Rows whose Notes say WAIT need both forms in
+   one Source, which is being added. Nothing reads a payload key the shape does not name, and
+   `tests/adapters/test_registry.py` checks your `sample_records` against it. The fields are
+   documented in `src/worldreset/adapters/spec.py`. Store each filter's values in the type it
+   declares (an `integer` as 101, never "101"): any other type matches no filter once served, so
+   the registry test checks your `sample_records` for it and publication refuses it.
+6. Write the Source card. Its Available-at section must cite public evidence for the rule; its
    License and use section names the `license_tag`, links the provider's terms and says what we
    may do with the data internally and what binds that use. Add the Source's row to
    [DATA-LICENSES.md](DATA-LICENSES.md). The registry test fails while the card still holds a
    placeholder sentence of the scaffold, or while the card or DATA-LICENSES.md does not name a
    license tag the Source's Records carry.
-6. Publish it. The first run is `fresh`; later runs `merge` onto the published Source version:
+7. Run every test (`uv run pytest -q`) and the end-to-end check: build the mini world, which
+   publishes every sample into a new local store and runs each example search at its As-of
+   time and one microsecond before its Record opens.
 
    ```bash
-   uv run python scripts/publish-source.py --source bls-cpi --raw-root data/raw/bls-cpi \
-       --data-root /path/to/store --run-id bls-cpi-2026-10-09 --mode fresh
+   uv run python scripts/build-mini-world.py --data-root /tmp/mini-world
    ```
 
-   It reads the selection as `run-adapter.py` does, carries every other published Source
-   forward, copies the bytes of image Records, and builds the indexes before the head moves.
-   If anything fails, the head stays where it was. If another publication moved the head
-   meanwhile, run it again. If the index build failed, fix its cause first, for example start
-   the embedding server or serve the Source with exact BM25 through `WORLDRESET_RETRIEVERS`.
-   From Python, call `worldreset.publication.publish`.
+   For revised data, also search the store at a past As-of time with `versions: "all"` and
+   check that the first print and a later Vintage each open at their own time.
+
+`scripts/publish-source.py` publishes one Adapter run into a store: the first run `fresh`, later
+runs `merge` onto the published Source version. It reads the selection as `run-adapter.py` does,
+carries every other published Source forward, copies the bytes of image Records, and builds the
+indexes before the head moves. If anything fails, the head stays where it was; if another
+publication moved the head meanwhile, run it again. From Python, call
+`worldreset.publication.publish`.
+
+```bash
+uv run python scripts/publish-source.py --source treasury-rates --raw-root data/raw/treasury-rates \
+    --data-root /path/to/store --run-id treasury-rates-2026-10-11 --mode fresh
+```
 
 ### Retrievers
 

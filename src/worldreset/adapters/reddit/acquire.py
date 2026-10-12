@@ -74,10 +74,12 @@ SAMPLE: dict[str, Any] = {"parts": [
 SAMPLE_MAX_PAGES = 50                               # per stream; a longer one is a Gap, not a loss
 
 
-def acquire(raw_root: Path, *, contact_email: str | None = None) -> dict[str, Any]:
-    """Capture the bounded sample and write its selection.json. ``contact_email`` is not sent."""
+def acquire(raw_root: Path, selection: Mapping[str, Any], *,
+            contact_email: str | None = None) -> dict[str, Any]:
+    """Capture what ``selection`` names (``SAMPLE`` for the sample, any other range for a
+    backfill) and write its selection.json. ``contact_email`` is not sent."""
     del contact_email
-    return acquire_selection(raw_root, SAMPLE, max_pages=SAMPLE_MAX_PAGES)
+    return acquire_selection(raw_root, selection, max_pages=SAMPLE_MAX_PAGES)
 
 
 def acquire_selection(raw_root: Path, selection: Mapping[str, Any], *, page_limit: int = PAGE_LIMIT,

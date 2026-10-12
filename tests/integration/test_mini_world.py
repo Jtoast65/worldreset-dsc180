@@ -63,8 +63,16 @@ def test_samples_are_raw_captures_only_and_small() -> None:
 
 def test_every_source_ships_a_sample_and_an_example(script: ModuleType) -> None:
     """Every Source the repository ships; the fixture Sources the tests register have none."""
-    assert set(script.sample_sources(script.SAMPLES)) == set(real_source_ids()) == set(EXPECTED)
-    assert sorted(example.source for example in script.EXAMPLES) == real_source_ids()
+    shipped = set(real_source_ids())
+    todo = "README, Adding a Source, steps 3 and 4"
+    missing = shipped - set(script.sample_sources(script.SAMPLES))
+    assert not missing, f"no samples/<id>/selection.json for {sorted(missing)} ({todo})"
+    missing = shipped - set(EXPECTED)
+    assert not missing, f"no EXPECTED counts in this test for {sorted(missing)} ({todo})"
+    assert set(EXPECTED) == shipped, f"EXPECTED names Sources that are not registered: {sorted(set(EXPECTED) - shipped)}"
+    examples = sorted(example.source for example in script.EXAMPLES)
+    assert examples == sorted(shipped), (f"scripts/build-mini-world.py EXAMPLES needs exactly one Example "
+                                         f"per Source; it has {examples} ({todo})")
 
 
 def test_news_is_served_by_exact_bm25_unless_the_settings_name_a_retriever(script: ModuleType) -> None:

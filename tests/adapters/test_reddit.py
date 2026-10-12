@@ -592,7 +592,7 @@ def test_acquire_retries_a_timeout_or_rate_limit_after_a_growing_wait(tmp_path: 
 
 def test_acquire_ignores_a_contact_email(tmp_path: Path, monkeypatch) -> None:
     seen = fake_archive(monkeypatch, lambda request: httpx.Response(200, json={"data": []}))
-    acquire_module.acquire(tmp_path, contact_email="someone@example.edu")
+    acquire_module.acquire(tmp_path, acquire_module.SAMPLE, contact_email="someone@example.edu")
     assert seen and not any("@" in value for request in seen for value in request.headers.values())
 
 

@@ -12,8 +12,11 @@ A package's files:
 - ``__init__.py``: ``SPEC`` (this class), the Source's ``title`` function and its payload shape.
 - ``adapter.py``: the Adapter class named by ``SPEC.adapter``; ``Adapter(raw_root, selection)``
   turns retained Raw captures into an ``AdapterRun``.
-- ``acquire.py`` (optional): ``acquire(raw_root, *, contact_email=None) -> dict`` fetches a
-  bounded Raw-capture sample and writes the ``selection.json`` the Adapter reads.
+- ``acquire.py``: ``acquire(raw_root, selection, *, contact_email=None) -> dict`` fetches the
+  exact upstream files ``selection`` names, for any time range, and writes the ``selection.json``
+  the Adapter reads; ``SAMPLE`` is the selection of the Source's small sample in ``samples/``.
+  The same code captures the sample and, run with a selection for 2017-01..2026-08, the full
+  backfill. Only a Source whose archive maintainer tooling captures has none (``forecast-news``).
 - ``README.md``: the Source card (what it is, Available-at rule and evidence, license, gaps,
   and, for a Source with dense retrieval, a Retrieval section).
 

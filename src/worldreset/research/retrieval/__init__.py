@@ -22,8 +22,8 @@ argument can choose a Retriever; the Receipt records the overrides in effect.
 To add a Retriever: implement the contract in a module here, add its factory, taking the store
 and the ``RetrievalSettings``, to ``RETRIEVERS``, and name it in the SPEC of the Sources it
 should serve. A Hybrid is registered the same way, as ``news-hybrid`` is below. A variant can
-be tried before it has a name here: ``Retrieval``, ``ResearchService`` and the evaluation
-harness take a registry of their own.
+be tried before it has a name here: ``Retrieval`` and ``ResearchService`` take a registry of
+their own.
 """
 
 from __future__ import annotations

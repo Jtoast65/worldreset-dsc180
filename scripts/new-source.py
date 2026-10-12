@@ -1,12 +1,13 @@
 """Create the package, Source card and test file for a new Source.
 
-    uv run python scripts/new-source.py bls-cpi --name "BLS CPI original releases" \\
-        --archetype vintaged_numeric_release
+    uv run python scripts/new-source.py treasury-rates --name "Treasury daily par yield curve" \\
+        --archetype numeric_releases
 
-This writes ``src/worldreset/adapters/<package>/`` (``__init__.py``, ``adapter.py``,
-``README.md``) and ``tests/adapters/test_<package>.py``; ``--with-acquire`` adds ``acquire.py``,
-which fetches a small real sample. It is optional: a Source with no small sample to fetch has
-none (``forecast-news``). The registry finds the package on its own; no other file changes.
+The id is the Sources sheet's id, or ``<row id>-<product>`` when the row is split into several
+Sources. ``--archetype`` is the row's "Data type" in snake_case (``ARCHETYPES`` below). This
+writes ``src/worldreset/adapters/<package>/`` (``__init__.py``, ``adapter.py``, ``acquire.py``,
+``README.md``) and ``tests/adapters/test_<package>.py``. The registry finds the package on its
+own; no other file changes.
 The generated test fails until the Adapter emits Records: start there. Its ``sample_records``
 also feed the Source package contract (``tests/adapters/test_registry.py``), which checks that
 they read as ``SPEC.shape`` declares and hold each filter field in its declared type.
@@ -21,6 +22,19 @@ from pathlib import Path
 from worldreset.adapters.spec import CARD_SECTIONS
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# The Sources sheet's "Data type" column, one Archetype each. The question banks are the
+# maintainers' and never served to agents, so they are not offered here.
+ARCHETYPES = {
+    "text_documents": "Text documents",
+    "numeric_releases": "Numeric releases (revised over time)",
+    "event_tables": "Event / record tables",
+    "market_prices": "Market prices",
+    "prediction_market_prices": "Prediction-market prices",
+    "web_page_snapshots": "Web page snapshots",
+    "pdf_spreadsheet_releases": "PDF / spreadsheet releases",
+    "weather_geo_data": "Weather & geo data",
+}
 
 INIT = '''"""{name} (see README.md)."""
 
@@ -49,6 +63,8 @@ SPEC = SourceSpec(
         "fields": {{}},
         "time_semantics": "When a Record becomes visible, in one sentence.",
         "versions": None,
+        # "table" when the sheet's "Index & retrieval" names a table or price lookup, else
+        # "documents" (README, Adding a Source).
         "form": "documents",
     }},
     title=title,
@@ -129,21 +145,29 @@ class {adapter_class}:
         return recorder.finish()
 '''
 
-ACQUIRE = '''"""Capture a bounded Raw-capture sample of {name} and write its selection.json."""
+ACQUIRE = '''"""Capture {name}'s Raw captures for a selection and write its selection.json."""
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from worldreset.adapters.capture import capture_url, write_selection  # noqa: F401
+from worldreset.adapters.capture import capture_url, contact_headers, write_selection  # noqa: F401
+
+# The selection of the small sample in samples/{source_id}/: what scripts/acquire-samples.py
+# captures by default. The full backfill runs acquire() with a selection for 2017-01..2026-08,
+# so put the time range in the selection (for example "start_day" and "end_day").
+SAMPLE: dict[str, Any] = {{}}
 
 
-def acquire(raw_root: Path, *, contact_email: str | None = None) -> dict[str, Any]:
-    """Fetch the exact upstream files with capture_url(raw_root, filename, url) and return the
-    selection the Adapter reads. Use contact_headers(contact_email) when the provider asks for a
-    contact-bearing User-Agent."""
-    raise NotImplementedError("capture the sample's files, then write_selection(raw_root, selection)")
+def acquire(raw_root: Path, selection: Mapping[str, Any], *,
+            contact_email: str | None = None) -> dict[str, Any]:
+    """Fetch the exact upstream files ``selection`` names, whatever its time range, with
+    capture_url(raw_root, filename, url), then write_selection(raw_root, selection) and return
+    it. Use contact_headers(contact_email) when the provider asks for a contact-bearing
+    User-Agent."""
+    raise NotImplementedError("capture the files the selection names, then write_selection(raw_root, selection)")
 '''
 
 # The card's placeholder sentences: the first line under its title, then one per section. The
@@ -198,11 +222,11 @@ def sample_records(tmp_path: Path) -> list[Record]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("source_id", help="lower-case id with hyphens, e.g. bls-cpi")
+    parser.add_argument("source_id", help="the Sources sheet id (or <row id>-<product>), e.g. treasury-rates")
     parser.add_argument("--name", required=True, help="human name of the Source")
-    parser.add_argument("--archetype", required=True, help="data-form family, e.g. dated_document_stream")
-    parser.add_argument("--with-acquire", action="store_true",
-                        help="also write acquire.py, for a Source whose small real sample can be fetched")
+    parser.add_argument("--archetype", required=True, choices=sorted(ARCHETYPES),
+                        help="the Sources sheet's Data type: " + "; ".join(
+                            f"{key} = {label}" for key, label in ARCHETYPES.items()))
     parser.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", args.source_id):
@@ -222,17 +246,15 @@ def main() -> None:
     directory.mkdir(parents=True)
     (directory / "__init__.py").write_text(INIT.format(**values))
     (directory / "adapter.py").write_text(ADAPTER.format(**values))
-    if args.with_acquire:
-        # Only on request: scripts/acquire-samples.py --source all runs every acquire.py there is.
-        (directory / "acquire.py").write_text(ACQUIRE.format(**values))
+    (directory / "acquire.py").write_text(ACQUIRE.format(**values))
     (directory / "README.md").write_text("\n".join(card))
     test_file.parent.mkdir(parents=True, exist_ok=True)
     test_file.write_text(TEST.format(**values))
     for path in sorted([*directory.iterdir(), test_file]):
         print(f"created {path.relative_to(args.root)}")
     print(f"next: uv run pytest tests/adapters/test_{package}.py  (fails until the Adapter works)")
-    print(f"then: uv run python scripts/run-adapter.py --source {args.source_id} --raw-root <raw root>, "
-          f"then uv run python scripts/publish-source.py --source {args.source_id} ... --mode fresh")
+    print("then follow README.md, Adding a Source: acquire.py and its SAMPLE, the sample in samples/, "
+          "SPEC, the Source card, and uv run pytest -q")
 
 
 if __name__ == "__main__":

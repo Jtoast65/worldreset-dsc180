@@ -30,6 +30,10 @@ _Avoid_: valid_time, event time, timestamp
 The version of a value as it stood at a given Available-at. A later content revision is a new Record with its own evidence-backed Available-at, never an overwrite; this is distinct from an internal corpus version.
 _Avoid_: revision (as the noun for the version), snapshot
 
+**First print**:
+The first public Vintage of a value, before any revision. It stays a Record of its own; a Question whose rule names the first print settles on it, never on today's revised value.
+_Avoid_: original value, advance estimate (unless it is the provider's own name for the release)
+
 **Visibility**:
 The rule `Record.available_at <= effective As-of time` for either a fixed-date query or an Episode. The environment's core invariant.
 
@@ -43,7 +47,7 @@ One product from one provider with its own availability rule, for example "BLS C
 _Avoid_: dataset, feed, provider, platform
 
 **Archetype**:
-A family of Sources that share a data form and therefore the same Tools, for example "vintaged numeric release" or "dated document stream".
+A family of Sources that share a data form and therefore the same Tools, for example "numeric releases (revised over time)" or "text documents": the "Data type" of the Sources sheet, given to `scripts/new-source.py` in snake_case.
 _Avoid_: category, source type, data form, modality (modality means text, image, number: the medium, not the structure)
 
 **Adapter**:
@@ -61,6 +65,10 @@ _Avoid_: document shape, schema, data form (an Archetype's)
 **Raw capture**:
 The unmodified bytes obtained from a Source, kept for provenance and re-parsing.
 _Avoid_: raw, cache
+
+**Gap**:
+A declared hole in a Source's coverage, with its reason: a missing day, a lost file, a version that cannot be recovered. An Adapter emits it instead of filling or backdating the hole with later data.
+_Avoid_: missing data, null
 
 **Adapter-run Manifest**:
 The declaration of what one Adapter run produced: the adapter version and selection; counts (Records expected and emitted, duplicate copies, raw-only rows, gaps by reason); the coverage window (the first and last Available-at of its Records); its gaps; the checksum of every Raw capture it read; the license tags of its Records; the complete-coverage frontier; and the discovery cursor. The complete-coverage frontier is the Available-at instant up to which the run holds every Record of its selection's time window, stated only when the selection is one contiguous window and never later than the run's earliest Raw capture; the discovery cursor is the Source-specific position where the next discovery resumes. It describes Source acquisition and emission, not which corpus is published for reads.
@@ -112,20 +120,33 @@ _Avoid_: checksum (an implementation of a Receipt), audit log (the server-side r
 ### Tasks
 
 **Question**:
-A forecast target with an opening time, one or more Prediction times, and a resolution rule.
+A forecast target (what is forecast, by when) with an opening time, one or more Prediction times, an answer format set by its Question type, and a resolution rule naming its Outcome authority.
 _Avoid_: task, prompt, item, market
+
+**Question type**:
+What a Question asks for and how that is checked. There are exactly three:
+- **judgmental**: a discrete outcome (whether, who, which, when, which bracket), settled as a fact by its Outcome authority;
+- **quant**: the value of a named series at one or more horizons, settled by the release version the rule names (for example the first print);
+- **QA**: a synthesis with no single factual answer, carrying checkable sub-claims, each posed as a sub-question that resolves.
+
+Conditional, timing and nowcasting questions are forms within these types, not further types. A market-style bracket on a series ("CPI in bracket X") is judgmental; a quant Question on the same series may stand beside it.
+_Avoid_: format, category, class (a class groups similar Questions within one type and domain), Archetype (a family of Sources)
+
+**Outcome authority**:
+The Source whose Records settle a Question under its resolution rule, for example the BLS Employment Situation release for a payrolls Question. A QA Question has none of its own; its sub-questions have theirs.
+_Avoid_: ground truth, resolver, oracle
 
 **Prediction time**:
 An As-of time at which a Forecast on a Question is due. A Question may have several.
-_Avoid_: cutoff, forecast_date, horizon (a horizon is the distance from a Prediction time to the Resolution)
+_Avoid_: cutoff, forecast_date, horizon (a horizon is the distance from a Prediction time to a Resolution)
 
 **Forecast**:
-A probabilistic statement submitted for a Question at a Prediction time.
+What an agent submits for a Question at a Prediction time, in the form its Question type sets: probabilities over a complete, finite set of outcomes (judgmental); a distribution of the value, as quantiles or samples, for each horizon (quant); a written synthesis (QA).
 _Avoid_: answer, prediction, guess
 
 **Resolution**:
-The realized outcome of a Question. A Resolution is itself a Record with an Available-at.
+The realized outcome of a Question, or of each target of a quant Question with several horizons, as its Outcome authority published it. It reads the release version the rule names and never a later revision. A Resolution is itself a Record with an Available-at. A Question whose rule cannot be applied (the release never appears, the event is cancelled) resolves N/A.
 _Avoid_: answer, ground truth, label, settlement (settlement is when a platform closed the Question, not when the outcome became knowable)
 
 **Score**:
-A proper-scoring-rule loss comparing a finalized Forecast with a Resolution visible at an Evaluation As-of time. A skipped or unresolved checkpoint has no Score.
+The judgement of a finalized Forecast against Resolutions visible at an Evaluation As-of time, by Question type: a proper-scoring-rule loss (Brier, log) for judgmental; CRPS, pinball loss and interval coverage per horizon for quant; for QA, a grade of the synthesis by an LLM judge or verifier that also sees the Resolutions of its sub-questions. A skipped, unresolved or N/A checkpoint has no Score.
