@@ -23,6 +23,8 @@ tests do not depend on which real Sources the repository ships:
 - ``fixture-snapshot-table``: a leaderboard read only as whole snapshots: row versions and
   tombstones from ``snapshot_rows`` (``replace`` versions named by ``snapshot``); it has a small
   Adapter and ``sample.py``.
+- ``fixture-statement-rates``: statements (documents) and the rate decisions in them as table
+  rows (``table_kinds``); it has a small Adapter and ``sample.py``.
 
 Each package follows the Source package contract of ``src/worldreset/adapters/``: its
 ``__init__.py`` defines ``SPEC`` and stays light, its id is the package name with "_" replaced

@@ -154,9 +154,9 @@ uv run python scripts/new-source.py treasury-rates --name "Treasury daily par yi
 This creates the package (`__init__.py`, `adapter.py`, `acquire.py`, `README.md`) and
 `tests/adapters/test_treasury_rates.py`. The registry discovers the package by itself; no shared
 file changes. For complete SPEC declarations of other data forms (a vintaged table, a filing with
-amendments, an advisory with images, price bars, a snapshot table with deletions), see the
-test-only Sources under `tests/fixture_sources/`; they show structure only, and the rules to
-follow are those of your row. Then:
+amendments, an advisory with images, price bars, a snapshot table with deletions, statements with
+their numbers as a table), see the test-only Sources under `tests/fixture_sources/`; they show
+structure only, and the rules to follow are those of your row. Then:
 
 1. Write the failing test first: synthetic Raw captures in, Records with exact `available_at` out,
    including a revision, a missing file and a day or time-zone boundary. Its `write_sample(raw_root)`
@@ -198,8 +198,12 @@ follow are those of your row. Then:
    which fields it reads (body, public URL, the document's own title, a native table). The form
    follows the row's "Index & retrieval": `"documents"` for "Keyword (BM25)"; `"table"` when it
    names a table or price lookup, with or without keyword search (a table-form Source's rows are
-   searched by keyword when the Source is named). Rows whose Notes say WAIT need both forms in
-   one Source, which is being added. Nothing reads a payload key the shape does not name, and
+   searched by keyword when the Source is named). A Source that publishes documents and the
+   numbers in them together (a statement and its rate decision, a release and its series values)
+   stays `"documents"` and lists the payload kinds of its rows in `table_kinds`, with a `table`
+   for them: default search finds the documents, and a search naming the Source with the filter
+   `payload_kind` set to a row kind lists the rows (`tests/fixture_sources/fixture_statement_rates/`
+   is a complete example). Nothing reads a payload key the shape does not name, and
    `tests/adapters/test_registry.py` checks your `sample_records` against it. The fields are
    documented in `src/worldreset/adapters/spec.py`. Store each filter's values in the type it
    declares (an `integer` as 101, never "101"): any other type matches no filter once served, so

@@ -138,6 +138,10 @@ def source_guide(sources_response: dict[str, Any]) -> str:
     lines = []
     for item in sources_response["sources"]:
         kind = " Numeric: returns a table." if item["form"] == "table" else ""
+        if item.get("table_kinds"):
+            # A Source of documents and their numbers: the rows only when asked for by kind.
+            kind = (" Its numbers are a table: filter payload_kind "
+                    + " or ".join(item["table_kinds"]) + ".")
         visible = item.get("visible")
         # How far each Source reaches at the session's date: a "latest" value can be years old.
         count = visible["records"] if visible else 0

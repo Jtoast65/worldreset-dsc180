@@ -76,6 +76,9 @@ ROW_LIMIT, ROW_MAX = 100, 200
 HINT_VALUES = 8
 RANKINGS_KEPT = 64        # recent searches whose ranking their cursor pages reuse
 TABLE_SOURCES = frozenset(source for source, spec in SOURCES.items() if spec["form"] == "table")
+# Per documents-form Source that also publishes table rows: the payload kinds of those rows.
+TABLE_KINDS = {source: frozenset(spec["table_kinds"]) for source, spec in SOURCES.items()
+               if spec.get("table_kinds")}
 # "<id>", "<id>#L<n>" (a line to show in context) or "<id>#L<a>-L<b>" (exactly those lines).
 _REF = re.compile(r"^(?P<id>.+?)(?:#L?(?P<line>\d+)(?:-L?(?P<last>\d+))?)?$")
 
@@ -411,6 +414,33 @@ class ResearchService:
             self._columns[cache_key] = values
         return self._columns[cache_key]
 
+    @staticmethod
+    def _names_table_rows(source: str | None, filters: dict[str, Any]) -> bool:
+        """Whether a search shows a documents-form Source's table rows: its ``payload_kind``
+        filter names only table kinds. Naming table and document kinds together is refused."""
+        kinds = TABLE_KINDS.get(source or "")
+        if not kinds or "payload_kind" not in filters:
+            return False
+        condition = filters["payload_kind"]                  # {"eq": kind} or {"in": [kinds]}
+        named = {condition["eq"]} if "eq" in condition else set(condition.get("in", ()))
+        if not named:
+            return False
+        if named <= kinds:
+            return True
+        if named & kinds:
+            raise ResearchError("invalid_filter", f"{source} shows either its documents or its table rows "
+                                f"({', '.join(sorted(kinds))}) in one search; name the table kinds alone.")
+        return False
+
+    def _table_row(self, index: lx.SegmentIndex) -> np.ndarray:
+        """Per local ordinal: whether the Record is a table row of a documents-form Source."""
+        key = ("table-row", *index.identity)
+        if key not in self._tombstones:
+            kinds = TABLE_KINDS.get(index.source_id, frozenset())
+            column = index.columns.get("payload_kind") or [None] * len(index.record_ids)
+            self._tombstones[key] = np.fromiter((kind in kinds for kind in column), bool, len(index.record_ids))
+        return self._tombstones[key]
+
     def _tombstone(self, index: lx.SegmentIndex) -> np.ndarray:
         """Per local ordinal: whether the Record is a tombstone (``core.models.TOMBSTONE``). A
         tombstone only hides the versions it supersedes; it is never a result or a count."""
@@ -440,6 +470,8 @@ class ResearchService:
         """Local ordinals of one segment's visible prefix that pass every filter of a search."""
         index, n, as_of_us = part.index, part.n_visible, prefix.as_of_us
         mask = ~self._tombstone(index)[:n]
+        if source in TABLE_KINDS and args.get("form") != "table":
+            mask &= ~self._table_row(index)[:n]           # default and document searches: documents only
         if self._latest(source, args):
             mask &= prefix.superseded(part)[:n] > as_of_us     # used only as a filter, never returned
         if args["since"] is not None:
@@ -554,7 +586,8 @@ class ResearchService:
                            "last": lx.from_micros(prefix.last()).isoformat()} if prefix.count else None
             items.append({"source": source_id, "name": spec["name"], "purpose": spec["purpose"],
                           "filters": {name: _filter_label(item) for name, item in spec["fields"].items()},
-                          "versions": spec["versions"], "form": spec["form"], "visible": visible})
+                          "versions": spec["versions"], "form": spec["form"],
+                          "table_kinds": sorted(TABLE_KINDS.get(source_id, ())), "visible": visible})
         response = {"as_of": as_of.isoformat(), "sources": items}
         response["view"] = render.sources_view(response)
         if not items:
@@ -599,9 +632,9 @@ class ResearchService:
                 raise ResearchError("invalid_filter", f"Unknown filter {key!r}. {hint}",
                                     retry=None if source else {"tool": "sources", "arguments": {}})
             filters[key] = _condition(source, key, value)
-        table = source in TABLE_SOURCES
+        table = source in TABLE_SOURCES or self._names_table_rows(source, filters)
         limit = min(request.limit or (ROW_LIMIT if table else DOC_LIMIT), ROW_MAX if table else DOC_MAX)
-        args = {"query": query, "source": source, "filters": filters,
+        args = {"query": query, "source": source, "filters": filters, "form": "table" if table else "documents",
                 "since": lx.micros(instant(request.since, "since")) if request.since else None,
                 "until": lx.micros(instant(request.until, "until", upper=True)) if request.until else None,
                 "sort": request.sort, "versions": request.versions, "limit": limit}
@@ -634,7 +667,7 @@ class ResearchService:
                               for part in part_of.values()])
             return built[0]
 
-        form = "table" if source in TABLE_SOURCES else "documents"
+        form = args["form"]
         query_terms = lx.tokens(args["query"] or "")
         # Each entry: (record_id, score, the Record's segment part, its local ordinal).
         ranked: list[tuple[str, float | None, Part, int]] | None = None
@@ -725,7 +758,7 @@ class ResearchService:
             # How far the named Source reaches at this As-of time (its visible prefix only).
             prefix = prefixes.get(source)
             response["scope"]["visible"] = {
-                "records": prefix.count, "first": lx.from_micros(prefix.first()).isoformat(),
+                "records": prefix.count - self._visible_tombstones(prefix), "first": lx.from_micros(prefix.first()).isoformat(),
                 "last": lx.from_micros(prefix.last()).isoformat()} if prefix and prefix.count else None
         if form == "table":
             response |= self._table(source, [records[rid] for rid, *_ in page],
@@ -974,7 +1007,8 @@ class ResearchService:
         values = structured_data(record)
         if record.payload_kind == "image":
             response["image"] = self._image(record)
-        elif not lines or native_table(record) is not None or record.source_id in TABLE_SOURCES:
+        elif (not lines or native_table(record) is not None or record.source_id in TABLE_SOURCES
+              or record.payload_kind in TABLE_KINDS.get(record.source_id, ())):
             response["values"] = values
         response["view"] = render.read_view(response)
         response["receipt"] = self._receipt(as_of, environment, {

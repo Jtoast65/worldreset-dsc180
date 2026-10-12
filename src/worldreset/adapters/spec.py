@@ -53,9 +53,14 @@ Records visible at the As-of time only. Its keys:
   a survey, a revision). Filtering on one shows the versions it names instead of only the latest.
 - ``form``: ``"documents"`` (result list with snippets) or ``"table"`` (compact rows). Table
   Sources are only searched when named, so numeric rows never crowd text search.
-- ``table`` (table form only): ``columns`` as ``(label, payload key)`` pairs listing every value
-  a row's question needs, ``constants`` shown once, sort ``order``, and an optional ``combine``
-  saying how a complete table folds into one extra line (first, last, max, min, sum per key).
+- ``table`` (table form, or a documents-form Source with ``table_kinds``): ``columns`` as
+  ``(label, payload key)`` pairs listing every value a row's question needs, ``constants`` shown
+  once, sort ``order``, and an optional ``combine`` saying how a complete table folds into one
+  extra line (first, last, max, min, sum per key).
+- ``table_kinds`` (documents form only): the payload kinds that are table rows in a Source that
+  publishes documents and the numbers in them together (a statement and its rate decision, a
+  release and its series values). Default search shows the documents only; a search naming the
+  Source with the filter ``payload_kind`` set to a table kind shows those rows as its table.
 - ``cover_page``: ``True`` when documents should open, without an anchor, at their first section
   rather than at a cover page.
 """
@@ -78,7 +83,7 @@ CARD_SECTIONS = ("Records", "Available-at", "Selection and Raw captures", "Licen
 # Sections a card adds when they apply, each placed right before the section named here.
 # "Retrieval": how a Source served by more than exact BM25 is chunked, embedded and evaluated.
 OPTIONAL_CARD_SECTIONS = {"Retrieval": "License and use"}
-OPTIONAL_KEYS = frozenset({"version_fields", "table", "cover_page"})
+OPTIONAL_KEYS = frozenset({"version_fields", "table", "table_kinds", "cover_page"})
 # The shared handlers a payload shape names; research/projection.py implements each of them.
 SHAPE_HANDLERS = {
     "html": "an HTML document; a table row becomes one '| cell | cell' line, headings sections",
@@ -171,12 +176,16 @@ def catalog_problems(catalog: Mapping[str, Any]) -> list[str]:
             problems.append(f"version field {name!r} is not one of the Source's fields")
     if catalog.get("form") not in ("documents", "table"):
         problems.append("form must be 'documents' or 'table'")
-    if catalog.get("form") == "table":
+    kinds = catalog.get("table_kinds")
+    if kinds is not None and (catalog.get("form") != "documents" or not isinstance(kinds, (list, tuple))
+                              or not kinds or not all(isinstance(kind, str) and kind for kind in kinds)):
+        problems.append("table_kinds is a non-empty list of payload kinds, on a documents-form Source only")
+    if catalog.get("form") == "table" or kinds:
         table = catalog.get("table") or {}
         problems += [f"table needs {key!r}" for key in ("columns", "constants", "order")
                      if key not in table]
     elif "table" in catalog:
-        problems.append("only a table-form Source declares 'table'")
+        problems.append("only a table-form Source, or one with table_kinds, declares 'table'")
     return problems
 
 

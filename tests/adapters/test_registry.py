@@ -231,6 +231,16 @@ def test_sample_records_read_as_the_payload_shape_declares(source_id: str, tmp_p
         for record in bodies:
             assert project(record).text, f"{where} handler {shape.handler!r} gives no text: {record.record_id}"
             assert shape.body_field not in structured_data(record)
+        kinds = declared.catalog.get("table_kinds") or ()
+        if kinds:
+            # Documents with their numbers as table rows: the sample holds rows, each with every
+            # value the table shows.
+            columns = [key for _, key in declared.catalog["table"]["columns"]]
+            table_rows = [record for record in records if record.payload_kind in kinds]
+            assert table_rows, f"{package_name(source_id)}: no sample Record of table_kinds {list(kinds)}"
+            for record in table_rows:
+                missing = [key for key in columns if key not in structured_data(record)]
+                assert not missing, f"{package_name(source_id)}: table columns {missing} are not in {record.record_id}"
     else:
         columns = [key for _, key in declared.catalog["table"]["columns"]]
         for record in records:

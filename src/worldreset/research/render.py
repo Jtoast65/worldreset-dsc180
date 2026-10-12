@@ -230,6 +230,8 @@ def sources_view(response: dict[str, Any]) -> str:
             extra.append("amendments shown next to originals")
         if item["form"] == "table":
             extra.append("returns a table")
+        elif item.get("table_kinds"):
+            extra.append("its numbers are a table: filter payload_kind " + " or ".join(item["table_kinds"]))
         lines.append(f"- {item['source']}: {item['name']}. {item['purpose']} Filters: {filters}. "
                      f"{seen}." + (f" ({'; '.join(extra)})" if extra else ""))
     return "\n".join(lines)
