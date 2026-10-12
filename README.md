@@ -16,7 +16,8 @@ Read [CONTEXT.md](CONTEXT.md) before writing code; it defines these terms and th
 | Built | Not built yet |
 |---|---|
 | Typed Records, Lance storage in month segments, atomic Published head | Episodes (Clock, Budget, Forecast state) |
-| Source Adapters on small bounded samples (see Sources) | Questions of the three Question types (judgmental, quant, QA), Forecasts, Resolutions, Scores |
+| Source Adapters on small bounded samples (see Sources) | Forecasts, Resolutions and Scores; the QA question format |
+| The question file format and its checks, for judgmental and quant Questions (see Questions) | |
 | Time-gated HTTP, Python, MCP and CLI reads | Historical backfill beyond the samples, rolling ingestion |
 | Research Tools for agents: `sources`, `search` (exact visible-set BM25; a BM25 + dense hybrid for news by configuration), `read` | Persistent deployment, CI, backup |
 
@@ -98,6 +99,7 @@ src/worldreset/
     embedding/ Embedders: texts to vectors (fake, OpenAI-compatible HTTP, precomputed table)
     retrieval/ Retrievers that rank eligible Records: exact BM25 by default, dense vectors, fusion
   publication.py  publishes Adapter runs: stage, carry other Sources forward, index, move the head
+  questions/   the question file format (JSON lines) and the checks a question set must pass
   api/         the HTTP service: the single place the time gate is enforced
   clients/     thin HTTP-only wrappers: Python client, MCP server, CLI
 scripts/       acquire, dry-run and publish a Source, build the mini world, the new-Source scaffold
@@ -247,6 +249,24 @@ names the Retrievers and any override in effect. When a Retriever cannot run (fo
 embedding server is down, or a visible month has no vectors), the search fails with
 `retriever_unavailable`; it never falls back silently. Operational tooling (dense vectors for a
 whole store, the full news archive, evaluating a Retriever) is kept by the maintainers.
+
+## Questions
+
+A question set is a JSON-lines file, one Question per line, in the format of
+`src/worldreset/questions/model.py`: the Question type (judgmental or quant; QA is on hold), domain
+and class, title and resolution rule, opening time, Prediction times, scheduled resolution, the
+answer a Forecast gives (`binary`, `options`, `brackets` or, for quant, `quantiles` with one target
+per horizon) and the Outcome authority: the Source, the filters that locate its Record, the value
+and whether the first print or the latest version settles it. `tests/questions/examples.jsonl`
+holds worked examples. Check a file before handing it over:
+
+```bash
+uv run python scripts/check-questions.py questions.jsonl --allow-unregistered
+```
+
+`--allow-unregistered` reports an authority Source that is not registered yet as a warning, while
+the Sources are still being built; without it that is an error. The generation pipeline itself
+lives outside this repository.
 
 ## Agent research Tools
 
