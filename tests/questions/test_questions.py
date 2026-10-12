@@ -76,9 +76,9 @@ def test_a_repeated_id_is_an_error() -> None:
 
 def test_the_script_reports_and_exits_on_errors(tmp_path: Path) -> None:
     script = [sys.executable, str(ROOT / "scripts" / "check-questions.py")]
-    run = subprocess.run([*script, str(EXAMPLES), "--allow-unregistered"], capture_output=True, text=True)
+    run = subprocess.run([*script, str(EXAMPLES), "--allow-unregistered"], capture_output=True, text=True, check=False)
     assert run.returncode == 0 and "3 questions read (2 judgmental, 1 quant); 0 errors" in run.stdout
     bad = tmp_path / "bad.jsonl"
     bad.write_text(json.dumps(broken(0, type="qa")) + "\n")
-    run = subprocess.run([*script, str(bad)], capture_output=True, text=True)
+    run = subprocess.run([*script, str(bad)], capture_output=True, text=True, check=False)
     assert run.returncode == 1 and "line 1 (payrolls-2017-09): error: QA Questions are on hold" in run.stdout
