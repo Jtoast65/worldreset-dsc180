@@ -74,10 +74,15 @@ EXAMPLES = (
     Example("forecast-news", "wildfires evacuations", _at("2026-08-03T00:00:00Z"),
             "forecast-news:3394a25f73270de1de24eb9b48816e6b38251a1e17bea71bb44371b68a9a7335",
             _at("2026-08-02T23:59:59.999999Z")),
+    # A link post opens at its creation; the same story posted again an hour later is not
+    # visible yet at 12:00.
+    Example("reddit-submissions", "Russian container ship oil refineries", _at("2026-08-01T12:00:00Z"),
+            "reddit-submissions:t3_1vcl6gk:created", _at("2026-08-01T11:43:17Z")),
     # A comment the archive captured 108 days late, edited three minutes after it was posted at
-    # 22:37:37: the archived text is the edited one, so it opens at the edit, not at the posting.
-    Example("reddit", "S-500 B-52 cruise missile", _at("2019-06-16T00:00:00Z"),
-            "reddit:t1_era93g4:edited-1560638440", _at("2019-06-15T22:40:40Z")),
+    # 22:37:37, so it is visible from 22:40:40; its thread's comments of that day stay under
+    # 16,000 characters, so their bundle closes at the end of the UTC day.
+    Example("reddit-comment-bundles", "S-500 B-52 cruise missile", _at("2019-06-16T00:00:00Z"),
+            "reddit-comment-bundles:t3_bzah9a:2019-06-15:1", _at("2019-06-15T23:59:59.999999Z")),
 )
 
 
@@ -195,14 +200,14 @@ def main() -> None:
     if missing:
         print(f"Registered Sources without a sample under {args.samples}: {', '.join(missing)}")
     print()
-    print(f"{'Source':<17}{'Records':>8}{'Gaps':>6}  Available-at of the first and last Record; Gaps by reason")
+    print(f"{'Source':<24}{'Records':>8}{'Gaps':>6}  Available-at of the first and last Record; Gaps by reason")
     for source, run in runs.items():
         times = sorted(record.available_at for record in run.records)
         span = f"{_when(times[0])} .. {_when(times[-1])}" if times else "no Records"
         gaps = Counter(reason_code(gap.reason) for gap in run.gaps)
-        print(f"{source:<17}{len(run.records):>8}{len(run.gaps):>6}  {span}"
+        print(f"{source:<24}{len(run.records):>8}{len(run.gaps):>6}  {span}"
               + "".join(f"; {reason} x{count}" for reason, count in sorted(gaps.items())))
-    print(f"{'total':<17}{sum(len(run.records) for run in runs.values()):>8}"
+    print(f"{'total':<24}{sum(len(run.records) for run in runs.values()):>8}"
           f"{sum(len(run.gaps) for run in runs.values()):>6}")
 
     service = ResearchService(RecordStore(args.data_root), settings=settings)

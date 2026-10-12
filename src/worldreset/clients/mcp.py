@@ -35,7 +35,7 @@ Each result has a ref; pass it to read. A table row has no ref and is complete a
 
 READ_DESCRIPTION = """Open a record by the ref that search returned. "<id>#L<n>" opens around line n, from its table's header or a few lines before it, and marks the match; "<id>#L<a>-L<b>" shows exactly lines a to b, a page at most, and its more: pages on from there; find="text" jumps to the first line containing that text at or after the ref's line (else from the top) and lists the other lines that contain it.
 Returns numbered lines (about 6,000 characters) with the record's sections and a "more:" ref to continue, or the image. Numeric sources are complete in search's tables.
-Cite evidence as the ref with line numbers, e.g. reddit:<fullname>:<version>#L12-L14."""
+Cite evidence as the ref with line numbers, e.g. reddit-submissions:<fullname>:<version>#L12-L14."""
 
 SOURCES_DESCRIPTION = """List sources with their purpose, filters and the date range visible at this session's date.
 Optional: search works without it. topic narrows the list, e.g. "news"."""

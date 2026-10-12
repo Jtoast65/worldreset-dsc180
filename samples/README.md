@@ -5,9 +5,9 @@ One small, real sample per Source, laid out exactly as its Adapter reads it: eac
 `_manifest.json`, and the `selection.json` the run reads. Nothing here is synthetic and no byte of
 a capture was changed; a sample is a subset of the files `acquire.py` captured into
 `data/raw/<source-id>/`, except news, which is a seeded subsample of real day
-files, and reddit, whose pages were saved without their author fields (below); both are listed
-under URLs that name the change. `.gitattributes` keeps git from converting line endings, which would break the
-digests.
+files, and the two Reddit Sources, whose pages were saved without their author fields (below);
+both are listed under URLs that name the change. `.gitattributes` keeps git from converting line
+endings, which would break the digests.
 
 Build and search all of it with no download and no embedding server:
 
@@ -18,15 +18,16 @@ uv run python scripts/build-mini-world.py --data-root /tmp/mini-world
 `tests/integration/test_mini_world.py` builds it and checks the counts below and one search per
 Source (`EXAMPLES` in the script): it finds its Record at the example's As-of time and not one
 microsecond before the Record's Available-at. Any one Source runs on its own too:
-`uv run python scripts/run-adapter.py --source reddit --raw-root samples/reddit`.
+`uv run python scripts/run-adapter.py --source reddit-comment-bundles --raw-root samples/reddit-comment-bundles`.
 
 ## Expected counts
 
 | Source | Size | Records | Gaps | Available-at of the first and last Record | What it exercises |
 |---|---|---|---|---|---|
 | `forecast-news` | 461 KB | 288 | 14: 12 `article_body_missing`, 2 `day_file_subsampled` | 2026-08-01T23:59:59.999999Z, 2026-08-02T23:59:59.999999Z | a UTC day boundary; rows without a body and the cut days become Gaps |
-| `reddit` | 1,190 KB | 267 | 0 | 2019-06-15T00:15:17Z .. 2026-08-02T23:52:32Z | a day archived 108 days late, whose two edited comments open at their edits; items removed at capture or restored later give no Record and no Gap |
-| total | 1.6 MB (0.6 MB gzipped) | 555 | 14 | | |
+| `reddit-submissions` | 684 KB | 73 | 0 | 2026-08-01T00:40:50Z .. 2026-08-02T23:03:10Z | link and self posts opening at their creation; a page chain with an overlap copy; submissions removed at capture or restored later give no Record and no Gap; a day with no submissions |
+| `reddit-comment-bundles` | 505 KB | 24 | 0 | 2019-06-15T23:59:59.999999Z .. 2026-08-02T23:59:59.999999Z | 194 comments bundled under the hourly 16k rule: 5 bundles close at an hour end, 19 at the end of their UTC day; a day archived 108 days late, whose two edited comments are bundled at their edit times |
+| total | 1.6 MB (0.6 MB gzipped) | 385 | 14 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -50,21 +51,33 @@ sections give the exact requests.
   it and records each cut day as a Gap (`day_file_subsampled`), so the run claims no complete
   day. `NOTICE` names the dataset, its license and the change. Cutting again with the locked
   pyarrow (25.0.1 in `uv.lock`) gives byte-identical files.
-- `reddit`: the whole bounded sample, captured 2026-10-11T10:14Z by `acquire.py`: 11 pages of
-  the Arctic Shift API (`https://arctic-shift.photon-reddit.com/api/{posts|comments}/search`,
-  100 items a page in ascending `created_utc`), every page of r/CredibleDefense submissions and
-  comments on 2019-06-15 (no submissions; 15 comments, retrieved by the archive 108 days late),
-  2026-08-01 and 2026-08-02, r/geopolitics submissions on 2026-08-01 and 02, and r/worldnews
-  submissions on 2026-08-01. The comments of r/geopolitics (1.6 MB for the two days) and of
-  r/worldnews are left out. `selection.json` lists these four parts. Each page is a filtered
-  copy: `acquire.py` removed every key named `author*` from its items, at any depth, before
-  saving it, and its sidecar's `url` is the request URL plus `#without=author*` (`requested_url`
-  keeps the request); the text, including any "u/name" a user wrote, is unchanged, and every
-  other field is kept (the API's `fields=` cannot select `edited`, which the time rule needs). 107 items give no Record and no Gap, counted in the
-  run's extras: 99 deleted or removed when the archive captured them (91 submissions, most of
-  them r/worldnews posts removed within seconds of posting; 8 comments) and 8 whose text only the
-  archive's second fetch, 36 h later, restored (6 submissions, 2 comments). The days are not one
-  window, so the run states no complete-coverage frontier.
+- `reddit-submissions` and `reddit-comment-bundles`: one bounded capture of the Arctic Shift API
+  (`https://arctic-shift.photon-reddit.com/api/{posts|comments}/search`, 100 items a page in
+  ascending `created_utc`), made 2026-10-11T10:14Z by the former single `reddit` Source's
+  `acquire.py` and split between the two Sources unchanged: every page keeps its bytes, its
+  sidecar and its path under the raw root (`submissions/<subreddit>/<day>/page-NNNN.json`,
+  `comments/...`), so each Record's locator is what it was. Each page is a filtered copy:
+  `acquire.py` removed every key named `author*` from its items, at any depth, before saving it,
+  and its sidecar's `url` is the request URL plus `#without=author*` (`requested_url` keeps the
+  request); the text, including any "u/name" a user wrote, is unchanged, and every other field is
+  kept (the API's `fields=` cannot select `edited`, which the time rule needs). Each
+  `selection.json` is the `SAMPLE` of its Source's `acquire.py`; neither sample's days are one
+  window, so neither run states a complete-coverage frontier.
+  - `reddit-submissions/`: 7 pages, every page of r/CredibleDefense submissions on 2019-06-15
+    (none that day), 2026-08-01 and 2026-08-02, r/geopolitics on 2026-08-01 and 02, and
+    r/worldnews on 2026-08-01 (two pages, one item on both). 97 submissions give no Record and no
+    Gap, counted in the run's extras: 91 deleted or removed when the archive captured them, most
+    of them r/worldnews posts removed within seconds of posting, and 6 whose text only the
+    archive's second fetch, 36 h later, restored.
+  - `reddit-comment-bundles/`: 4 pages, every page of r/CredibleDefense comments on 2019-06-15
+    (15 comments, retrieved by the archive 108 days late, two of them edited before then),
+    2026-08-01 (two pages, one item on both) and 2026-08-02. The comments of r/geopolitics
+    (1.6 MB for the two days) and of r/worldnews (about 12,000 a day) are left out. 10 comments
+    give no Record and no Gap: 8 deleted or removed when the archive captured them and 2 restored
+    later. The other 194 make 24 bundle Records: 6 on 2019-06-15 and 9 on each 2026 day; the
+    busiest threads, the daily megathreads of r/CredibleDefense, close at 2026-08-01 08:00, 19:00
+    and 23:00 and 2026-08-02 20:00 and 23:00 UTC, every other bundle at the end of its day. The
+    texts hold 234 to 20,105 characters, so none is cut into pieces.
 
 ## Licenses and attribution
 
@@ -80,11 +93,12 @@ of `samples/`.
   the Apache-2.0 notice (the repository's `LICENSE`) and `forecast-news/NOTICE`, which marks the
   cut day files as changed (§4); keep each article's `url` and `publisher`: article text remains
   its publisher's.
-- `reddit`: Reddit user content through the Arctic Shift archive, which states no license.
-  Reddit's User Agreement says users own their content (§5) and forbids scraping without Reddit's
-  consent (§7); its Data API and Developer Terms, which bind users of Reddit's API, forbid sharing
-  the data and training AI/ML models on it without written approval and ask that deleted or
-  edited content be deleted or modified (Developer Terms §3.3, §4.2, §7.2). Each page keeps its
-  request URL and capture time and holds no author fields; each Record keeps its
-  `permalink_url`. Arctic Shift takes removal requests through a form; this repository tracks
-  none.
+- `reddit-submissions` and `reddit-comment-bundles`: Reddit user content through the Arctic Shift
+  archive, which states no license. Reddit's User Agreement says users own their content (§5) and
+  forbids scraping without Reddit's consent (§7); its Data API and Developer Terms, which bind
+  users of Reddit's API, forbid sharing the data and training AI/ML models on it without written
+  approval and ask that deleted or edited content be deleted or modified (Developer Terms §3.3,
+  §4.2, §7.2). Each page keeps its request URL and capture time and holds no author fields; each
+  submission Record keeps its `permalink_url`, each bundle Record its comments' ids and its
+  thread's `thread_url`. Arctic Shift takes removal requests through a form; this repository
+  tracks none.

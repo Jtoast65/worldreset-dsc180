@@ -9,9 +9,10 @@ example the full 2017-01..2026-08 range of a backfill. Sources without ``acquire
 listed. An ``acquire.py`` that still raises ``NotImplementedError`` (a new Source's stub) is
 reported and the other Sources are acquired; the script then exits with status 1.
 
-    uv run python scripts/acquire-samples.py --source reddit
+    uv run python scripts/acquire-samples.py --source reddit-submissions
     uv run python scripts/acquire-samples.py --source all --contact-email you@ucsd.edu
-    uv run python scripts/acquire-samples.py --source reddit --selection full.json --raw-root /data/raw
+    uv run python scripts/acquire-samples.py --source reddit-comment-bundles --selection full.json \\
+        --raw-root /data/raw
 """
 
 from __future__ import annotations

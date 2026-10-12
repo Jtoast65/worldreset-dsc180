@@ -1,7 +1,8 @@
 """Run one registered Source's Adapter over its Raw captures and publish the run.
 
-    uv run python scripts/publish-source.py --source reddit --raw-root data/raw/reddit \\
-        --data-root data/store --run-id reddit-2026-10-11 --mode fresh
+    uv run python scripts/publish-source.py --source reddit-submissions \\
+        --raw-root data/raw/reddit-submissions --data-root data/store \\
+        --run-id reddit-submissions-2026-10-11 --mode fresh
 
 ``--mode fresh`` makes the run the Source's whole new Source version; ``--mode merge`` adds it
 to the published one and writes only the months it adds or changes. Every other

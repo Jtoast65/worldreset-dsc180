@@ -120,7 +120,7 @@ def test_two_sources_published_from_one_head_keep_both(tmp_path):
     store = RecordStore(tmp_path)
     start = publish(store, [Change(news("aug", ("a", AUG)), "fresh")]).environment_version
     wiki = Change(run(WIKI, "wiki", record(WIKI, "w", AUG)), "fresh")
-    thread = Change(run("reddit", "thread", record("reddit", "q", AUG)), "fresh")
+    thread = Change(run("reddit-submissions", "thread", record("reddit-submissions", "q", AUG)), "fresh")
 
     first = publish(store, [wiki], expected_head=start)
     with pytest.raises(PublishedHeadMoved):
@@ -130,7 +130,7 @@ def test_two_sources_published_from_one_head_keep_both(tmp_path):
     retried = publish(store, [thread])                                # reads the head afresh
     assert retried.previous_environment_version == first.environment_version
     assert retried.carried_forward == tuple(sorted(("forecast-news", WIKI)))
-    assert set(store.resolve().sources) == {"forecast-news", "reddit", WIKI}
+    assert set(store.resolve().sources) == {"forecast-news", "reddit-submissions", WIKI}
     assert store.resolve().sources[WIKI] == first.sources[WIKI].source_version
 
 
@@ -151,7 +151,7 @@ def test_a_head_that_moves_while_indexes_are_built_is_refused(tmp_path, monkeypa
 
     monkeypatch.setattr(publication, "prepare_environment", other_publication_lands_first)
     with pytest.raises(PublishedHeadMoved):
-        publish(store, [Change(run("reddit", "thread", record("reddit", "q", AUG)), "fresh")])
+        publish(store, [Change(run("reddit-submissions", "thread", record("reddit-submissions", "q", AUG)), "fresh")])
     assert store.head() == landed[0]
     assert set(store.resolve().sources) == {"forecast-news", WIKI}
 

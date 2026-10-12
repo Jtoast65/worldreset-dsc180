@@ -73,9 +73,9 @@ def test_a_process_outside_the_tests_registers_only_the_real_sources() -> None:
      "RuntimeError: register the fixture Sources before importing worldreset.research.catalog"),
     # A fixture package named like a real one would be shadowed by it, or shadow it.
     (("import fixture_sources, pathlib, tempfile; root = pathlib.Path(tempfile.mkdtemp()); "
-      "(root / 'reddit').mkdir(); (root / 'reddit' / '__init__.py').write_text(''); "
+      "(root / 'reddit_submissions').mkdir(); (root / 'reddit_submissions' / '__init__.py').write_text(''); "
       "fixture_sources.ROOT = root; fixture_sources.register()"),
-     "ValueError: fixture packages ['reddit'] would shadow real Source packages"),
+     "ValueError: fixture packages ['reddit_submissions'] would shadow real Source packages"),
 ])
 def test_registration_refuses_what_would_hide_a_source(code: str, error: str) -> None:
     failed = python(code)

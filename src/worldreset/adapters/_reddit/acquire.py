@@ -1,13 +1,14 @@
-"""Capture a bounded sample of Reddit submissions and comments from the Arctic Shift API.
+"""Capture Reddit submissions or comments from the Arctic Shift API, for either Reddit Source.
 
 Each API response page is saved as one Raw capture, with its sidecar (request URL, capture time,
-SHA-256), under ``<raw_root>/<kind>s/<subreddit>/<day>/page-NNNN.json``: the names the Adapter
-reads. A page is saved as a filtered copy: every key whose name starts with ``author`` is removed
-from its items, at any depth (``adapter.without_authors``), and the sidecar's ``url`` is the
-request URL plus ``#without=author*``, so it never pairs the API's URL with bytes the API does not
-serve (``requested_url`` keeps the request itself). Text bodies are left as they are. A day is paged in ascending ``created_utc`` order. The API's ``after`` is exclusive, so
+SHA-256), under ``<raw_root>/<kind>s/<subreddit>/<day>/page-NNNN.json``: the names the Adapters
+read (``pages.page_name``). A page is saved as a filtered copy: every key whose name starts with
+``author`` is removed from its items, at any depth (``pages.without_authors``), and the sidecar's
+``url`` is the request URL plus ``#without=author*``, so it never pairs the API's URL with bytes
+the API does not serve (``requested_url`` keeps the request itself). Text bodies are left as
+they are. A day is paged in ascending ``created_utc`` order. The API's ``after`` is exclusive, so
 each next page starts one second before the last item of the page before it and the items
-sharing that second come again (the Adapter collapses the copies). A page with fewer items than
+sharing that second come again (the Adapters collapse the copies). A page with fewer items than
 the limit ends the day.
 
 A page holds every other field the API returns: its ``fields=`` parameter cannot select
@@ -15,10 +16,10 @@ A page holds every other field the API returns: its ``fields=`` parameter cannot
 2026-10-11).
 
 Requests carry a generic User-Agent and nothing that identifies a person: Arctic Shift asks for
-no contact or credentials, so ``contact_email`` is ignored. At most one request a second; a 429
-(rate limit), a 422 (the API's query timeout), a 5xx or a dropped connection is retried after a
-wait that doubles from 2 s (to 60 s) and is never shorter than the ``X-RateLimit-Reset`` the API
-sends (up to 300 s).
+no contact or credentials, so the Sources' ``acquire`` ignores ``contact_email``. At most one
+request a second; a 429 (rate limit), a 422 (the API's query timeout), a 5xx or a dropped
+connection is retried after a wait that doubles from 2 s (to 60 s) and is never shorter than the
+``X-RateLimit-Reset`` the API sends (up to 300 s).
 """
 
 from __future__ import annotations
@@ -33,6 +34,15 @@ from urllib.parse import urlencode
 
 import httpx
 
+from worldreset.adapters._reddit.pages import (
+    API,
+    ENDPOINTS,
+    FILTERED,
+    day_bounds,
+    page_name,
+    without_authors,
+)
+from worldreset.adapters._reddit.selection import read_selection
 from worldreset.adapters.capture import (
     DEFAULT_MAX_BYTES,
     CapturedArtifact,
@@ -40,54 +50,21 @@ from worldreset.adapters.capture import (
     record_capture,
     write_selection,
 )
-from worldreset.adapters.reddit.adapter import (
-    API,
-    ENDPOINTS,
-    FILTERED,
-    day_bounds,
-    page_name,
-    read_selection,
-    without_authors,
-)
 
 HEADERS = {"User-Agent": "WorldReset-research"}    # generic: no e-mail, name or account
 PAGE_LIMIT = 100                                    # the API's largest fixed page
 PAUSE_SECONDS = 1.0                                 # after each request: at most one a second
 RETRIES = 5
 TIMEOUT_SECONDS = 60.0
-# The sample in samples/reddit/ (samples/README.md), every page of each stream: a day the archive
-# captured about 108 days late (r/CredibleDefense 2019-06-15, two comments edited before then),
-# and, next to the news sample's days, r/CredibleDefense submissions and comments on 2026-08-01
-# and 02, r/geopolitics submissions on both days and r/worldnews submissions on 2026-08-01. The
-# comments of r/geopolitics (1.6 MB for the two days) and r/worldnews (about 12,000 a day) are
-# left out.
-SAMPLE: dict[str, Any] = {"parts": [
-    {"subreddits": ["CredibleDefense"], "start_day": "2019-06-15", "end_day": "2019-06-15",
-     "kinds": ["submission", "comment"]},
-    {"subreddits": ["CredibleDefense"], "start_day": "2026-08-01", "end_day": "2026-08-02",
-     "kinds": ["submission", "comment"]},
-    {"subreddits": ["geopolitics"], "start_day": "2026-08-01", "end_day": "2026-08-02",
-     "kinds": ["submission"]},
-    {"subreddits": ["worldnews"], "start_day": "2026-08-01", "end_day": "2026-08-01",
-     "kinds": ["submission"]},
-]}
 SAMPLE_MAX_PAGES = 50                               # per stream; a longer one is a Gap, not a loss
 
 
-def acquire(raw_root: Path, selection: Mapping[str, Any], *,
-            contact_email: str | None = None) -> dict[str, Any]:
-    """Capture what ``selection`` names (``SAMPLE`` for the sample, any other range for a
-    backfill) and write its selection.json. ``contact_email`` is not sent."""
-    del contact_email
-    return acquire_selection(raw_root, selection, max_pages=SAMPLE_MAX_PAGES)
-
-
-def acquire_selection(raw_root: Path, selection: Mapping[str, Any], *, page_limit: int = PAGE_LIMIT,
-                      max_pages: int = 1000) -> dict[str, Any]:
-    """Capture every page of each (kind, subreddit, day) stream the selection names, up to
+def acquire_selection(raw_root: Path, selection: Mapping[str, Any], kind: str, *,
+                      page_limit: int = PAGE_LIMIT, max_pages: int = 1000) -> dict[str, Any]:
+    """Capture every page of each (subreddit, day) stream of ``kind`` the selection names, up to
     ``max_pages`` pages per stream, and write the selection the Adapter reads."""
     streams = read_selection(selection)             # refuses a bad selection before any request
-    for day, subreddit, kind in streams:
+    for day, subreddit in streams:
         _capture_stream(Path(raw_root), kind, subreddit, day, page_limit=page_limit,
                         max_pages=max_pages)
     write_selection(raw_root, selection)
