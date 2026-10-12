@@ -173,7 +173,9 @@ structure only, and the rules to follow are those of your row. Then:
    A Source read only as whole snapshots of a table (a leaderboard each week, a registry dump
    each month) compares consecutive snapshots with `src/worldreset/adapters/snapshot_rows.py`:
    a row that is new or changed is a new version, and a row that is gone is a tombstone that
-   hides it from that snapshot's time on. `tests/fixture_sources/fixture_snapshot_table/` is a
+   hides it from that snapshot's time on. A search then shows the table as of the latest
+   snapshot visible, and `until` shows an earlier day's table. Store the snapshot a value comes
+   from as `since` (see `snapshot_rows.py`). `tests/fixture_sources/fixture_snapshot_table/` is a
    complete example with an Adapter and a sample.
 3. Implement `acquire.py`: `acquire(raw_root, selection)` captures exactly what the selection
    names, for any time range, and writes the `selection.json` the Adapter reads; `SAMPLE` is the
@@ -203,9 +205,11 @@ structure only, and the rules to follow are those of your row. Then:
    searched by keyword when the Source is named). A Source that publishes documents and the
    numbers in them together (a statement and its rate decision, a release and its series values)
    stays `"documents"` and lists the payload kinds of its rows in `table_kinds`, with a `table`
-   for them: default search finds the documents, and a search naming the Source with the filter
-   `payload_kind` set to a row kind lists the rows (`tests/fixture_sources/fixture_statement_rates/`
-   is a complete example). Nothing reads a payload key the shape does not name, and
+   for them, and in `table_link` the filter field a document and its rows share (a meeting date,
+   a release id): default search finds the documents, each document says how many rows it has
+   and the search that lists them, and a search naming the Source with the filter `payload_kind`
+   set to a row kind lists the rows (`tests/fixture_sources/fixture_statement_rates/` is a
+   complete example). Nothing reads a payload key the shape does not name, and
    `tests/adapters/test_registry.py` checks your `sample_records` against it. The fields are
    documented in `src/worldreset/adapters/spec.py`. Store each filter's values in the type it
    declares (an `integer` as 101, never "101"): any other type matches no filter once served, so
@@ -275,7 +279,8 @@ The MCP server exposes three Tools. The launcher binds the As-of time; no Tool l
 - `search`: with `query`, the Records visible at the As-of time ranked by each Source's Retriever
   (exact BM25 unless the Source names another); without it, newest first. Optional `source`, `filters` (natural spellings such as `{"capture_day": "2026/8/1"}`,
   lists, `{"from", "to"}` ranges), `since`/`until`, `sort`, `versions`, `limit` and `cursor`.
-  Revised Sources show the latest visible version by default. Numeric Sources return one compact
+  Revised Sources show the latest visible version by default, as of `until` when it is given
+  (the latest value of an earlier day). Numeric Sources return one compact
   table and are searched only when named.
 - `read`: opens a result `ref` as numbered lines with a section map; `<id>#L<n>` opens around a
   line, `<id>#L<a>-L<b>` shows exactly those lines, `find` jumps to text.

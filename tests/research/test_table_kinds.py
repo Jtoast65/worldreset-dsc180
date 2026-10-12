@@ -89,12 +89,37 @@ def test_a_later_meeting_changes_nothing_an_earlier_table_shows(tmp_path: Path, 
 @pytest.mark.parametrize("change, problem", [
     ({"form": "table"}, "table_kinds"),
     ({"table_kinds": []}, "table_kinds"),
-    ({"table_kinds": None, "table": {"columns": [], "constants": [], "order": []}}, "only a table-form Source"),
+    ({"table_kinds": None, "table_link": None, "table": {"columns": [], "constants": [], "order": []}},
+     "only a table-form Source"),
+    ({"table_link": None}, "table_link must name"),
+    ({"table_link": "no_such_field"}, "table_link must name"),
+    ({"table_kinds": None}, "only a Source with table_kinds declares table_link"),
 ])
 def test_table_kinds_belong_to_documents_sources_with_a_table(change: dict, problem: str) -> None:
     from worldreset.adapters.registry import spec
 
     catalog = {**spec(SOURCE).catalog, **change}
-    if catalog.get("table_kinds") is None:
-        catalog.pop("table_kinds")
+    for key in ("table_kinds", "table_link"):
+        if catalog.get(key) is None:
+            catalog.pop(key, None)
     assert any(problem in item for item in catalog_problems(catalog))
+
+
+def test_counts_and_links_tell_documents_from_rows(tmp_path: Path, bm25_settings) -> None:
+    """The named scope counts documents and table rows apart, and each statement says where its
+    numbers are: how many rows, and the exact search that lists them."""
+    service = published(tmp_path, sample_run(tmp_path), bm25_settings)
+    named = service.search(SearchRequest(context=AFTER_BOTH, source=SOURCE))
+    visible = named["scope"]["visible"]
+    assert (visible["records"], visible["documents"], visible["table_rows"]) == (4, 2, 2)
+    assert "(4 visible: 2 documents, 2 table rows," in named["view"]
+    link = named["results"][0]["table"]
+    assert link == {"rows": 1, "search": {"source": SOURCE,
+                                          "filters": {"payload_kind": "rate_decision", "meeting": "2025-01-29"}}}
+    assert ('table: 1 row · search(source="fixture-statement-rates", filters={"payload_kind": "rate_decision", '
+            '"meeting": "2025-01-29"})') in named["view"]
+    followed = service.search(SearchRequest(context=AFTER_BOTH, **link["search"]))
+    assert [row[0] for row in followed["rows"]] == ["2025-01-29"]
+    read = service.read(ReadRequest(context=AFTER_BOTH, ref=f"{SOURCE}:2025-01-29:statement"))
+    assert read["table"] == link and "table: 1 row" in read["view"]
+    assert "visible: 4 records: 2 documents, 2 table rows" in service.sources(SourcesRequest(context=AFTER_BOTH))["view"]

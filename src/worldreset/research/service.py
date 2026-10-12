@@ -453,6 +453,40 @@ class ResearchService:
     def _visible_tombstones(self, prefix: VisiblePrefix) -> int:
         return sum(int(self._tombstone(part.index)[:part.n_visible].sum()) for part in prefix.parts)
 
+    def _reach(self, prefix: VisiblePrefix, source: str) -> dict[str, Any] | None:
+        """How far a Source reaches at the As-of time: its visible Records (tombstones left out;
+        documents and table rows apart for a Source with ``table_kinds``) and their time span."""
+        if not prefix.count:
+            return None          # an empty visible prefix looks exactly like an unpublished Source
+        reach: dict[str, Any] = {"records": prefix.count - self._visible_tombstones(prefix),
+                                 "first": lx.from_micros(prefix.first()).isoformat(),
+                                 "last": lx.from_micros(prefix.last()).isoformat()}
+        if source in TABLE_KINDS:
+            rows = sum(int((self._table_row(part.index)[:part.n_visible]
+                            & ~self._tombstone(part.index)[:part.n_visible]).sum()) for part in prefix.parts)
+            reach |= {"documents": reach["records"] - rows, "table_rows": rows}
+        return reach
+
+    def _linked_rows(self, prefix: VisiblePrefix, record: Record) -> dict[str, Any] | None:
+        """For a document of a Source with ``table_link``: how many of its table rows are
+        visible (latest versions only, where versions replace) and the search that lists them."""
+        source = record.source_id
+        link = SOURCES.get(source, {}).get("table_link")
+        if not link or record.payload_kind in TABLE_KINDS.get(source, ()) or record.payload.get(link) is None:
+            return None
+        value, count = record.payload[link], 0
+        replace = SOURCES[source]["versions"] == "replace"
+        for part in prefix.parts:
+            index, n = part.index, part.n_visible
+            column = index.columns.get(link) or [None] * len(index.record_ids)
+            rows, gone = self._table_row(index), self._tombstone(index)
+            superseded = prefix.superseded(part) if replace else None
+            count += sum(1 for i in range(n) if rows[i] and not gone[i] and column[i] == value
+                         and (superseded is None or superseded[i] > prefix.as_of_us))
+        kinds = sorted(TABLE_KINDS[source])
+        return {"rows": count, "search": {"source": source, "filters": {
+            "payload_kind": kinds[0] if len(kinds) == 1 else kinds, link: value}}}
+
     @staticmethod
     def _latest(source: str, args: dict[str, Any]) -> bool:
         """Whether only the latest visible version of each business object is eligible.
@@ -473,7 +507,11 @@ class ResearchService:
         if source in TABLE_KINDS and args.get("form") != "table":
             mask &= ~self._table_row(index)[:n]           # default and document searches: documents only
         if self._latest(source, args):
-            mask &= prefix.superseded(part)[:n] > as_of_us     # used only as a filter, never returned
+            # The latest version as of the search's end: its until, or else the As-of time. A
+            # version after that end never hides an earlier one (asking for the board of an
+            # earlier day shows that day's board).
+            end = as_of_us if args["until"] is None else min(as_of_us, args["until"])
+            mask &= prefix.superseded(part)[:n] > end          # used only as a filter, never returned
         if args["since"] is not None:
             mask &= index.available[:n] >= args["since"]
         if args["until"] is not None:
@@ -579,11 +617,7 @@ class ResearchService:
             visible = None
             ref = manifest.sources.get(source_id)
             if ref is not None:
-                prefix = self.indexes.visible(ref, as_of_us)
-                # An empty visible prefix looks exactly like an unpublished Source. Tombstones
-                # are not Records an agent can find, so they are not counted.
-                visible = {"records": prefix.count - self._visible_tombstones(prefix), "first": lx.from_micros(prefix.first()).isoformat(),
-                           "last": lx.from_micros(prefix.last()).isoformat()} if prefix.count else None
+                visible = self._reach(self.indexes.visible(ref, as_of_us), source_id)
             items.append({"source": source_id, "name": spec["name"], "purpose": spec["purpose"],
                           "filters": {name: _filter_label(item) for name, item in spec["fields"].items()},
                           "versions": spec["versions"], "form": spec["form"],
@@ -757,9 +791,7 @@ class ResearchService:
         if source:
             # How far the named Source reaches at this As-of time (its visible prefix only).
             prefix = prefixes.get(source)
-            response["scope"]["visible"] = {
-                "records": prefix.count - self._visible_tombstones(prefix), "first": lx.from_micros(prefix.first()).isoformat(),
-                "last": lx.from_micros(prefix.last()).isoformat()} if prefix and prefix.count else None
+            response["scope"]["visible"] = self._reach(prefix, source) if prefix else None
         if form == "table":
             response |= self._table(source, [records[rid] for rid, *_ in page],
                                     complete=offset == 0 and len(page) == total)
@@ -856,6 +888,8 @@ class ResearchService:
                 for cell in table["cells"][:8])
         if record.payload_kind == "image":
             item["image"] = True
+        if (linked := self._linked_rows(prefix, record)) is not None:
+            item["table"] = linked
         if score is not None:
             item["score"] = score            # trusted JSON only; the rendered view shows order
         return item
@@ -944,7 +978,7 @@ class ResearchService:
             "url": source_url(record),
             "lines": {"from": 0, "to": 0, "total": len(lines)}, "content": [], "sections": [],
             "match": None, "pinned": [], "found": None, "values": None, "image": None, "next": None,
-            "note": None}
+            "note": None, "table": self._linked_rows(prefix, record)}
         if lines:
             total = len(lines)
             sections = [[" ".join(title.split()), number] for title, number in section_lines(projection, lines)]

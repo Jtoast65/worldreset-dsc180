@@ -37,14 +37,29 @@ def _day(iso: str) -> str:
     return when(iso)[:10]
 
 
+def _split(visible: dict[str, Any]) -> str:
+    """": 2 documents, 2 table rows" for a Source of documents with table rows, else nothing."""
+    if "table_rows" not in visible:
+        return ""
+    return (f": {visible['documents']} document{'s' if visible['documents'] != 1 else ''}, "
+            f"{visible['table_rows']} table row{'s' if visible['table_rows'] != 1 else ''}")
+
+
+def _table_link(linked: dict[str, Any]) -> str:
+    """Where a document's numbers are: how many rows, and the exact search that lists them."""
+    count, call = linked["rows"], linked["search"]
+    return (f"table: {count} row{'s' if count != 1 else ''} · search(source={json.dumps(call['source'])}, "
+            f"filters={json.dumps(call['filters'], ensure_ascii=False)})")
+
+
 def _scope_line(response: dict[str, Any]) -> str:
     scope = response["scope"]
     parts = [f"as of {when(response['as_of'])}"]
     if scope.get("source"):
         # How far the named Source reaches now: a "latest" value can be years old.
         visible = scope.get("visible")
-        reach = (f"{visible['records']} visible, {_day(visible['first'])} → {_day(visible['last'])} UTC"
-                 if visible else "none visible yet")
+        reach = (f"{visible['records']} visible{_split(visible)}, {_day(visible['first'])} → "
+                 f"{_day(visible['last'])} UTC" if visible else "none visible yet")
         parts.append(f"source {scope['source']} ({reach})" if "visible" in scope else f"source {scope['source']}")
     else:
         parts.append("all document sources")
@@ -106,6 +121,8 @@ def search_view(response: dict[str, Any]) -> str:
         lines.append("   " + " · ".join(meta))
         if item.get("values"):
             lines.append(f"   values: {item['values']}")
+        if item.get("table"):
+            lines.append("   " + _table_link(item["table"]))
         if item.get("snippet"):
             lines.append(f"   {item['snippet']}")
         if item.get("image"):
@@ -180,6 +197,8 @@ def read_view(response: dict[str, Any]) -> str:
     lines.append(" · ".join(meta))
     if response.get("url"):
         lines.append(f"url {response['url']}")
+    if response.get("table"):
+        lines.append(_table_link(response["table"]))
     sections = response.get("sections") or []
     if sections:
         shown = sections[:MAX_SECTIONS]
@@ -220,7 +239,7 @@ def sources_view(response: dict[str, Any]) -> str:
         filters = ", ".join(f"{name} ({spec})" for name, spec in item["filters"].items())
         visible = item.get("visible")
         count = visible["records"] if visible else 0
-        seen = (f"visible: {count} record{'s' if count != 1 else ''}, "
+        seen = (f"visible: {count} record{'s' if count != 1 else ''}{_split(visible)}, "
                 f"{when(visible['first'])[:10]} → {when(visible['last'])[:10]} UTC"
                 if visible and visible["records"] else "visible: none yet")
         extra = []

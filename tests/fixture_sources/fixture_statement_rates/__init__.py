@@ -31,7 +31,7 @@ SPEC = SourceSpec(
         "fields": {"meeting": field("string", "Meeting date YYYY-MM-DD", fmt="date")},
         "time_semantics": "A statement and its decision are visible at the statement's release.",
         "versions": None, "form": "documents",
-        "table_kinds": ["rate_decision"],
+        "table_kinds": ["rate_decision"], "table_link": "meeting",
         "table": {"columns": [("meeting", "meeting"), ("lower %", "lower"), ("upper %", "upper")],
                   "constants": [], "order": ["meeting"]},
     },

@@ -19,6 +19,11 @@ Rules the Adapter keeps:
   ``order`` one type for the whole Source: a date string ("2025-03-01"), a capture timestamp
   ("20250301120000") or an integer.
 - The Source's ``SPEC`` declares ``"versions": "replace"``: only replaced versions are hidden.
+- Store the snapshot a row's value comes from as ``since``, not ``snapshot``: a row unchanged in
+  later snapshots keeps the first one, so a field named after "the snapshot" would read as the
+  board's date. Say in the catalog ``purpose`` that a search shows the board as of the latest
+  visible snapshot and that ``until`` gives an earlier day's board; filtering on ``since`` finds
+  only the rows that changed in that snapshot.
 
     rows = {"model-x": {"model": "model-x", "score": 1287}, ...}
     snapshot = Snapshot("2025-03-01", "2025-03-01", available_at, availability, provenance, rows)
@@ -103,7 +108,7 @@ def tombstone(source_id: str, archetype: str, logical_key: str, snapshot: Snapsh
     """The Record saying ``logical_key`` is gone from ``snapshot`` on.
 
     ``payload`` may carry the values of the Source's version fields (for example
-    ``{"snapshot": "2025-03-01"}``), so that a filter naming the snapshot finds the deletion too;
+    ``{"since": "2025-03-01"}``), so that a filter naming the snapshot finds the deletion too;
     it holds no text.
     """
     return Record(

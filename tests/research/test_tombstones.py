@@ -96,3 +96,13 @@ def test_publication_refuses_tombstones_of_a_source_without_replace_versions(tmp
     run = AdapterRun("bad", "fixture-candles", {}, (tombstone("fixture-candles", "market_prices", "k", gone, "fixture"),))
     with pytest.raises(publication.PublicationRefused, match="versions"):
         publication.publish(RecordStore(tmp_path), [publication.Change(run, "fresh")])
+
+
+def test_until_shows_the_board_of_an_earlier_day(tmp_path: Path, bm25_settings) -> None:
+    """From 20 January, ``until`` gives the board as it stood then: the latest version as of
+    that day, not the latest now; ``since`` alone finds only the rows a snapshot changed."""
+    service = published(tmp_path, sample_run(tmp_path), bm25_settings)
+    assert rows(service, 20, until="2025-01-06") == [["model-a", 1200, "2025-01-05"], ["model-b", 1180, "2025-01-05"]]
+    assert rows(service, 20, until="2025-01-13") == [["model-b", 1215, "2025-01-12"]]
+    assert rows(service, 20, filters={"since": "2025-01-19"}) == [["model-a", 1190, "2025-01-19"],
+                                                                   ["model-c", 1230, "2025-01-19"]]

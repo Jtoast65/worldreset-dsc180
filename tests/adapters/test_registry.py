@@ -241,6 +241,11 @@ def test_sample_records_read_as_the_payload_shape_declares(source_id: str, tmp_p
             for record in table_rows:
                 missing = [key for key in columns if key not in structured_data(record)]
                 assert not missing, f"{package_name(source_id)}: table columns {missing} are not in {record.record_id}"
+            # A document and its rows share the table_link value, which is how one leads to the other.
+            link = declared.catalog["table_link"]
+            shared = ({r.payload.get(link) for r in records if r.payload_kind not in kinds}
+                      & {r.payload.get(link) for r in table_rows}) - {None}
+            assert shared, f"{package_name(source_id)}: no sample document shares its {link!r} with a table row"
     else:
         columns = [key for _, key in declared.catalog["table"]["columns"]]
         for record in records:

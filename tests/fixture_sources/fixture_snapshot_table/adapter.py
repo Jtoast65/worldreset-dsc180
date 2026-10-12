@@ -63,13 +63,13 @@ class FixtureSnapshotTableAdapter:
             snapshot, key = change.snapshot, f"{board}:{change.key}"
             if change.deleted:
                 recorder.record(tombstone(SOURCE_ID, ARCHETYPE, key, snapshot, LICENSE_TAG,
-                                          payload={"snapshot": snapshot.vintage_key}))
+                                          payload={"since": snapshot.vintage_key}))
                 continue
             recorder.record(Record(
                 record_id=f"{SOURCE_ID}:{key}:{snapshot.vintage_key}", source_id=SOURCE_ID,
                 archetype=ARCHETYPE, logical_key=key, vintage_key=snapshot.vintage_key,
                 native_order=snapshot.order, available_at=snapshot.available_at,
                 availability=snapshot.availability, payload_kind="row",
-                payload={**change.row, "snapshot": snapshot.vintage_key},
+                payload={**change.row, "since": snapshot.vintage_key},
                 provenance=dict(snapshot.provenance), license_tag=LICENSE_TAG))
         return recorder.finish()

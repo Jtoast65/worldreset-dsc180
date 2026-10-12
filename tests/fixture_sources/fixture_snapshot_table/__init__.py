@@ -2,7 +2,8 @@
 
 One Record per row version: a row that is new or changed in a snapshot, and a tombstone for a row
 a snapshot no longer holds (``worldreset/adapters/snapshot_rows.py``). Versions ``replace`` and
-are named by ``snapshot``; ``score`` is an integer filter. It has a small Adapter and
+are named by ``since``, the snapshot from which a row holds its value (a row unchanged in later
+snapshots keeps it); ``score`` is an integer filter. It has a small Adapter and
 ``sample.py``: the example for Sources that publish whole snapshots of a table. See
 ``tests/fixture_sources``.
 """
@@ -15,7 +16,7 @@ from worldreset.core.models import Record
 
 def title(record: Record) -> str:
     p = record.payload
-    return f"{p.get('model')} on the leaderboard of {p.get('snapshot')}: score {p.get('score')}"
+    return f"{p.get('model')} on the leaderboard: score {p.get('score')} since the snapshot of {p.get('since')}"
 
 
 SPEC = SourceSpec(
@@ -24,14 +25,16 @@ SPEC = SourceSpec(
     catalog={
         "name": "Fixture leaderboard snapshots (tests only)",
         "topics": ["fixture", "table", "leaderboard", "snapshot"],
-        "purpose": "Model scores on a leaderboard, as each weekly snapshot showed them.",
+        "purpose": "Model scores on a weekly leaderboard: the board as of the latest snapshot "
+                   "visible; for the board of an earlier day, search with until set to that day.",
         "fields": {"model": field("string", "Model name", match="contains"),
-                   "snapshot": field("string", "Snapshot date YYYY-MM-DD", fmt="date"),
+                   "since": field("string", "Snapshot (YYYY-MM-DD) from which the row holds this value",
+                                  fmt="date"),
                    "score": field("integer", "Leaderboard score")},
         "time_semantics": "Each snapshot is visible at its publication time; a row gone from a "
                           "snapshot is hidden from that time on.",
-        "versions": "replace", "version_fields": ["snapshot"], "form": "table",
-        "table": {"columns": [("model", "model"), ("score", "score"), ("snapshot", "snapshot")],
+        "versions": "replace", "version_fields": ["since"], "form": "table",
+        "table": {"columns": [("model", "model"), ("score", "score"), ("since", "since")],
                   "constants": [], "order": ["model"]},
     },
     title=title,

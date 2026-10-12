@@ -45,7 +45,7 @@ def test_snapshots_must_come_in_order_with_one_order_type(second: Snapshot) -> N
 def test_a_tombstone_supersedes_the_row_version_it_deletes() -> None:
     gone = snapshot(12, {})
     record = tombstone("fixture-snapshot-table", "web_page_snapshots", "arena:a", gone, "fixture",
-                       payload={"snapshot": gone.vintage_key})
-    assert record.payload_kind == TOMBSTONE and record.payload == {"snapshot": "2025-01-12"}
+                       payload={"since": gone.vintage_key})
+    assert record.payload_kind == TOMBSTONE and record.payload == {"since": "2025-01-12"}
     assert record.native_order == gone.order       # above the 2025-01-05 version it deletes
     assert record.available_at == gone.available_at and record.logical_key == "arena:a"

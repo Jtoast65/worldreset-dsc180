@@ -61,6 +61,9 @@ Records visible at the As-of time only. Its keys:
   publishes documents and the numbers in them together (a statement and its rate decision, a
   release and its series values). Default search shows the documents only; a search naming the
   Source with the filter ``payload_kind`` set to a table kind shows those rows as its table.
+- ``table_link`` (with ``table_kinds``): the filter field a document and its rows share (a
+  meeting date, a release id). Each document's result and read then say how many rows it has
+  visible and give the exact search that lists them.
 - ``cover_page``: ``True`` when documents should open, without an anchor, at their first section
   rather than at a cover page.
 """
@@ -83,7 +86,7 @@ CARD_SECTIONS = ("Records", "Available-at", "Selection and Raw captures", "Licen
 # Sections a card adds when they apply, each placed right before the section named here.
 # "Retrieval": how a Source served by more than exact BM25 is chunked, embedded and evaluated.
 OPTIONAL_CARD_SECTIONS = {"Retrieval": "License and use"}
-OPTIONAL_KEYS = frozenset({"version_fields", "table", "table_kinds", "cover_page"})
+OPTIONAL_KEYS = frozenset({"version_fields", "table", "table_kinds", "table_link", "cover_page"})
 # The shared handlers a payload shape names; research/projection.py implements each of them.
 SHAPE_HANDLERS = {
     "html": "an HTML document; a table row becomes one '| cell | cell' line, headings sections",
@@ -180,6 +183,11 @@ def catalog_problems(catalog: Mapping[str, Any]) -> list[str]:
     if kinds is not None and (catalog.get("form") != "documents" or not isinstance(kinds, (list, tuple))
                               or not kinds or not all(isinstance(kind, str) and kind for kind in kinds)):
         problems.append("table_kinds is a non-empty list of payload kinds, on a documents-form Source only")
+    link = catalog.get("table_link")
+    if kinds and link not in (catalog.get("fields") or {}):
+        problems.append("table_link must name the filter field a document and its table rows share")
+    if link is not None and not kinds:
+        problems.append("only a Source with table_kinds declares table_link")
     if catalog.get("form") == "table" or kinds:
         table = catalog.get("table") or {}
         problems += [f"table needs {key!r}" for key in ("columns", "constants", "order")
