@@ -31,6 +31,9 @@ uv run pytest -q
 uv run ruff check src scripts tests
 ```
 
+Working with a coding agent: [AGENTS.md](AGENTS.md) holds the rules it should follow (Codex and
+Cursor read it; for Claude Code, put `@AGENTS.md` in your own `CLAUDE.md`, which git ignores).
+
 The tests need no download or network: they build synthetic Raw captures, and
 `tests/integration/test_mini_world.py` uses the real ones in `samples/`.
 
@@ -103,8 +106,10 @@ src/worldreset/
   questions/   the question file format (JSON lines) and the checks a question set must pass
   api/         the HTTP service: the single place the time gate is enforced
   clients/     thin HTTP-only wrappers: Python client, MCP server, CLI
+src/question_pipeline/  the question-generation pipeline: stages to build, the target allocation
 scripts/       acquire, dry-run and publish a Source, build the mini world, the new-Source scaffold
 samples/       a small real sample of each Source's Raw captures: the mini world
+question_sets/ accepted question sets and their review results
 tests/         mirrors src/; tests/adapters/test_registry.py checks every Source package;
                tests/fixture_sources/ holds test-only Sources the shared tests run on
 ```
@@ -273,8 +278,14 @@ uv run python scripts/check-questions.py questions.jsonl --allow-unregistered
 ```
 
 `--allow-unregistered` reports an authority Source that is not registered yet as a warning, while
-the Sources are still being built; without it that is an error. The generation pipeline itself
-lives outside this repository.
+the Sources are still being built; without it that is an error.
+
+The generation pipeline is `src/question_pipeline/`, a package of its own beside `worldreset`: its
+docstring says what is fixed (the format, the checks, the target allocation in `allocation.py`)
+and what is to be built, one module per stage. Its dependencies go in the `questions` group
+(`uv add --group questions <package>`, then `uv sync --group questions`), so the environment
+never depends on them. Working files go under the git-ignored `data/questions/`; an accepted set
+and its review results go under [question_sets/](question_sets/README.md).
 
 ## Agent research Tools
 

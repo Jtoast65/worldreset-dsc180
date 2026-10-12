@@ -31,6 +31,7 @@ blobs/
 .codex/
 .cursor/
 .playwright-mcp/
+CLAUDE.md
 CLAUDE.local.md
 
 # Operational tooling the maintainers keep in a separate local repository of its own.
