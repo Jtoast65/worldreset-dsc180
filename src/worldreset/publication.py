@@ -49,7 +49,7 @@ from uuid import uuid4
 
 from worldreset.adapters.capture import CapturedArtifact, load_capture
 from worldreset.adapters.registry import package_name, source_ids, spec
-from worldreset.core.models import AdapterRun
+from worldreset.core.models import TOMBSTONE, AdapterRun
 from worldreset.research.retrieval import prepare_environment
 from worldreset.research.retrieval.settings import RetrievalSettings
 from worldreset.research.service import mistyped_filter_value
@@ -200,6 +200,13 @@ def _refuse_bad_changes(changes: Sequence[Change]) -> None:
                 f"{source_id}: {problem}. Make the Adapter store the declared type, or declare the "
                 f"type it stores in SPEC.catalog['fields'] (worldreset/adapters/{package_name(source_id)}/"
                 "__init__.py); nothing was published")
+        # A tombstone hides only versions it replaces; under another policy it would hide nothing.
+        if spec(source_id).catalog["versions"] != "replace" and any(
+                record.payload_kind == TOMBSTONE for record in change.run.records):
+            raise PublicationRefused(
+                f"{source_id} emits tombstones but its SPEC versions is "
+                f"{spec(source_id).catalog['versions']!r}: declare \"versions\": \"replace\" "
+                "(worldreset/adapters/snapshot_rows.py); nothing was published")
 
 
 def _read_head(store: RecordStore) -> tuple[str | None, dict[str, SourceVersionRef]]:

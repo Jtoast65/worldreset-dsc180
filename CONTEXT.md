@@ -30,6 +30,10 @@ _Avoid_: valid_time, event time, timestamp
 The version of a value as it stood at a given Available-at. A later content revision is a new Record with its own evidence-backed Available-at, never an overwrite; this is distinct from an internal corpus version.
 _Avoid_: revision (as the noun for the version), snapshot
 
+**Tombstone**:
+A version of a business object saying it was deleted from the Source, for example a row gone from a table published only as whole snapshots. From its Available-at on it hides the earlier versions; it is never a result, and a later version brings the object back.
+_Avoid_: deletion record, null row
+
 **First print**:
 The first public Vintage of a value, before any revision. It stays a Record of its own; a Question whose rule names the first print settles on it, never on today's revised value.
 _Avoid_: original value, advance estimate (unless it is the provider's own name for the release)

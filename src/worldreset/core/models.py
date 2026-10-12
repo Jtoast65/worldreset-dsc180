@@ -14,6 +14,15 @@ from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 Precision = Literal["exact", "day", "month"]
+
+# The payload kind of a tombstone: a version of a business object saying the object was deleted
+# from the Source (a row gone from a table that is published only as whole snapshots). It has
+# the object's logical_key, a native_order above the version it deletes, the time the deletion
+# became public as its available_at, and no text. Search never returns it; as the latest version
+# of its object it hides the earlier ones from its own available_at on, and a later version
+# brings the object back. Only Sources with "replace" versions emit it
+# (worldreset/adapters/snapshot_rows.py builds them).
+TOMBSTONE = "tombstone"
 AvailabilityBasis = Literal[
     "direct_public_time", "source_declared_time", "exact_payload_capture"
 ]

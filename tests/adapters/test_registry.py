@@ -47,7 +47,7 @@ from worldreset.adapters.spec import (
     SourceSpec,
     field,
 )
-from worldreset.core.models import AdapterRunManifest, AvailabilityEvidence, Record
+from worldreset.core.models import TOMBSTONE, AdapterRunManifest, AvailabilityEvidence, Record
 from worldreset.research.chunking import chunk_identity
 from worldreset.research.projection import project, projection_identity, source_url, structured_data
 from worldreset.research.service import mistyped_filter_value, stored_value_fits
@@ -234,6 +234,8 @@ def test_sample_records_read_as_the_payload_shape_declares(source_id: str, tmp_p
     else:
         columns = [key for _, key in declared.catalog["table"]["columns"]]
         for record in records:
+            if record.payload_kind == TOMBSTONE:
+                continue                                # a deletion shows no row
             missing = [key for key in columns if key not in structured_data(record)]
             assert not missing, f"{package_name(source_id)}: table columns {missing} are not in {record.record_id}"
             assert project(record).text == ""
@@ -245,6 +247,10 @@ def test_sample_records_read_as_the_payload_shape_declares(source_id: str, tmp_p
                   if table["format"] == "native_rows"]
         assert tables and all(table["rows"] for table in tables), \
             f"{where} table_field {shape.table_field!r} holds no table with cells"
+    if any(record.payload_kind == TOMBSTONE for record in records):
+        # A tombstone hides only the versions it replaces (worldreset/adapters/snapshot_rows.py).
+        assert declared.catalog["versions"] == "replace", \
+            f"{package_name(source_id)}: emits tombstones, so SPEC versions must be 'replace'"
     images = [record for record in records if record.payload_kind == "image"]
     assert bool(images) == shape.images, f"{where} images={shape.images}, samples hold {len(images)}"
     for image in images:                     # the keys publication, read and the image route use

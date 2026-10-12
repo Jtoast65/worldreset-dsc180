@@ -34,7 +34,7 @@ from typing import Any
 
 from worldreset.adapters.registry import specs
 from worldreset.adapters.spec import PayloadShape
-from worldreset.core.models import Record
+from worldreset.core.models import TOMBSTONE, Record
 from worldreset.research.code_digest import reached_code_digest
 
 # The version of the shared projection rules: the handlers, sections, tables, titles, search
@@ -711,6 +711,9 @@ def title(record: Record) -> str:
     Record's logical key.
     """
     known = specs().get(record.source_id)
+    if record.payload_kind == TOMBSTONE:
+        # A deletion has no content for the Source's title function to read.
+        return f"{record.source_id} {record.logical_key} (deleted)"
     text = known.title(record) if known else None
     if not text:
         own = record.payload.get(known.shape.title_field) if known and known.shape.title_field else None

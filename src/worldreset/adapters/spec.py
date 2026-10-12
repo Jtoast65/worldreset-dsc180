@@ -47,7 +47,8 @@ Records visible at the As-of time only. Its keys:
 - ``time_semantics``: one sentence on when a Record becomes visible.
 - ``versions``: ``"replace"`` when a newer native version supersedes an older one (search
   defaults to the latest visible version), ``"amend"`` when a new version supplements the
-  original (both are shown, labelled), or ``None``.
+  original (both are shown, labelled), or ``None``. Only a ``replace`` Source may emit
+  tombstones, the versions that delete a row (``snapshot_rows.py``).
 - ``version_fields``: the filters that name a version within one business object (a vintage,
   a survey, a revision). Filtering on one shows the versions it names instead of only the latest.
 - ``form``: ``"documents"`` (result list with snippets) or ``"table"`` (compact rows). Table

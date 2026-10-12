@@ -20,6 +20,9 @@ tests do not depend on which real Sources the repository ships:
 - ``fixture-wiki-revisions``: wikitext revisions (``replace`` versions named by integer fields).
 - ``fixture-narrative-table``: one headed narrative section with a native table (the
   ``section`` handler and ``table_field``).
+- ``fixture-snapshot-table``: a leaderboard read only as whole snapshots: row versions and
+  tombstones from ``snapshot_rows`` (``replace`` versions named by ``snapshot``); it has a small
+  Adapter and ``sample.py``.
 
 Each package follows the Source package contract of ``src/worldreset/adapters/``: its
 ``__init__.py`` defines ``SPEC`` and stays light, its id is the package name with "_" replaced

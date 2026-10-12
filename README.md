@@ -154,9 +154,9 @@ uv run python scripts/new-source.py treasury-rates --name "Treasury daily par yi
 This creates the package (`__init__.py`, `adapter.py`, `acquire.py`, `README.md`) and
 `tests/adapters/test_treasury_rates.py`. The registry discovers the package by itself; no shared
 file changes. For complete SPEC declarations of other data forms (a vintaged table, a filing with
-amendments, an advisory with images, price bars), see the test-only Sources under
-`tests/fixture_sources/`; they show structure only, and the rules to follow are those of your
-row. Then:
+amendments, an advisory with images, price bars, a snapshot table with deletions), see the
+test-only Sources under `tests/fixture_sources/`; they show structure only, and the rules to
+follow are those of your row. Then:
 
 1. Write the failing test first: synthetic Raw captures in, Records with exact `available_at` out,
    including a revision, a missing file and a day or time-zone boundary. Its `write_sample(raw_root)`
@@ -168,6 +168,11 @@ row. Then:
    through it, counts Records and Gaps, applies the conflicting-duplicate rule and writes the
    Adapter-run Manifest. Emit explicit Gaps; never fill or backdate. Keep every Vintage: a
    revision is a new Record with its own `available_at`, never an overwrite of the first print.
+   A Source read only as whole snapshots of a table (a leaderboard each week, a registry dump
+   each month) compares consecutive snapshots with `src/worldreset/adapters/snapshot_rows.py`:
+   a row that is new or changed is a new version, and a row that is gone is a tombstone that
+   hides it from that snapshot's time on. `tests/fixture_sources/fixture_snapshot_table/` is a
+   complete example with an Adapter and a sample.
 3. Implement `acquire.py`: `acquire(raw_root, selection)` captures exactly what the selection
    names, for any time range, and writes the `selection.json` the Adapter reads; `SAMPLE` is the
    selection of your small sample. The same code later runs the full 2017-01..2026-08 backfill

@@ -30,7 +30,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
-from worldreset.core.models import Record
+from worldreset.core.models import TOMBSTONE, Record
 from worldreset.research import lexical_index as lx
 from worldreset.research import listing_order, render
 from worldreset.research.base_index import BaseIndexes, Part, VisiblePrefix
@@ -379,6 +379,7 @@ class ResearchService:
         self.cursors: dict[str, Cursor] = {}
         self.indexes = BaseIndexes(store)
         self._columns: dict[tuple[tuple[str, str, str], str], list[Any]] = {}
+        self._tombstones: dict[tuple[str, str, str], np.ndarray] = {}
         self.retrieval = Retrieval(store, RetrievalSettings.from_environment() if settings is None else settings,
                                    registry)
         self._rankings: OrderedDict[tuple[str, int, str], Ranking] = OrderedDict()
@@ -410,6 +411,18 @@ class ResearchService:
             self._columns[cache_key] = values
         return self._columns[cache_key]
 
+    def _tombstone(self, index: lx.SegmentIndex) -> np.ndarray:
+        """Per local ordinal: whether the Record is a tombstone (``core.models.TOMBSTONE``). A
+        tombstone only hides the versions it supersedes; it is never a result or a count."""
+        if index.identity not in self._tombstones:
+            kinds = index.columns.get("payload_kind") or [None] * len(index.record_ids)
+            self._tombstones[index.identity] = np.fromiter((kind == TOMBSTONE for kind in kinds), bool,
+                                                           len(index.record_ids))
+        return self._tombstones[index.identity]
+
+    def _visible_tombstones(self, prefix: VisiblePrefix) -> int:
+        return sum(int(self._tombstone(part.index)[:part.n_visible].sum()) for part in prefix.parts)
+
     @staticmethod
     def _latest(source: str, args: dict[str, Any]) -> bool:
         """Whether only the latest visible version of each business object is eligible.
@@ -426,7 +439,7 @@ class ResearchService:
     def _eligible(self, prefix: VisiblePrefix, part: Part, source: str, args: dict[str, Any]) -> np.ndarray:
         """Local ordinals of one segment's visible prefix that pass every filter of a search."""
         index, n, as_of_us = part.index, part.n_visible, prefix.as_of_us
-        mask = np.ones(n, bool)
+        mask = ~self._tombstone(index)[:n]
         if self._latest(source, args):
             mask &= prefix.superseded(part)[:n] > as_of_us     # used only as a filter, never returned
         if args["since"] is not None:
@@ -473,13 +486,18 @@ class ResearchService:
             if later:
                 parts.append("amended by " + ", ".join(noted(version) for version in later))
             return " · ".join(parts) or None
-        if len(visible) <= 1:
-            return None
+        rows = [(p, o) for p, o in visible if not self._tombstone(p.index)[o]]
         current = [(p, o) for p, o in visible if prefix.superseded(p)[o] > as_of_us]
+        if current and all(self._tombstone(p.index)[o] for p, o in current):
+            # The latest visible version is a deletion: the object is gone from the Source.
+            p, o = current[0]
+            return f"deleted from the source as of {lx.from_micros(int(p.index.available[o])).isoformat()}"
+        if len(rows) <= 1:
+            return None
         if len(current) > 1:
-            return f"one of {len(visible)} visible versions, no single latest"
+            return f"one of {len(rows)} visible versions, no single latest"
         if any(p.segment.month == part.segment.month and o == ordinal for p, o in current):
-            return f"latest of {len(visible)} visible versions"
+            return f"latest of {len(rows)} visible versions"
         return f"superseded by {current[0][0].index.record_ids[current[0][1]]}" if current else None
 
     def _rank(self, key: tuple[str, int, str], query: str, scopes: Callable[[], list[Scope]],
@@ -530,8 +548,9 @@ class ResearchService:
             ref = manifest.sources.get(source_id)
             if ref is not None:
                 prefix = self.indexes.visible(ref, as_of_us)
-                # An empty visible prefix looks exactly like an unpublished Source.
-                visible = {"records": prefix.count, "first": lx.from_micros(prefix.first()).isoformat(),
+                # An empty visible prefix looks exactly like an unpublished Source. Tombstones
+                # are not Records an agent can find, so they are not counted.
+                visible = {"records": prefix.count - self._visible_tombstones(prefix), "first": lx.from_micros(prefix.first()).isoformat(),
                            "last": lx.from_micros(prefix.last()).isoformat()} if prefix.count else None
             items.append({"source": source_id, "name": spec["name"], "purpose": spec["purpose"],
                           "filters": {name: _filter_label(item) for name, item in spec["fields"].items()},
