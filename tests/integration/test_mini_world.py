@@ -26,7 +26,8 @@ REPO = Path(__file__).resolve().parents[2]
 # run: the table in samples/README.md, "Expected counts".
 EXPECTED = {
     "forecast-news": (288, 14, "2026-08-01T23:59:59.999999Z", "2026-08-02T23:59:59.999999Z"),
-    "reddit": (267, 0, "2019-06-15T00:15:17Z", "2026-08-02T23:52:32Z"),
+    "reddit-comment-bundles": (24, 0, "2019-06-15T23:59:59.999999Z", "2026-08-02T23:59:59.999999Z"),
+    "reddit-submissions": (73, 0, "2026-08-01T00:40:50Z", "2026-08-02T23:03:10Z"),
 }
 
 
@@ -96,20 +97,39 @@ def test_every_source_publishes_its_sample(world) -> None:
         [("2026-08-01", "2026-08-01"), ("2026-08-02", "2026-08-02")]
     assert news.complete_coverage_frontier is None
     assert all("#subsample=150-of-" in capture.url for capture in news.raw_captures)
-    # Reddit's sample: a day captured 108 days late, whose two edited comments open at their
-    # edits, and days that are not one window, so no frontier. Items removed when the archive
-    # captured them, and those whose text only its second fetch restored, are only counted.
-    reddit = runs["reddit"]
-    assert {record.record_id: record.available_at for record in reddit.records if record.payload["edited_at"]} == {
-        "reddit:t1_era4pmo:edited-1560636139": _at("2019-06-15T22:02:19Z"),
-        "reddit:t1_era93g4:edited-1560638440": _at("2019-06-15T22:40:40Z")}
-    assert reddit.complete_coverage_frontier is None
-    assert reddit.manifest.extras["deleted_or_removed"] == {"submission": 91, "comment": 8}
-    assert reddit.manifest.extras["restored_later"] == {"submission": 6, "comment": 2}
-    # Each committed page is a copy without author fields, listed under a URL that says so (a page
-    # keeping an author key would be an invalid_artifact Gap, and there are none).
-    assert len(reddit.raw_captures) == 11
-    assert all(capture.url.endswith("#without=author*") for capture in reddit.raw_captures)
+    # Reddit's samples: days that are not one window, so no frontier. Items removed when the
+    # archive captured them, and those whose text only its second fetch restored, are only
+    # counted. Each committed page is a copy without author fields, listed under a URL that says
+    # so (a page keeping an author key would be an invalid_artifact Gap, and there are none).
+    submissions, bundles = runs["reddit-submissions"], runs["reddit-comment-bundles"]
+    for run, pages, gone, restored in ((submissions, 7, 91, 6), (bundles, 4, 8, 2)):
+        assert run.complete_coverage_frontier is None
+        assert (run.manifest.extras["deleted_or_removed"], run.manifest.extras["restored_later"]) == (gone, restored)
+        assert len(run.raw_captures) == pages
+        assert all(capture.url.endswith("#without=author*") for capture in run.raw_captures)
+    assert not [record for record in submissions.records if record.payload["edited_at"]]
+    # Every kept comment is in exactly one bundle. The day captured 108 days late has two
+    # comments edited before then, each headed as edited and bundled at its edit time; its
+    # threads stay under 16,000 characters, so each bundle closes at the end of the UTC day.
+    held = [comment for record in bundles.records for comment in record.payload["comment_ids"]]
+    assert len(held) == len(set(held)) == bundles.manifest.extras["comments_bundled"] == 194
+    edited = {comment: record for record in bundles.records for comment in record.payload["comment_ids"]
+              if comment in ("t1_era4pmo", "t1_era93g4")}
+    assert {comment: (record.record_id, record.available_at) for comment, record in edited.items()} == {
+        "t1_era4pmo": ("reddit-comment-bundles:t3_bzxam2:2019-06-15:1", _at("2019-06-15T23:59:59.999999Z")),
+        "t1_era93g4": ("reddit-comment-bundles:t3_bzah9a:2019-06-15:1", _at("2019-06-15T23:59:59.999999Z"))}
+    assert "[t1_era93g4 · 2019-06-15 22:40:40 UTC · edited, posted 2019-06-15 22:37:37 UTC" in \
+        edited["t1_era93g4"].payload["text"]
+    # The busiest threads of 2026 reach 16,000 characters and open at hour ends; none of their
+    # bundles reaches 32,000, so none is cut.
+    assert {record.logical_key: record.available_at for record in bundles.records
+            if record.available_at.minute == 0} == {
+        "t3_1vbmn0u:2026-08-01:1": _at("2026-08-01T08:00:00Z"),
+        "t3_1vcjboz:2026-08-01:1": _at("2026-08-01T19:00:00Z"),
+        "t3_1vcjboz:2026-08-01:2": _at("2026-08-01T23:00:00Z"),
+        "t3_1vde4mt:2026-08-02:1": _at("2026-08-02T20:00:00Z"),
+        "t3_1vde4mt:2026-08-02:2": _at("2026-08-02T23:00:00Z")}
+    assert bundles.manifest.extras["bundles_closed"] == {"at_hour_end": 5, "at_day_end": 19}
     assert set(RecordStore(root).resolve().sources) == set(EXPECTED)
 
 
@@ -144,7 +164,7 @@ def test_rerun_reuses_everything_and_a_foreign_store_is_refused(script: ModuleTy
     assert RecordStore(root).head() not in (report.environment_version, again.environment_version)
 
     foreign = tmp_path / "store"
-    run = script.run_adapter("reddit", script.SAMPLES / "reddit", run_id="someone-else")
+    run = script.run_adapter("reddit-submissions", script.SAMPLES / "reddit-submissions", run_id="someone-else")
     publication.publish(RecordStore(foreign), [publication.Change(run, "fresh")], settings=RetrievalSettings())
     with pytest.raises(publication.PublicationRefused, match="did not make"):
         script.build(foreign, RetrievalSettings())

@@ -45,7 +45,7 @@ download and no embedding server (every Source is served with exact BM25):
 uv run python scripts/build-mini-world.py --data-root /tmp/mini-world
 ```
 
-It prints each Source's Records and Gaps (555 and 14), one example search per Source with its
+It prints each Source's Records and Gaps (385 and 14), one example search per Source with its
 top results and the same search one microsecond before the found Record became visible, and the
 `export` line that serves the store as shown below. Running it again on that store reuses every
 segment and index.
@@ -57,7 +57,8 @@ an Adapter without publishing anything:
 
 ```bash
 uv run python scripts/acquire-samples.py --source all --contact-email you@ucsd.edu
-uv run python scripts/run-adapter.py --source reddit --raw-root data/raw/reddit --records 2
+uv run python scripts/run-adapter.py --source reddit-comment-bundles \
+    --raw-root data/raw/reddit-comment-bundles --records 2
 ```
 
 `scripts/publish-source.py` publishes one run of any registered Source into a store (Adding a
@@ -84,7 +85,7 @@ Then serve the store and query it:
 ```bash
 export WORLDRESET_DATA_ROOT=/path/to/store WORLDRESET_API_KEY=dev-key
 uv run python -m worldreset.api                    # HTTP on 127.0.0.1:18780 (WORLDRESET_PORT)
-uv run python -m worldreset.clients.cli browse --source-id reddit --as-of 2019-06-16T00:00:00Z
+uv run python -m worldreset.clients.cli browse --source-id reddit-comment-bundles --as-of 2019-06-16T00:00:00Z
 WORLDRESET_AS_OF=2019-06-16T00:00:00Z uv run python -m worldreset.clients.mcp   # MCP over stdio
 ```
 
@@ -112,12 +113,15 @@ tests/         mirrors src/; tests/adapters/test_registry.py checks every Source
 
 Each Source is one package under `src/worldreset/adapters/`, named after its id with "-" replaced
 by "_". Its `README.md` (the Source card) states what a Record is, the exact Available-at rule and
-its evidence, the selection and Raw captures, license terms and known gaps.
+its evidence, the selection and Raw captures, license terms and known gaps. Code that several
+Sources share lives in a package whose name starts with "_", which the registry does not take for
+a Source: `_reddit` holds the archive capture, page reading and time rules of both Reddit Sources.
 
 | Source | Archetype | Package |
 |---|---|---|
 | `forecast-news` | dated document stream | [forecast_news](src/worldreset/adapters/forecast_news/README.md) |
-| `reddit` | discussion thread | [reddit](src/worldreset/adapters/reddit/README.md) |
+| `reddit-submissions` | text documents | [reddit_submissions](src/worldreset/adapters/reddit_submissions/README.md) |
+| `reddit-comment-bundles` | text documents | [reddit_comment_bundles](src/worldreset/adapters/reddit_comment_bundles/README.md) |
 
 Which Sources to build, who builds each and its Status are in the
 [Sources tab](https://docs.google.com/spreadsheets/d/1zPwYnjgffily-Ia6JLvOyrjvhm0O6R2zX9WHuZZIUy8/edit#gid=1749661697);
@@ -293,7 +297,7 @@ callers. Every route takes the key in an `X-API-Key` header and a JSON body hold
 curl -s http://127.0.0.1:18780/v0/search -H "X-API-Key: $WORLDRESET_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{"context": {"as_of": "2019-06-16T00:00:00Z"}, "query": "cruise missile",
-         "source": "reddit", "limit": 5}'
+         "source": "reddit-comment-bundles", "limit": 5}'
 ```
 
 ## Data and licensing

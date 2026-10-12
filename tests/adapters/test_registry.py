@@ -62,7 +62,7 @@ FIXTURE_SOURCES = fixture_source_ids()
 FIXTURE_ADAPTERS = [source_id for source_id in FIXTURE_SOURCES
                     if (FIXTURES / package_name(source_id) / "adapter.py").exists()]
 # Sources the repository ships; discovery must not lose one (every other package is checked below).
-SHIPPED_SOURCES = {"forecast-news", "reddit"}
+SHIPPED_SOURCES = {"forecast-news", "reddit-submissions", "reddit-comment-bundles"}
 
 
 def test_the_shipped_sources_are_registered() -> None:
@@ -70,9 +70,15 @@ def test_the_shipped_sources_are_registered() -> None:
 
 
 def test_every_source_package_is_registered() -> None:
+    """A package whose name starts with "_" holds code Sources share (``_reddit``): it is no
+    Source, and discovery neither registers nor requires a SPEC of it."""
     packages = {path.name for path in ADAPTERS.iterdir()
                 if (path / "__init__.py").exists() and not path.name.startswith("_")}
     assert packages == {package_name(source_id) for source_id in SOURCES}
+    shared = {path.name for path in ADAPTERS.iterdir()
+              if (path / "__init__.py").exists() and path.name.startswith("_")}
+    assert "_reddit" in shared
+    assert not shared & {package_name(source_id) for source_id in specs()}
 
 
 @pytest.mark.parametrize("source_id", [*SOURCES, *FIXTURE_ADAPTERS])
@@ -512,7 +518,7 @@ def test_run_adapter_counts_raw_captures_and_warns_about_records_without_a_body(
     Records of a documents-form Source that have no body to read: here a Reddit link post with
     no text. An image Record has no body by design and is not reported."""
     script = load_module("_run_adapter_script", ROOT / "scripts" / "run-adapter.py", monkeypatch)
-    for source_id, warning in (("reddit", "warning: 1 of 6 Records have no 'text'"),
+    for source_id, warning in (("reddit-submissions", "warning: 1 of 3 Records have no 'text'"),
                                ("fixture-image-advisory", "")):
         raw = tmp_path / source_id
         selection = _write_sample(source_id, raw)

@@ -10,9 +10,9 @@ images lack the payload field ``SPEC.shape`` reads as their body: they have no t
 read. The selection comes from ``<raw-root>/selection.json`` unless ``--selection`` names another
 file. What we may do with its output, and what binds that use, is in DATA-LICENSES.md.
 
-    uv run python scripts/run-adapter.py --source reddit --raw-root data/raw/reddit
-    uv run python scripts/run-adapter.py --source reddit --raw-root data/raw/reddit \\
-        --records 3 --manifest-out /tmp/reddit-run.json
+    uv run python scripts/run-adapter.py --source reddit-submissions --raw-root data/raw/reddit-submissions
+    uv run python scripts/run-adapter.py --source reddit-comment-bundles \\
+        --raw-root data/raw/reddit-comment-bundles --records 3 --manifest-out /tmp/bundles-run.json
 """
 
 from __future__ import annotations
