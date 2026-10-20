@@ -14,6 +14,8 @@ What is fixed here, and what is yours to build:
   them.
 - The target allocation is ``allocation.py``: the guide's matrix as counts of a 1,000-question
   set, and ``allocation_gaps`` to compare a set with it.
+- The provisional Politics QA vertical slice lives under ``qa``. Its candidate format remains
+  private to this pipeline and does not make QA an accepted ``worldreset.questions`` type.
 - The stages are this package's to build, one module per stage (for example ``generate.py``,
   ``validate.py``, ``deduplicate.py``, ``review.py``, ``select.py``), with their tests under
   ``tests/question_pipeline/``.
