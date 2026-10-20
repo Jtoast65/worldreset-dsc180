@@ -79,6 +79,12 @@ The evidence file has one As-of time and Records already known to be visible the
 ```json
 {
   "as_of": "2025-02-01T00:00:00Z",
+  "candidate_briefs": [
+    {
+      "class": "budget-process",
+      "focus": "passage and scope of a budget resolution with reconciliation instructions"
+    }
+  ],
   "records": [
     {
       "source": "forecast-news",
@@ -89,6 +95,11 @@ The evidence file has one As-of time and Records already known to be visible the
   ]
 }
 ```
+
+`candidate_briefs` is optional, but a real 20-candidate run should normally supply at least 20
+distinct class/focus pairs to prevent the model from repeatedly paraphrasing one broad agenda.
+Generation makes one structured model call per candidate, pins invariant schema fields
+deterministically, and uses bounded repair attempts for malformed candidate and review responses.
 
 The authority registry separates published and planned Sources:
 

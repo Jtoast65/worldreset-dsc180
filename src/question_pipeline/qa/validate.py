@@ -103,6 +103,10 @@ def validate_candidate(
         report("domain", f"domain must be {QA_DOMAIN!r} for this pilot")
     if not _ID.fullmatch(candidate.id):
         report("id", "id must contain lower-case letters, digits, '.', '_' or '-'")
+    if not candidate.title.strip().endswith("?"):
+        report("title_question", "title must be a grammatical question ending in '?'")
+    if candidate.question_class.strip().lower() in {"short topical class", "topical class"}:
+        report("class_placeholder", "class must be a specific topical classification")
     if "authority" in candidate.extra:
         report("parent_authority", "a QA parent has no Outcome authority")
     unexpected = sorted(set(candidate.extra) - {"authority"})

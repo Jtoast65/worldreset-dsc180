@@ -100,6 +100,8 @@ def test_available_at_equal_to_open_is_valid_but_one_microsecond_later_leaks() -
         (lambda item: item["sub_questions"][0]["answer"].update(kind="essay"), "answer kind must"),
         (lambda item: item.update(resolves_by="2026-01-01T00:00:00Z"), "last sub-question"),
         (lambda item: item.update(resolves_by="2025-07-01T00:00:00Z"), "6 to 24"),
+        (lambda item: item.update(title="Forecast of an agenda"), "grammatical question"),
+        (lambda item: item.update(**{"class": "short topical class"}), "specific topical"),
     ],
 )
 def test_hard_rules_name_the_problem(change, expected: str) -> None:

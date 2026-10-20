@@ -27,8 +27,11 @@ from question_pipeline.qa.validate import (
     validate_candidates,
 )
 
-PIPELINE_VERSION = "politics-qa-pipeline-v0"
-PROMPT_VERSION = "politics-qa-prompts-v0"
+PIPELINE_VERSION = "politics-qa-pipeline-v0.3"
+PROMPT_VERSION = "politics-qa-prompts-v2"
+GENERATION_BATCH_SIZE = 1
+GENERATION_SCHEMA_ATTEMPTS = 3
+AUTO_REVIEW_SCHEMA_ATTEMPTS = 3
 DIMENSIONS = (
     "clarity",
     "forecasting_value",
@@ -190,6 +193,20 @@ class QAPipeline:
                 raise PipelineError(
                     f"evidence Record {record_id!r} becomes visible after evidence.as_of"
                 )
+        briefs = value.get("candidate_briefs")
+        if briefs is not None:
+            if not isinstance(briefs, list) or len(briefs) < self.config.candidate_count:
+                raise PipelineError(
+                    "evidence.candidate_briefs must contain at least candidate_count entries"
+                )
+            for index, brief in enumerate(briefs):
+                if not isinstance(brief, Mapping) or not all(
+                    isinstance(brief.get(key), str) and brief[key].strip()
+                    for key in ("class", "focus")
+                ):
+                    raise PipelineError(
+                        f"evidence.candidate_briefs[{index}] needs non-empty class and focus"
+                    )
         return dict(value)
 
     def _load_or_create_manifest(self) -> dict[str, Any]:
@@ -275,39 +292,170 @@ class QAPipeline:
         system = (
             "You design neutral historical forecasting QA questions. Return JSON only. Use only "
             "the supplied evidence, whose Records are visible at the supplied As-of time. Do not "
-            "use knowledge of later events. Each QA parent has no authority; each atomic, "
-            "independently checkable sub-question has its own structured Outcome authority."
+            "use knowledge of later events. Ask unresolved questions about events after the As-of "
+            "time; do not turn facts already stated in the evidence into retrospective trivia. "
+            "Each QA parent has no authority; each atomic, independently checkable sub-question "
+            "has its own structured Outcome authority. Use every required field in the supplied "
+            "candidate contract exactly as named; do not use aliases such as question or outcome. "
+            "Replace all descriptive placeholders in the contract with specific values rather "
+            "than copying phrases such as short topical class."
         )
-        user = json.dumps(
-            {
+        candidate_contract = {
+            "schema_version": SCHEMA_VERSION,
+            "id": "lowercase stable id",
+            "type": "qa",
+            "domain": QA_DOMAIN,
+            "class": "short topical class",
+            "title": "neutral forward-looking synthesis question",
+            "background": "why the forecast matters using only supplied evidence",
+            "opens_at": "exactly evidence_bundle.as_of",
+            "prediction_times": ["exactly evidence_bundle.as_of"],
+            "resolves_by": "zoned ISO time 6 to 24 months after opens_at",
+            "answer": {"kind": "synthesis", "max_words": 500},
+            "evidence": [
+                {
+                    "source": "exact source from one evidence Record",
+                    "record_id": "exact record_id from that same Record",
+                    "available_at": "exact available_at from that same Record",
+                    "supports": "specific aspect of the candidate supported by the Record",
+                }
+            ],
+            "sub_questions": [
+                {
+                    "id": "unique within parent",
+                    "title": "atomic forward-looking question",
+                    "resolution_criteria": "objective Yes/No, option, bracket, or quantity rule",
+                    "resolves_by": "zoned ISO time after opens_at and no later than parent",
+                    "answer": {"kind": "binary"},
+                    "authority": {
+                        "source": "one exact id from allowed_authorities",
+                        "locate": {"stable_official_identifier": "specific locating value"},
+                        "value": "specific field or observation used to resolve",
+                        "version": "latest",
+                    },
+                    "weight": "positive number; all sub-question weights sum to 1",
+                    "if_unresolved": "explicit fallback if the official Record is unavailable",
+                }
+            ],
+        }
+        raw_candidates: list[Any] = []
+        batch_total = (
+            self.config.candidate_count + GENERATION_BATCH_SIZE - 1
+        ) // GENERATION_BATCH_SIZE
+        for batch_index, start in enumerate(
+            range(0, self.config.candidate_count, GENERATION_BATCH_SIZE), start=1
+        ):
+            batch_size = min(GENERATION_BATCH_SIZE, self.config.candidate_count - start)
+            briefs = self.evidence.get("candidate_briefs", [])
+            brief = briefs[start] if briefs else {
+                "class": "politics-qa",
+                "focus": f"a distinct evidence-grounded politics outcome numbered {start + 1}",
+            }
+            request = {
                 "instruction": (
-                    f"Generate exactly {self.config.candidate_count} distinct {QA_DOMAIN} QA "
-                    "candidates. Use schema_version qa-candidate-v0, type qa, answer "
-                    "{kind: synthesis, max_words: 500}, three to eight positive sub-question "
-                    "weights summing to 1, and a 6-to-24-month horizon. Set opens_at to the "
-                    "evidence As-of time. Return {candidates: [...]}."
+                    f"Generate exactly {batch_size} distinct {QA_DOMAIN} QA forecasting "
+                    "candidates about outcomes not yet known at the evidence As-of. Each candidate "
+                    "must contain every key in candidate_contract, including evidence, and have "
+                    "three to eight independently resolvable sub-questions with positive weights "
+                    "summing to 1 and a 6-to-24-month horizon. Copy evidence reference fields "
+                    "exactly from the bundle. Use only allowed authority Source ids. Set the "
+                    "candidate id exactly to required_candidate_id and make its substance distinct "
+                    "from avoid_titles. Center the parent and all sub-questions on required_focus; "
+                    "do not broaden back to the whole agenda. The parent must not have an "
+                    "authority. Return "
+                    "{candidates: [...]}."
                 ),
                 "schema_version": SCHEMA_VERSION,
+                "required_candidate_id": f"politics-qa-{start + 1:02d}",
+                "required_focus": brief["focus"],
+                "required_class": brief["class"],
+                "avoid_titles": [str(item.get("title", "")) for item in raw_candidates],
+                "generation_batch": {
+                    "number": batch_index,
+                    "total": batch_total,
+                    "count": batch_size,
+                    "candidate_ordinals": [start + 1, start + batch_size],
+                },
+                "candidate_contract": candidate_contract,
                 "evidence_bundle": self.evidence,
                 "allowed_authorities": {
                     "registered": sorted(self.authorities.registered),
                     "planned": sorted(self.authorities.planned),
                 },
-            },
-            ensure_ascii=False,
-            sort_keys=True,
-        )
-        response = self.model.complete_json(system, user)
-        self._capture("generate", response)
-        data = response.data
-        raw_candidates = data.get("candidates") if isinstance(data, Mapping) else None
-        if not isinstance(raw_candidates, list):
-            raise PipelineError("generation response must contain a candidates list")
-        if len(raw_candidates) != self.config.candidate_count:
-            raise PipelineError(
-                f"generation returned {len(raw_candidates)} candidates, expected "
-                f"{self.config.candidate_count}"
-            )
+            }
+            for schema_attempt in range(1, GENERATION_SCHEMA_ATTEMPTS + 1):
+                response = self.model.complete_json(
+                    system, json.dumps(request, ensure_ascii=False, sort_keys=True)
+                )
+                self._capture(
+                    "generate",
+                    response,
+                    subject=(
+                        f"batch-{batch_index}-of-{batch_total}-attempt-{schema_attempt}"
+                    ),
+                )
+                data = response.data
+                batch = data.get("candidates") if isinstance(data, Mapping) else None
+                schema_error = ""
+                if not isinstance(batch, list):
+                    schema_error = "response must contain a candidates list"
+                elif len(batch) != batch_size:
+                    schema_error = (
+                        f"returned {len(batch)} candidates; expected exactly {batch_size}"
+                    )
+                else:
+                    normalized_batch = []
+                    for item in batch:
+                        if not isinstance(item, Mapping):
+                            normalized_batch.append(item)
+                            continue
+                        normalized = dict(item)
+                        normalized.update(
+                            {
+                                "schema_version": SCHEMA_VERSION,
+                                "id": request["required_candidate_id"],
+                                "type": "qa",
+                                "domain": QA_DOMAIN,
+                                "class": request["required_class"],
+                                "opens_at": self.evidence["as_of"],
+                                "prediction_times": [self.evidence["as_of"]],
+                                "answer": {"kind": "synthesis", "max_words": 500},
+                            }
+                        )
+                        normalized_batch.append(normalized)
+                    batch = normalized_batch
+                    try:
+                        for item in batch:
+                            candidate = parse_qa_candidate(item)
+                            if not candidate.title.strip().endswith("?"):
+                                raise QACandidateFormatError(
+                                    "title must be a grammatical question ending in '?'"
+                                )
+                            if candidate.question_class.strip().lower() in {
+                                "short topical class",
+                                "topical class",
+                            }:
+                                raise QACandidateFormatError(
+                                    "class must be a specific topical classification"
+                                )
+                    except (QACandidateFormatError, TypeError) as error:
+                        schema_error = str(error)
+                if not schema_error:
+                    raw_candidates.extend(batch)
+                    break
+                if schema_attempt == GENERATION_SCHEMA_ATTEMPTS:
+                    raise PipelineError(
+                        f"generation batch {batch_index} remained invalid after "
+                        f"{GENERATION_SCHEMA_ATTEMPTS} attempts: {schema_error}"
+                    )
+                request["repair"] = {
+                    "instruction": (
+                        "Replace the previous response with a complete corrected response. "
+                        "Do not omit required constant or evidence fields."
+                    ),
+                    "validation_error": schema_error,
+                    "previous_response": data,
+                }
         try:
             candidates = [parse_qa_candidate(item) for item in raw_candidates]
         except (QACandidateFormatError, TypeError) as error:
@@ -508,15 +656,46 @@ class QAPipeline:
         for candidate in self._candidates():
             if candidate.id not in eligible:
                 continue
-            response = self.model.complete_json(
-                "Review a forecasting QA candidate. Return JSON with scores (integer 1-5) and "
-                "reasons for exactly clarity, forecasting_value, difficulty, temporal_validity, "
-                "resolution_evidence, and subclaim_consistency, plus summary. Do not accept or "
-                "reject it; hard validation is separate.",
-                json.dumps(qa_candidate_json(candidate), ensure_ascii=False, sort_keys=True),
-            )
-            self._capture("auto-review", response, subject=candidate.id)
-            reviews.append(self._review(response.data, candidate.id))
+            request: dict[str, Any] = {
+                "instruction": (
+                    "Review the candidate using the response_contract exactly. Do not flatten "
+                    "scores or reasons into top-level keys. Do not accept or reject the candidate; "
+                    "hard validation is separate."
+                ),
+                "response_contract": {
+                    "scores": {dimension: "integer 1-5" for dimension in DIMENSIONS},
+                    "reasons": {dimension: "brief non-empty reason" for dimension in DIMENSIONS},
+                    "summary": "brief overall assessment",
+                },
+                "candidate": qa_candidate_json(candidate),
+            }
+            for schema_attempt in range(1, AUTO_REVIEW_SCHEMA_ATTEMPTS + 1):
+                response = self.model.complete_json(
+                    "Review a forecasting QA candidate and return JSON matching the supplied "
+                    "response contract exactly.",
+                    json.dumps(request, ensure_ascii=False, sort_keys=True),
+                )
+                self._capture(
+                    "auto-review",
+                    response,
+                    subject=f"{candidate.id}-attempt-{schema_attempt}",
+                )
+                try:
+                    review = self._review(response.data, candidate.id)
+                except PipelineError as error:
+                    if schema_attempt == AUTO_REVIEW_SCHEMA_ATTEMPTS:
+                        raise PipelineError(
+                            f"automated review for {candidate.id} remained invalid after "
+                            f"{AUTO_REVIEW_SCHEMA_ATTEMPTS} attempts: {error}"
+                        ) from error
+                    request["repair"] = {
+                        "instruction": "Replace the previous response with a corrected response.",
+                        "validation_error": str(error),
+                        "previous_response": response.data,
+                    }
+                    continue
+                reviews.append(review)
+                break
         _write_jsonl(self.auto_review_path, reviews)
         self._complete_stage("auto-review", [self.auto_review_path], reviewed=len(reviews))
         return reviews

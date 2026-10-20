@@ -109,16 +109,33 @@ def test_end_to_end_fake_run_outputs_twenty_candidates_and_five_selections(tmp_p
 
     def handler(system: str, user: str):
         if system.startswith("You design"):
-            return {"candidates": candidates}
+            request = json.loads(user)
+            contract = request["candidate_contract"]
+            assert contract["domain"] == "Politics & elections"
+            assert contract["prediction_times"] == ["exactly evidence_bundle.as_of"]
+            assert request["required_focus"]
+            assert set(contract["sub_questions"][0]) == {
+                "id",
+                "title",
+                "resolution_criteria",
+                "resolves_by",
+                "answer",
+                "authority",
+                "weight",
+                "if_unresolved",
+            }
+            assert "retrospective trivia" in system
+            first, last = request["generation_batch"]["candidate_ordinals"]
+            return {"candidates": candidates[first - 1:last]}
         if system.startswith("Decide whether"):
             return {"duplicate": False, "rationale": "The policy targets are distinct."}
         return review_value()
 
     qa = pipeline(tmp_path, 20, handler)
     assert qa.run() == "awaiting_human_review"
-    assert len(qa.model.calls) == 21  # one generation plus one automated review per candidate
+    assert len(qa.model.calls) == 40  # 20 generation calls plus 20 automated reviews
     assert len(qa.generate()) == 20
-    assert len(qa.model.calls) == 21  # completed generation resumed without another model call
+    assert len(qa.model.calls) == 40  # completed generation resumed without another model call
 
     reviews = [json.loads(line) for line in qa.human_review_path.read_text().splitlines()]
     for row in reviews:
@@ -151,7 +168,10 @@ def test_exact_and_semantic_duplicates_are_recorded(tmp_path: Path) -> None:
 
     def handler(system: str, user: str):
         if system.startswith("You design"):
-            return {"candidates": [first, exact, semantic]}
+            request = json.loads(user)
+            first_ordinal, last_ordinal = request["generation_batch"]["candidate_ordinals"]
+            candidates = [first, exact, semantic]
+            return {"candidates": candidates[first_ordinal - 1:last_ordinal]}
         return {"duplicate": True, "rationale": "They ask about the same package and milestones."}
 
     qa = pipeline(tmp_path, 3, handler, threshold=0.0)
@@ -162,6 +182,42 @@ def test_exact_and_semantic_duplicates_are_recorded(tmp_path: Path) -> None:
                for item in decisions)
     assert any(item["method"] == "semantic" and item["right_id"] == "politics-qa-03"
                for item in decisions)
+
+
+def test_generation_repairs_a_schema_invalid_candidate(tmp_path: Path) -> None:
+    invalid = qa_candidate(1)
+    del invalid["background"]
+    responses = [{"candidates": [invalid]}, {"candidates": [qa_candidate(1)]}]
+    qa = pipeline(tmp_path, 1, lambda _system, _user: responses.pop(0))
+
+    assert [candidate.id for candidate in qa.generate()] == ["politics-qa-01"]
+    assert len(qa.model.calls) == 2
+    captured = [json.loads(line) for line in qa.responses_path.read_text().splitlines()]
+    assert [row["subject"] for row in captured] == [
+        "batch-1-of-1-attempt-1",
+        "batch-1-of-1-attempt-2",
+    ]
+
+
+def test_generation_pins_invariant_candidate_fields(tmp_path: Path) -> None:
+    candidate = qa_candidate(1)
+    candidate.update(
+        schema_version="wrong",
+        id="wrong",
+        type="wrong",
+        domain="wrong",
+        opens_at="2030-01-01T00:00:00Z",
+        prediction_times=["2030-01-01T00:00:00Z"],
+        answer={"kind": "wrong"},
+    )
+    qa = pipeline(tmp_path, 1, lambda _system, _user: {"candidates": [candidate]})
+
+    generated = qa.generate()[0]
+    assert generated.id == "politics-qa-01"
+    assert generated.domain == "Politics & elections"
+    assert generated.question_class == "politics-qa"
+    assert generated.opens_at.isoformat() == "2025-02-01T00:00:00+00:00"
+    assert generated.answer.max_words == 500
 
 
 def test_evidence_bundle_refuses_future_records_before_any_model_call(tmp_path: Path) -> None:
