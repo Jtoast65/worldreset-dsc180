@@ -83,6 +83,12 @@ EXAMPLES = (
     # 16,000 characters, so their bundle closes at the end of the UTC day.
     Example("reddit-comment-bundles", "S-500 B-52 cruise missile", _at("2019-06-16T00:00:00Z"),
             "reddit-comment-bundles:t3_bzah9a:2019-06-15:1", _at("2019-06-15T23:59:59.999999Z")),
+    Example("ucdp-monthly", "Azawad", _at("2025-04-18T05:02:55Z"),
+            "ucdp-monthly:ucdp:562156:25.0.2", _at("2025-04-18T05:02:54Z")),
+    Example("ucdp-quarterly", "Burkina", _at("2026-02-18T19:55:09Z"),
+            "ucdp-quarterly:ucdp:559554:25.01.25.12", _at("2026-02-18T19:55:08Z")),
+    Example("ucdp-annual", "militia", _at("2026-06-18T16:41:47Z"),
+            "ucdp-annual:ucdp:237006:26.1", _at("2026-06-18T16:41:46Z")),
 )
 
 
