@@ -1,0 +1,156 @@
+{
+  "start_day": "2017-01-01",
+  "end_day": "2026-08-31",
+  "releases": [
+    {
+      "release": "20.01.20.06",
+      "filename": "GEDEvent_v20_01_20_06.csv",
+      "original_filename": "GEDEvent_v20_01_20_06.csv",
+      "complete": true
+    },
+    {
+      "release": "20.01.20.09",
+      "filename": "GEDEvent_v20_01_20_09.csv",
+      "original_filename": "GEDEvent_v20_01_20_09.csv",
+      "complete": true
+    },
+    {
+      "release": "20.01.20.12",
+      "filename": "GEDEvent_v20_01_20_12.csv",
+      "original_filename": "GEDEvent_v20_01_20_12.csv",
+      "complete": true
+    },
+    {
+      "release": "21.01.21.03",
+      "filename": "GEDEvent_v21_01_21_03.csv",
+      "original_filename": "GEDEvent_v21_01_21_03.csv",
+      "complete": true
+    },
+    {
+      "release": "21.01.21.06",
+      "filename": "GEDEvent_v21_01_21_06.csv",
+      "original_filename": "GEDEvent_v21_01_21_06.csv",
+      "complete": true
+    },
+    {
+      "release": "21.01.21.09",
+      "filename": "GEDEvent_v21_01_21_09.csv",
+      "original_filename": "GEDEvent_v21_01_21_09.csv",
+      "complete": true
+    },
+    {
+      "release": "21.01.21.12",
+      "filename": "GEDEvent_v21_01_21_12.csv",
+      "original_filename": "GEDEvent_v21_01_21_12.csv",
+      "complete": true
+    },
+    {
+      "release": "22.01.22.03",
+      "filename": "GEDEvent_v22_01_22_03.csv",
+      "original_filename": "GEDEvent_v22_01_22_03.csv",
+      "complete": true
+    },
+    {
+      "release": "22.01.22.06",
+      "filename": "GEDEvent_v22_01_22_06.csv",
+      "original_filename": "GEDEvent_v22_01_22_06.csv",
+      "complete": true
+    },
+    {
+      "release": "22.01.22.09",
+      "filename": "GEDEvent_v22_01_22_09.csv",
+      "original_filename": "GEDEvent_v22_01_22_09.csv",
+      "complete": true
+    },
+    {
+      "release": "22.01.22.12",
+      "filename": "GEDEvent_v22_01_22_12.csv",
+      "original_filename": "GEDEvent_v22_01_22_12.csv",
+      "complete": true
+    },
+    {
+      "release": "23.01.23.04",
+      "filename": "GEDEvent_v23_01_23_04.csv",
+      "original_filename": "GEDEvent_v23_01_23_04.csv",
+      "complete": true
+    },
+    {
+      "release": "23.01.23.06",
+      "filename": "GEDEvent_v23_01_23_06.csv",
+      "original_filename": "GEDEvent_v23_01_23_06.csv",
+      "complete": true
+    },
+    {
+      "release": "23.01.23.09",
+      "filename": "GEDEvent_v23_01_23_09.csv",
+      "original_filename": "GEDEvent_v23_01_23_09.csv",
+      "complete": true
+    },
+    {
+      "release": "23.01.23.12",
+      "filename": "GEDEvent_v23_01_23_12.csv",
+      "original_filename": "GEDEvent_v23_01_23_12.csv",
+      "complete": true
+    },
+    {
+      "release": "24.01.24.03",
+      "filename": "GEDEvent_v24_01_24_03.csv",
+      "original_filename": "GEDEvent_v24_01_24_03.csv",
+      "complete": true
+    },
+    {
+      "release": "24.01.24.06",
+      "filename": "GEDEvent_v24_01_24_06.csv",
+      "original_filename": "GEDEvent_v24_01_24_06.csv",
+      "complete": true
+    },
+    {
+      "release": "24.01.24.09",
+      "filename": "GEDEvent_v24_01_24_09.csv",
+      "original_filename": "GEDEvent_v24_01_24_09.csv",
+      "complete": true
+    },
+    {
+      "release": "24.01.24.12",
+      "filename": "GEDEvent_v24_01_24_12.csv",
+      "original_filename": "GEDEvent_v24_01_24_12.csv",
+      "complete": true
+    },
+    {
+      "release": "25.01.25.03",
+      "filename": "GEDEvent_v25_01_25_03.csv",
+      "original_filename": "GEDEvent_v25_01_25_03.csv",
+      "complete": true
+    },
+    {
+      "release": "25.01.25.06",
+      "filename": "GEDEvent_v25_01_25_06.csv",
+      "original_filename": "GEDEvent_v25_01_25_06.csv",
+      "complete": true
+    },
+    {
+      "release": "25.01.25.09",
+      "filename": "GEDEvent_v25_01_25_09.csv",
+      "original_filename": "GEDEvent_v25_01_25_09.csv",
+      "complete": true
+    },
+    {
+      "release": "25.01.25.12",
+      "filename": "GEDEvent_v25_01_25_12.csv",
+      "original_filename": "GEDEvent_v25_01_25_12.csv",
+      "complete": true
+    },
+    {
+      "release": "26.01.26.03",
+      "filename": "GEDEvent_v26_01_26_03.csv",
+      "original_filename": "GEDEvent_v26_01_26_03.csv",
+      "complete": true
+    },
+    {
+      "release": "26.01.26.06",
+      "filename": "GEDEvent_v26_01_26_06.csv",
+      "original_filename": "GEDEvent_v26_01_26_06.csv",
+      "complete": true
+    }
+  ]
+}

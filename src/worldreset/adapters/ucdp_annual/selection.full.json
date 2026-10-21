@@ -1,0 +1,60 @@
+{
+  "start_day": "2017-01-01",
+  "end_day": "2026-08-31",
+  "releases": [
+    {
+      "release": "18.1",
+      "filename": "ged181-csv.zip",
+      "original_filename": "ged181-csv.zip",
+      "complete": true
+    },
+    {
+      "release": "19.1",
+      "filename": "ged191-csv.zip",
+      "original_filename": "ged191-csv.zip",
+      "complete": true
+    },
+    {
+      "release": "20.1",
+      "filename": "ged201-csv.zip",
+      "original_filename": "ged201-csv.zip",
+      "complete": true
+    },
+    {
+      "release": "21.1",
+      "filename": "ged211-csv.zip",
+      "original_filename": "ged211-csv.zip",
+      "complete": true
+    },
+    {
+      "release": "22.1",
+      "filename": "ged221-csv.zip",
+      "original_filename": "ged221-csv.zip",
+      "complete": true
+    },
+    {
+      "release": "23.1",
+      "filename": "ged231-csv.zip",
+      "original_filename": "ged231-csv.zip",
+      "complete": true
+    },
+    {
+      "release": "24.1",
+      "filename": "ged241-csv.zip",
+      "original_filename": "ged241-csv.zip",
+      "complete": true
+    },
+    {
+      "release": "25.1",
+      "filename": "ged251-csv.zip",
+      "original_filename": "ged251-csv.zip",
+      "complete": true
+    },
+    {
+      "release": "26.1",
+      "filename": "ged261-csv.zip",
+      "original_filename": "ged261-csv.zip",
+      "complete": true
+    }
+  ]
+}
