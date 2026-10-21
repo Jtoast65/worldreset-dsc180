@@ -1,0 +1,36 @@
+{
+  "start_day": "2017-01-01",
+  "end_day": "2026-08-31",
+  "releases": [
+    {
+      "release": "25.01.25.09",
+      "original_filename": "GEDEvent_v25_01_25_09.csv",
+      "filename": "verified/25.01.25.09.csv",
+      "complete": false,
+      "event_ids": [
+        "559554"
+      ],
+      "archive": {
+        "timestamp": "20251121102617",
+        "cut_manifest": "verified/25.01.25.09.proof.json",
+        "cdx_filename": "verified/25.01.25.09.cdx.json"
+      },
+      "full_capture_sha256": "086362d535c61d1237f0824bee8afb6459bac71ca8d02026946b715264c910be"
+    },
+    {
+      "release": "25.01.25.12",
+      "original_filename": "GEDEvent_v25_01_25_12.csv",
+      "filename": "verified/25.01.25.12.csv",
+      "complete": false,
+      "event_ids": [
+        "559554"
+      ],
+      "archive": {
+        "timestamp": "20260218195508",
+        "cut_manifest": "verified/25.01.25.12.proof.json",
+        "cdx_filename": "verified/25.01.25.12.cdx.json"
+      },
+      "full_capture_sha256": "04191644956606b3a1305c427171c265c25fbdb314b9ef28b86503c981c5c24b"
+    }
+  ]
+}
