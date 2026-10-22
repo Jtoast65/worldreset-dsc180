@@ -1,0 +1,30 @@
+{
+  "start": "2017-01-01",
+  "end": "2026-08-31",
+  "captures": [
+    {
+      "timestamp": "20240613220510",
+      "original": "https://www.cdc.gov/bird-flu/situation-summary/index.html"
+    },
+    {
+      "timestamp": "20250101121509",
+      "original": "https://www.cdc.gov/bird-flu/situation-summary/index.html"
+    },
+    {
+      "timestamp": "20250214193927",
+      "original": "https://www.cdc.gov/bird-flu/modules/situation-summary/h5-current-data-bites-text.csv"
+    },
+    {
+      "timestamp": "20250218194824",
+      "original": "https://www.cdc.gov/bird-flu/modules/situation-summary/h5-current-data-bites-text.csv"
+    },
+    {
+      "timestamp": "20250221160242",
+      "original": "https://www.cdc.gov/bird-flu/modules/situation-summary/h5-current-data-bites-text.csv"
+    },
+    {
+      "timestamp": "20250131200536",
+      "original": "https://www.cdc.gov/fluview/surveillance/2025-week-04.html"
+    }
+  ]
+}

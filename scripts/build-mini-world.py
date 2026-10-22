@@ -62,6 +62,7 @@ class Example:
     expect: str
     opens: datetime              # the expected Record's Available-at, stated, not read back
     sort: str | None = None      # None: by relevance
+    filters: dict[str, Any] | None = None
 
 
 def _at(text: str) -> datetime:
@@ -70,6 +71,9 @@ def _at(text: str) -> datetime:
 
 # One search per Source, at an As-of time shortly after the Record it expects became visible.
 EXAMPLES = (
+    Example("cdc-h5-counter", '', _at("2025-02-22T00:00:00Z"),
+            "cdc-h5-counter:primary:module_native_total:20250221160242", _at("2025-02-21T16:02:42Z"),
+            filters={"route": "module", "vintage": "20250221160242"}),
     # An article captured on 2 August opens at the end of that UTC day, after those of 1 August.
     Example("forecast-news", "wildfires evacuations", _at("2026-08-03T00:00:00Z"),
             "forecast-news:3394a25f73270de1de24eb9b48816e6b38251a1e17bea71bb44371b68a9a7335",
@@ -151,7 +155,7 @@ def search_ids(response: dict[str, Any]) -> list[str]:
 def run_example(service: ResearchService, example: Example, as_of: datetime | None = None,
                 limit: int = TOP) -> dict[str, Any]:
     """The example's search at ``as_of`` (default: its own As-of time)."""
-    return service.search(SearchRequest(context={"as_of": as_of or example.as_of}, query=example.query,
+    return service.search(SearchRequest(context={"as_of": as_of or example.as_of}, query=example.query, filters=example.filters or {},
                                          source=example.source, sort=example.sort, limit=limit))
 
 

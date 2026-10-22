@@ -27,7 +27,8 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `forecast-news` | 461 KB | 288 | 14: 12 `article_body_missing`, 2 `day_file_subsampled` | 2026-08-01T23:59:59.999999Z, 2026-08-02T23:59:59.999999Z | a UTC day boundary; rows without a body and the cut days become Gaps |
 | `reddit-submissions` | 684 KB | 73 | 0 | 2026-08-01T00:40:50Z .. 2026-08-02T23:03:10Z | link and self posts opening at their creation; a page chain with an overlap copy; submissions removed at capture or restored later give no Record and no Gap; a day with no submissions |
 | `reddit-comment-bundles` | 505 KB | 24 | 0 | 2019-06-15T23:59:59.999999Z .. 2026-08-02T23:59:59.999999Z | 194 comments bundled under the hourly 16k rule: 5 bundles close at an hour end, 19 at the end of their UTC day; a day archived 108 days late, whose two edited comments are bundled at their edit times |
-| total | 1.6 MB (0.6 MB gzipped) | 385 | 14 | | |
+| `cdc-h5-counter` | 263,097 bytes | 5 | 2: 1 `cdx_digest_mismatch`, 1 `capture_selection_subsampled` | 2024-06-13T03:59:59.999999Z .. 2025-02-21T16:02:42Z | two page formats, CSV revision, independently dated FluView support, rejected archive proof |
+| total | about 1.9 MB | 390 | 16 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -102,3 +103,5 @@ of `samples/`.
   submission Record keeps its `permalink_url`, each bundle Record its comments' ids and its
   thread's `thread_url`. Arctic Shift takes removal requests through a form; this repository
   tracks none.
+
+- `cdc-h5-counter`: six exact Wayback captures, complete unmodified HTML/CSV and CDX listings with response metadata and sidecars. Counts 4, 66, 68, 69 and one FluView mention; one CSV digest mismatch remains Raw-only. CDC attribution, free availability on CDC.gov, and no endorsement apply; see its Source card for seven internal uses and full-selection command.
