@@ -25,6 +25,7 @@ REPO = Path(__file__).resolve().parents[2]
 # Records, Gaps and the Available-at of the first and last Record per Source when the samples
 # run: the table in samples/README.md, "Expected counts".
 EXPECTED = {
+    "cdc-measles-counter": (7, 2, "2017-06-03T03:59:59.999999Z", "2025-05-31T03:59:59.999999Z"),
     "forecast-news": (288, 14, "2026-08-01T23:59:59.999999Z", "2026-08-02T23:59:59.999999Z"),
     "reddit-comment-bundles": (24, 0, "2019-06-15T23:59:59.999999Z", "2026-08-02T23:59:59.999999Z"),
     "reddit-submissions": (73, 0, "2026-08-01T00:40:50Z", "2026-08-02T23:03:10Z"),
@@ -172,3 +173,22 @@ def test_rerun_reuses_everything_and_a_foreign_store_is_refused(script: ModuleTy
     (tmp_path / "other" / "notes.txt").write_text("not a store")
     with pytest.raises(publication.PublicationRefused, match="not a store"):
         script.build(tmp_path / "other", RetrievalSettings())
+
+
+def test_measles_real_first_print_and_later_vintage(world):
+    from worldreset.research.models import SearchRequest
+    root, settings, _, runs = world
+    service = ResearchService(RecordStore(root), settings=settings)
+    run = runs['cdc-measles-counter']
+    first, later = [r for r in run.records if r.payload['reporting_year'] == 2019]
+    request = SearchRequest(context={'as_of': later.available_at}, source='cdc-measles-counter',
+                            filters={'reporting_year': 2019}, versions='all')
+    assert set(service.search(request)['record_ids']) == {first.record_id, later.record_id}
+    request.context.as_of = later.available_at - timedelta(microseconds=1)
+    assert service.search(request)['record_ids'] == [first.record_id]
+    request.context.as_of = later.available_at
+    request.versions = 'latest'
+    assert service.search(request)['record_ids'] == [later.record_id]
+    request.versions = 'all'
+    request.filters = {'reporting_year': 2019, 'updated_on': '2019-05-27'}
+    assert service.search(request)['record_ids'] == [first.record_id]

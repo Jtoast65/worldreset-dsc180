@@ -27,7 +27,8 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `forecast-news` | 461 KB | 288 | 14: 12 `article_body_missing`, 2 `day_file_subsampled` | 2026-08-01T23:59:59.999999Z, 2026-08-02T23:59:59.999999Z | a UTC day boundary; rows without a body and the cut days become Gaps |
 | `reddit-submissions` | 684 KB | 73 | 0 | 2026-08-01T00:40:50Z .. 2026-08-02T23:03:10Z | link and self posts opening at their creation; a page chain with an overlap copy; submissions removed at capture or restored later give no Record and no Gap; a day with no submissions |
 | `reddit-comment-bundles` | 505 KB | 24 | 0 | 2019-06-15T23:59:59.999999Z .. 2026-08-02T23:59:59.999999Z | 194 comments bundled under the hourly 16k rule: 5 bundles close at an hour end, 19 at the end of their UTC day; a day archived 108 days late, whose two edited comments are bundled at their edit times |
-| total | 1.6 MB (0.6 MB gzipped) | 385 | 14 | | |
+| `cdc-measles-counter` | 1,002,702 bytes | 7 | 2: `cdx_digest_mismatch`, `capture_selection_subsampled` | 2017-06-03T03:59:59.999999Z .. 2025-05-31T03:59:59.999999Z | four HTML eras; 2019 first print and later Vintage; a real mismatched 2026 replay withheld |
+| total | about 2.6 MB | 392 | 16 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -78,6 +79,8 @@ sections give the exact requests.
     busiest threads, the daily megathreads of r/CredibleDefense, close at 2026-08-01 08:00, 19:00
     and 23:00 and 2026-08-02 20:00 and 23:00 UTC, every other bundle at the end of its day. The
     texts hold 234 to 20,105 characters, so none is cut into pieces.
+
+- `cdc-measles-counter`: eight complete Wayback `id_` HTML captures, their eight uncollapsed exact-timestamp CDX responses, HTTP response metadata and checksum sidecars. Acquired 2026-10-22 with the Source’s `SAMPLE`; no cuts or rewritten bytes. The 2019 pages report 940 and 1,022 cases under different update days. The 2026 replay fails its CDX digest and remains Raw only. CDC numerical data use `cdc-us-government:public-domain:attribution-no-endorsement`; see the Source card for the evidence rule, terms and excluded H5/weekly products.
 
 ## Licenses and attribution
 

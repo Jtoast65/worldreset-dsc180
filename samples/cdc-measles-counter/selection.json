@@ -1,0 +1,38 @@
+{
+  "start": "2017-01-01",
+  "end": "2026-08-31",
+  "captures": [
+    {
+      "timestamp": "20170606215336",
+      "original": "https://www.cdc.gov/measles/cases-outbreaks.html"
+    },
+    {
+      "timestamp": "20180606060205",
+      "original": "https://www.cdc.gov/measles/cases-outbreaks.html"
+    },
+    {
+      "timestamp": "20190601182201",
+      "original": "https://www.cdc.gov/measles/cases-outbreaks.html"
+    },
+    {
+      "timestamp": "20190610171734",
+      "original": "https://www.cdc.gov/measles/cases-outbreaks.html"
+    },
+    {
+      "timestamp": "20200601075802",
+      "original": "https://www.cdc.gov/measles/cases-outbreaks.html"
+    },
+    {
+      "timestamp": "20240607111022",
+      "original": "https://www.cdc.gov/measles/data-research/index.html"
+    },
+    {
+      "timestamp": "20250603164722",
+      "original": "https://www.cdc.gov/measles/data-research/index.html"
+    },
+    {
+      "timestamp": "20260601200629",
+      "original": "https://www.cdc.gov/measles/data-research/index.html"
+    }
+  ]
+}

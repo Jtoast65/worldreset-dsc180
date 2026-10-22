@@ -1,0 +1,10 @@
+{
+  "start": "2017-01-01",
+  "end": "2026-08-31",
+  "capture_end": "2026-09-30",
+  "inventory_urls": [
+    "https://www.cdc.gov/bird-flu/situation-summary/index.html",
+    "https://www.cdc.gov/bird-flu/modules/situation-summary/h5-current-data-bites-text.csv",
+    "https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesWeekly.json"
+  ]
+}

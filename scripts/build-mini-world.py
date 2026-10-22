@@ -70,6 +70,8 @@ def _at(text: str) -> datetime:
 
 # One search per Source, at an As-of time shortly after the Record it expects became visible.
 EXAMPLES = (
+    Example("cdc-measles-counter", "2019", _at("2019-05-28T04:00:00Z"),
+            "cdc-measles-counter:2019:2019-05-27", _at("2019-05-28T03:59:59.999999Z")),
     # An article captured on 2 August opens at the end of that UTC day, after those of 1 August.
     Example("forecast-news", "wildfires evacuations", _at("2026-08-03T00:00:00Z"),
             "forecast-news:3394a25f73270de1de24eb9b48816e6b38251a1e17bea71bb44371b68a9a7335",
