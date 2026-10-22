@@ -283,11 +283,15 @@ def test_shipped_real_pages_pin_values_and_mismatch():
     assert not any(r.payload['reporting_year'] == 2026 for r in run.records)
 
 
-def test_changed_sidecar_origin_cannot_rebind_bytes(tmp_path):
+@pytest.mark.parametrize('timestamp', ['20190309120000', '20190312120000'])
+def test_changed_sidecar_origin_cannot_rebind_bytes(tmp_path, timestamp):
     selection = write_sample(tmp_path)
-    path = next(tmp_path.glob('pages/*.html.capture.json'))
+    # Directory iteration order differs across filesystems; name the proof to corrupt.
+    path, = tmp_path.glob(f'pages/{timestamp}-*.html.capture.json')
     data = json.loads(path.read_text())
-    data['url'] = data['url'].replace('20190309', '20190310')
+    original_url = data['url']
+    data['url'] = original_url.replace(f'/web/{timestamp}id_/', '/web/20190313120000id_/')
+    assert data['url'] != original_url
     path.write_text(json.dumps(data))
     run = CdcMeaslesCounterAdapter(tmp_path, selection).run(run_id='wrong-replay')
     assert 'archive_redirect_or_wrong_origin' in {g.reason for g in run.gaps}
