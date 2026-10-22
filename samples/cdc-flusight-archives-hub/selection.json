@@ -1,0 +1,73 @@
+{
+  "start_day": "2017-01-01",
+  "end_day": "2026-08-31",
+  "repo_root": "data/raw/flusight/repos",
+  "versions": [
+    {
+      "filename": "forecast-0.csv",
+      "repo": "FluSight-forecast-hub",
+      "path": "model-output/FluSight-ensemble/2023-10-14-FluSight-ensemble.csv",
+      "commit": "d8daedc1b8cc15a35679621cc1d9f8c2285ddee5",
+      "blob": "94b668a91ec56bee84f535c7d55bb4037adc3736",
+      "order": 84,
+      "committer_time": "2023-10-12T08:19:47-04:00",
+      "sha256": "4777ba2403601bb015bf055a25bfb11dc1bd74b8eb4801bc262b6d31b9c693c7",
+      "model": "FluSight-ensemble",
+      "product": "hospitalizations",
+      "forecast_key": "2023-10-14",
+      "license_tag": "flusight:CC-BY-4.0",
+      "license_files": [
+        "license-0.txt"
+      ],
+      "license_captures": [
+        {
+          "filename": "license-0.txt",
+          "path": "model-metadata/FluSight-ensemble.yml",
+          "projection": "license-only"
+        }
+      ],
+      "availability": {
+        "kind": "github_verified",
+        "filename": "evidence-0.json"
+      }
+    },
+    {
+      "filename": "forecast-1.csv",
+      "repo": "FluSight-forecast-hub",
+      "path": "model-output/FluSight-ensemble/2023-10-14-FluSight-ensemble.csv",
+      "commit": "014111c76ea3bf133cba5258b1ffda88190a1cd9",
+      "blob": "8b5c4864c2ec4c191c6c5a4df3df5072d13bdace",
+      "order": 517,
+      "committer_time": "2024-01-04T15:29:59-05:00",
+      "sha256": "0495532d8fc3885fb64b62f541a35cc1aa851a6869f82480645a8c58831293bc",
+      "model": "FluSight-ensemble",
+      "product": "hospitalizations",
+      "forecast_key": "2023-10-14",
+      "license_tag": "flusight:CC-BY-4.0",
+      "license_files": [
+        "license-1.txt"
+      ],
+      "license_captures": [
+        {
+          "filename": "license-1.txt",
+          "path": "model-metadata/FluSight-ensemble.yml",
+          "projection": "license-only"
+        }
+      ],
+      "availability": {
+        "kind": "github_verified",
+        "filename": "evidence-1.json"
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "locator": "full-range",
+      "reason": "sample_only",
+      "time_range": [
+        "2017-01-01",
+        "2026-08-31"
+      ]
+    }
+  ]
+}

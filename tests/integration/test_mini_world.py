@@ -25,6 +25,8 @@ REPO = Path(__file__).resolve().parents[2]
 # Records, Gaps and the Available-at of the first and last Record per Source when the samples
 # run: the table in samples/README.md, "Expected counts".
 EXPECTED = {
+    "cdc-flusight-archives-historical": (9984, 1, "2022-01-11T14:17:39Z", "2022-01-12T13:08:02Z"),
+    "cdc-flusight-archives-hub": (13630, 1, "2023-10-12T12:19:47Z", "2024-01-04T20:29:59Z"),
     "forecast-news": (288, 14, "2026-08-01T23:59:59.999999Z", "2026-08-02T23:59:59.999999Z"),
     "reddit-comment-bundles": (24, 0, "2019-06-15T23:59:59.999999Z", "2026-08-02T23:59:59.999999Z"),
     "reddit-submissions": (73, 0, "2026-08-01T00:40:50Z", "2026-08-02T23:03:10Z"),
@@ -172,3 +174,12 @@ def test_rerun_reuses_everything_and_a_foreign_store_is_refused(script: ModuleTy
     (tmp_path / "other" / "notes.txt").write_text("not a store")
     with pytest.raises(publication.PublicationRefused, match="not a store"):
         script.build(tmp_path / "other", RetrievalSettings())
+
+
+def test_flusight_real_first_print_and_later_vintage_are_searchable(world):
+    from worldreset.adapters._flusight.verify import check_vintages
+    root, settings, _, runs = world
+    service = ResearchService(RecordStore(root), settings=settings)
+    for family in ['historical','hub']:
+        result = check_vintages(service, runs['cdc-flusight-archives-'+family])
+        assert result['checks_passed'] == 5 and result['first_value'] != result['later_value']

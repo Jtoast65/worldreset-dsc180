@@ -83,6 +83,12 @@ EXAMPLES = (
     # 16,000 characters, so their bundle closes at the end of the UTC day.
     Example("reddit-comment-bundles", "S-500 B-52 cruise missile", _at("2019-06-16T00:00:00Z"),
             "reddit-comment-bundles:t3_bzah9a:2019-06-15:1", _at("2019-06-15T23:59:59.999999Z")),
+    Example("cdc-flusight-archives-historical", "UVAFluX", _at("2022-01-11T14:17:40Z"),
+            "cdc-flusight-archives-historical:00c2efb15afa8634a25bcda3030ef172fcc5d5457b976abd495f2ab0ab1d4195:91ca181fc03bc5bd3a5030c21c99dda91196548d:2bd8ad7365f8dda2252477ef69f889716aa8b33d",
+            _at("2022-01-11T14:17:39Z")),
+    Example("cdc-flusight-archives-hub", "FluSight", _at("2023-10-12T12:19:48Z"),
+            "cdc-flusight-archives-hub:00096138af20d7b79bb5d07875863a03644a578334a4296b490aad59e75ec89a:d8daedc1b8cc15a35679621cc1d9f8c2285ddee5:94b668a91ec56bee84f535c7d55bb4037adc3736",
+            _at("2023-10-12T12:19:47Z")),
 )
 
 

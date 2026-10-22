@@ -102,3 +102,20 @@ of `samples/`.
   submission Record keeps its `permalink_url`, each bundle Record its comments' ids and its
   thread's `thread_url`. Arctic Shift takes removal requests through a form; this repository
   tracks none.
+
+
+### FluSight forecast samples
+
+`cdc-flusight-archives-historical`: two complete UVAFluX-Ensemble hospitalization CSVs
+from signed first-parent commits on January 11–12, 2022. 9,984 Records, one sample-only Gap;
+Available-at 2022-01-11T14:17:39Z through 2022-01-12T13:08:02Z. Model license: CC-BY-4.0.
+
+`cdc-flusight-archives-hub`: two complete FluSight-ensemble CSVs from signed first-parent
+commits in October 2023 and January 2024. 13,630 Records, one sample-only Gap; Available-at
+2023-10-12T12:19:47Z through 2024-01-04T20:29:59Z. Model license: CC-BY-4.0.
+
+CSV bytes are unchanged. Per-model metadata is projected to the license line only; GitHub API
+evidence is projected to SHA, forge committer/time and verification fields only, without personal
+contributor names. Projection fragments are explicit in capture URLs. Complete original Git
+objects remain in ignored data/. These two-file samples do not assert full-range coverage.
+Attribute forecasts to the named models and the pinned repository paths in selection.json.
