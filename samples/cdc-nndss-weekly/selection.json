@@ -1,0 +1,125 @@
+{
+  "start": "2017-01-01",
+  "end": "2026-08-31",
+  "tables": [
+    {
+      "id": "hatw-7gqy",
+      "year": 2017,
+      "weeks": [
+        2
+      ],
+      "areas": [
+        "UNITED STATES"
+      ]
+    },
+    {
+      "id": "5fyu-rtk3",
+      "year": 2018,
+      "weeks": [
+        1
+      ],
+      "diseases": [
+        "Anthrax"
+      ]
+    },
+    {
+      "id": "9qys-crt2",
+      "year": 2018,
+      "weeks": [
+        1
+      ],
+      "areas": [
+        "UNITED STATES"
+      ]
+    },
+    {
+      "id": "hjax-h34q",
+      "year": 2019,
+      "weeks": [
+        1
+      ],
+      "areas": [
+        "US RESIDENTS"
+      ]
+    },
+    {
+      "id": "7xhe-mv2e",
+      "year": 2020,
+      "weeks": [
+        1
+      ],
+      "areas": [
+        "US RESIDENTS"
+      ]
+    },
+    {
+      "id": "9k8a-cbgx",
+      "year": 2021,
+      "weeks": [
+        2
+      ],
+      "areas": [
+        "US RESIDENTS"
+      ]
+    },
+    {
+      "id": "kpbd-vsd5",
+      "year": 2022,
+      "weeks": [
+        2
+      ],
+      "areas": [
+        "US RESIDENTS"
+      ]
+    },
+    {
+      "id": "x9gk-5huc",
+      "year": 2022,
+      "weeks": [
+        2
+      ],
+      "areas": [
+        "US RESIDENTS"
+      ],
+      "diseases": [
+        "Malaria"
+      ]
+    },
+    {
+      "id": "x9gk-5huc",
+      "year": 2024,
+      "weeks": [
+        49
+      ],
+      "areas": [
+        "US RESIDENTS"
+      ],
+      "diseases": [
+        "Pertussis"
+      ]
+    },
+    {
+      "id": "x9gk-5huc",
+      "year": 2025,
+      "weeks": [
+        1
+      ],
+      "areas": [
+        "U.S. Residents"
+      ],
+      "diseases": [
+        "Measles, Indigenous"
+      ]
+    }
+  ],
+  "releases": [
+    "https://stacks.cdc.gov/view/cdc/50792",
+    "https://stacks.cdc.gov/view/cdc/50805",
+    "https://stacks.cdc.gov/view/cdc/61923",
+    "https://stacks.cdc.gov/view/cdc/84152",
+    "https://stacks.cdc.gov/view/cdc/100778",
+    "https://stacks.cdc.gov/view/cdc/113837",
+    "https://stacks.cdc.gov/view/cdc/174748",
+    "https://stacks.cdc.gov/view/cdc/175536"
+  ]
+}

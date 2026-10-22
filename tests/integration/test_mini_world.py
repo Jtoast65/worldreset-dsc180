@@ -25,6 +25,7 @@ REPO = Path(__file__).resolve().parents[2]
 # Records, Gaps and the Available-at of the first and last Record per Source when the samples
 # run: the table in samples/README.md, "Expected counts".
 EXPECTED = {
+    "cdc-nndss-weekly": (13, 10, "2018-01-13T04:59:59.999999Z", "2025-01-11T04:59:59.999999Z"),
     "forecast-news": (288, 14, "2026-08-01T23:59:59.999999Z", "2026-08-02T23:59:59.999999Z"),
     "reddit-comment-bundles": (24, 0, "2019-06-15T23:59:59.999999Z", "2026-08-02T23:59:59.999999Z"),
     "reddit-submissions": (73, 0, "2026-08-01T00:40:50Z", "2026-08-02T23:03:10Z"),

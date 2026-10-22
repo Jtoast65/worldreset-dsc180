@@ -1,0 +1,1 @@
+{"status": 200, "url": "https://data.cdc.gov/resource/5fyu-rtk3.json?%24select=cum_2018%2Ccum_2018_flag%2Ccurrent_week%2Ccurrent_week_flag%2Cdisease%2Cmmwr_week%2Cmmwr_year&%24where=mmwr_year%3D%272018%27+AND+mmwr_week+in+%28%271%27%29+AND+disease+in+%28%27Anthrax%27%29&%24order=mmwr_year%2Cmmwr_week%2C%3Aid&%24limit=10000&%24offset=0"}

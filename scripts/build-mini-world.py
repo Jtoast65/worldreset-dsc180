@@ -62,6 +62,7 @@ class Example:
     expect: str
     opens: datetime              # the expected Record's Available-at, stated, not read back
     sort: str | None = None      # None: by relevance
+    filters: dict[str, Any] | None = None
 
 
 def _at(text: str) -> datetime:
@@ -70,6 +71,10 @@ def _at(text: str) -> datetime:
 
 # One search per Source, at an As-of time shortly after the Record it expects became visible.
 EXAMPLES = (
+    Example("cdc-nndss-weekly", "", _at("2024-12-14T05:00:00Z"),
+            "cdc-nndss-weekly:2024-W49:60a06f5916ccdf15fef9cbd1:2024-12-13",
+            _at("2024-12-14T04:59:59.999999Z"),
+            filters={"year": 2024, "mmwr_week": 49, "disease": "pertussis", "area": "US RESIDENTS"}),
     # An article captured on 2 August opens at the end of that UTC day, after those of 1 August.
     Example("forecast-news", "wildfires evacuations", _at("2026-08-03T00:00:00Z"),
             "forecast-news:3394a25f73270de1de24eb9b48816e6b38251a1e17bea71bb44371b68a9a7335",
@@ -151,7 +156,7 @@ def search_ids(response: dict[str, Any]) -> list[str]:
 def run_example(service: ResearchService, example: Example, as_of: datetime | None = None,
                 limit: int = TOP) -> dict[str, Any]:
     """The example's search at ``as_of`` (default: its own As-of time)."""
-    return service.search(SearchRequest(context={"as_of": as_of or example.as_of}, query=example.query,
+    return service.search(SearchRequest(context={"as_of": as_of or example.as_of}, query=example.query, filters=example.filters or {},
                                          source=example.source, sort=example.sort, limit=limit))
 
 

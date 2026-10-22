@@ -2,7 +2,8 @@
 
 One small, real sample per Source, laid out exactly as its Adapter reads it: each file with its
 `<file>.capture.json` sidecar (URL, capture time, SHA-256, size), or for news the bulk
-`_manifest.json`, and the `selection.json` the run reads. Nothing here is synthetic and no byte of
+`_manifest.json`, and the `selection.json` the run reads. Nothing here is synthetic. NNDSS schema/catalog metadata uses explicitly labelled account-free
+projections (described below); its data and publication evidence are unmodified. Otherwise no byte of
 a capture was changed; a sample is a subset of the files `acquire.py` captured into
 `data/raw/<source-id>/`, except news, which is a seeded subsample of real day
 files, and the two Reddit Sources, whose pages were saved without their author fields (below);
@@ -27,7 +28,8 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `forecast-news` | 461 KB | 288 | 14: 12 `article_body_missing`, 2 `day_file_subsampled` | 2026-08-01T23:59:59.999999Z, 2026-08-02T23:59:59.999999Z | a UTC day boundary; rows without a body and the cut days become Gaps |
 | `reddit-submissions` | 684 KB | 73 | 0 | 2026-08-01T00:40:50Z .. 2026-08-02T23:03:10Z | link and self posts opening at their creation; a page chain with an overlap copy; submissions removed at capture or restored later give no Record and no Gap; a day with no submissions |
 | `reddit-comment-bundles` | 505 KB | 24 | 0 | 2019-06-15T23:59:59.999999Z .. 2026-08-02T23:59:59.999999Z | 194 comments bundled under the hourly 16k rule: 5 bundles close at an hour end, 19 at the end of their UTC day; a day archived 108 days late, whose two edited comments are bundled at their edit times |
-| total | 1.6 MB (0.6 MB gzipped) | 385 | 14 | | |
+| `cdc-nndss-weekly` | 1,508,458 bytes | 13 | 10: 2 `http_status_or_wrong_origin`, 6 `publication_evidence_unrecovered`, 1 `known_revised_week_unrecovered`, 1 `selection_subsampled` | 2018-01-13T04:59:59.999999Z .. 2025-01-11T04:59:59.999999Z | historical schemas, flags, decimal counts, duplicate week-2 rows, independently dated release PDFs, unrecovered first prints |
+| total | about 3.1 MB | 398 | 24 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -79,6 +81,17 @@ sections give the exact requests.
     and 23:00 and 2026-08-02 20:00 and 23:00 UTC, every other bundle at the end of its day. The
     texts hold 234 to 20,105 characters, so none is cut into pieces.
 
+- `cdc-nndss-weekly`: bounded server-side JSON queries retain the exact selected responses, schema
+  field projections, Stacks pages/PDFs and HTTP proofs. The selection covers wide layouts in
+  2017–2021, a national disease-row table, the duplicated national week-2 `kpbd-vsd5` row,
+  matching 2022 long-schema data, 2024 pertussis and 2025 measles. Four equivalent copies collapse.
+  The 2017 MMWR and one Stacks response were denied and remain Gaps. Corrected measles
+  classifications are withheld rather than backdated. Every native count stays provisional.
+  Schema/catalog metadata omits account identifiers using explicit field projections, named in
+  the capture URL (`#projection=schema` or `#projection=catalog`), with the original response
+  SHA-256 retained. These projections are transformed metadata, not unmodified upstream JSON.
+  The sample contains only captures the Adapter actually reads; no unused selection or data cuts.
+
 ## Licenses and attribution
 
 These are small samples kept with attribution and provenance: each sidecar or manifest names the
@@ -102,3 +115,5 @@ of `samples/`.
   submission Record keeps its `permalink_url`, each bundle Record its comments' ids and its
   thread's `thread_url`. Arctic Shift takes removal requests through a form; this repository
   tracks none.
+
+- `cdc-nndss-weekly`: CDC-produced federal counts and tables, public domain unless otherwise indicated. All seven internal uses with CDC attribution, provenance and provisional flags preserved, free availability on CDC.gov noted, and no endorsement implied. See DATA-LICENSES.md and the Source card.

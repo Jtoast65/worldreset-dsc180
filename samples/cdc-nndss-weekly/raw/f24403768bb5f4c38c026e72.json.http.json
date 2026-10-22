@@ -1,0 +1,1 @@
+{"status": 200, "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24select=label%2Cm1%2Cm1_flag%2Cm2%2Cm2_flag%2Cm3%2Cm3_flag%2Cm4%2Cm4_flag%2Cstates%2Cweek%2Cyear&%24where=year%3D%272022%27+AND+week+in+%28%272%27%29+AND+states+in+%28%27US+RESIDENTS%27%29+AND+label+in+%28%27Malaria%27%29&%24order=year%2Cweek%2C%3Aid&%24limit=10000&%24offset=0"}
