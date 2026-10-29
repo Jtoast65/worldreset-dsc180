@@ -83,6 +83,11 @@ EXAMPLES = (
     # 16,000 characters, so their bundle closes at the end of the UTC day.
     Example("reddit-comment-bundles", "S-500 B-52 cruise missile", _at("2019-06-16T00:00:00Z"),
             "reddit-comment-bundles:t3_bzah9a:2019-06-15:1", _at("2019-06-15T23:59:59.999999Z")),
+    # Bloodshot, week ending 2021-10-31, was first on the launch-day TSV at 5,590,000 hours.
+    # That week opens at the end of 2021-11-16 Pacific. A 2021-12-08 copy revises the hours.
+    Example("netflix-top10", "Bloodshot", _at("2021-11-17T08:00:00Z"),
+            "netflix-top10:2021-10-31|Films (English)|8|Global:2021-11-16T22:24:32Z",
+            _at("2021-11-17T07:59:59.999999Z")),
 )
 
 

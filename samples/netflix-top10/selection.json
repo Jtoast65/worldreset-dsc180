@@ -1,0 +1,42 @@
+{
+  "weeks": [
+    "2021-10-31",
+    "2023-06-18",
+    "2024-03-10"
+  ],
+  "countries": [
+    "US"
+  ],
+  "snapshots": [
+    {
+      "series": "global",
+      "filename": "global/20211116222432.tsv",
+      "captured_at": "2021-11-16T22:24:32Z",
+      "url": "https://web.archive.org/web/20211116222432id_/https://top10.netflix.com/data/all-weeks-global.tsv#weeks=2021-10-31,2023-06-18,2024-03-10"
+    },
+    {
+      "series": "global",
+      "filename": "global/20211208043357.tsv",
+      "captured_at": "2021-12-08T04:33:57Z",
+      "url": "https://web.archive.org/web/20211208043357id_/https://top10.netflix.com/data/all-weeks-global.tsv#weeks=2021-10-31,2023-06-18,2024-03-10"
+    },
+    {
+      "series": "global",
+      "filename": "global/20230621074003.tsv",
+      "captured_at": "2023-06-21T07:40:03Z",
+      "url": "https://web.archive.org/web/20230621074003id_/https://www.netflix.com/tudum/top10/data/all-weeks-global.tsv#weeks=2021-10-31,2023-06-18,2024-03-10"
+    },
+    {
+      "series": "global",
+      "filename": "global/20240319201820.tsv",
+      "captured_at": "2024-03-19T20:18:20Z",
+      "url": "https://web.archive.org/web/20240319201820id_/https://www.netflix.com/tudum/top10/data/all-weeks-global.tsv#weeks=2021-10-31,2023-06-18,2024-03-10"
+    },
+    {
+      "series": "countries",
+      "filename": "countries/20240319201819.tsv",
+      "captured_at": "2024-03-19T20:18:19Z",
+      "url": "https://web.archive.org/web/20240319201819id_/https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv#weeks=2021-10-31,2023-06-18,2024-03-10&countries=US"
+    }
+  ]
+}

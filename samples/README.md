@@ -27,7 +27,8 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `forecast-news` | 461 KB | 288 | 14: 12 `article_body_missing`, 2 `day_file_subsampled` | 2026-08-01T23:59:59.999999Z, 2026-08-02T23:59:59.999999Z | a UTC day boundary; rows without a body and the cut days become Gaps |
 | `reddit-submissions` | 684 KB | 73 | 0 | 2026-08-01T00:40:50Z .. 2026-08-02T23:03:10Z | link and self posts opening at their creation; a page chain with an overlap copy; submissions removed at capture or restored later give no Record and no Gap; a day with no submissions |
 | `reddit-comment-bundles` | 505 KB | 24 | 0 | 2019-06-15T23:59:59.999999Z .. 2026-08-02T23:59:59.999999Z | 194 comments bundled under the hourly 16k rule: 5 bundles close at an hour end, 19 at the end of their UTC day; a day archived 108 days late, whose two edited comments are bundled at their edit times |
-| total | 1.6 MB (0.6 MB gzipped) | 385 | 14 | | |
+| `netflix-top10` | 39 KB | 189 | 0 | 2021-11-17T07:59:59.999999Z .. 2024-03-19T20:18:20Z | launch-week Bloodshot and its 2021-12-08 revision; the week views begin; a Tuesday in Pacific daylight time; US rows of that week |
+| total | 1.6 MB (0.6 MB gzipped) | 574 | 14 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -78,6 +79,12 @@ sections give the exact requests.
     busiest threads, the daily megathreads of r/CredibleDefense, close at 2026-08-01 08:00, 19:00
     and 23:00 and 2026-08-02 20:00 and 23:00 UTC, every other bundle at the end of its day. The
     texts hold 234 to 20,105 characters, so none is cut into pieces.
+- `netflix-top10`: five Wayback TSV captures, cut to weeks `2021-10-31`, `2023-06-18` and
+  `2024-03-10` (US only for the countries file). The launch global file is
+  `20211116222432`; Bloodshot's hours change in `20211208043357`. The views-start week is
+  taken from `20230621074003`, the daylight-time week and the US rows from the `2024-03-19`
+  captures. Each sidecar URL records the cut. These weeks are not a contiguous window, so
+  the run states no frontier.
 
 ## Licenses and attribution
 
@@ -102,3 +109,6 @@ of `samples/`.
   submission Record keeps its `permalink_url`, each bundle Record its comments' ids and its
   thread's `thread_url`. Arctic Shift takes removal requests through a form; this repository
   tracks none.
+- `netflix-top10`: weekly Top 10 rows from Wayback copies of Netflix's TSVs. The Tudum terms
+  link returned 404; public release of the tables waits on counsel. Keep each row's capture
+  URL. A row flagged `revised_not_first_print` is not the Tuesday's first print.

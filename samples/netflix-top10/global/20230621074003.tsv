@@ -1,0 +1,81 @@
+week	category	weekly_rank	show_title	season_title	weekly_hours_viewed	runtime	weekly_views	cumulative_weeks_in_top_10	is_staggered_launch	episode_launch_details
+2023-06-18	Films (English)	1	Extraction 2	N/A	88400000	2.0667	42800000	1	false	
+2023-06-18	Films (English)	2	Extraction	N/A	18800000	1.9667	9600000	1	false	
+2023-06-18	Films (English)	3	Paw Patrol: The Movie	N/A	9400000	1.4333	6600000	4	false	
+2023-06-18	Films (English)	4	The Boss Baby	N/A	5800000	1.6333	3600000	8	false	
+2023-06-18	Films (English)	5	Assassin's Creed	N/A	5400000	1.9167	2800000	1	false	
+2023-06-18	Films (English)	6	The Mother	N/A	5400000	1.95	2800000	6	false	
+2023-06-18	Films (English)	7	The Angry Birds Movie	N/A	4300000	1.6333	2600000	2	false	
+2023-06-18	Films (English)	8	Abduction	N/A	4000000	1.7667	2300000	2	false	
+2023-06-18	Films (English)	9	Shooter	N/A	4700000	2.0833	2300000	4	false	
+2023-06-18	Films (English)	10	Prisoners	N/A	5100000	2.55	2000000	3	false	
+2023-06-18	Films (Non-English)	1	You Do You	N/A	14400000	1.6833	8600000	2	false	
+2023-06-18	Films (Non-English)	2	Black Clover: Sword of the Wizard King	N/A	12000000	1.8833	6400000	1	false	
+2023-06-18	Films (Non-English)	3	The Wonder Weeks	N/A	6200000	1.5167	4100000	1	false	
+2023-06-18	Films (Non-English)	4	A Beautiful Life	N/A	6600000	1.6667	4000000	3	false	
+2023-06-18	Films (Non-English)	5	Tin & Tina	N/A	4500000	2	2300000	4	false	
+2023-06-18	Films (Non-English)	6	Blood & Gold	N/A	2700000	1.65	1600000	4	false	
+2023-06-18	Films (Non-English)	7	Gumraah	N/A	3300000	2.1167	1600000	2	false	
+2023-06-18	Films (Non-English)	8	Faithfully Yours	N/A	1800000	1.5833	1100000	4	false	
+2023-06-18	Films (Non-English)	9	THE VILLAGE	N/A	2100000	2.0167	1000000	1	false	
+2023-06-18	Films (Non-English)	10	Mother's Day	N/A	1600000	1.5833	1000000	4	false	
+2023-06-18	TV (English)	1	Never Have I Ever	Never Have I Ever: Season 4	56400000	4.9167	11500000	2	false	
+2023-06-18	TV (English)	2	Black Mirror	Black Mirror: Season 6	58700000	5.2	11300000	1	false	
+2023-06-18	TV (English)	3	Arnold	Arnold: Limited Series	16400000	3.1833	5200000	2	false	
+2023-06-18	TV (English)	4	Our Planet	Our Planet: II	11900000	3.3833	3500000	1	false	
+2023-06-18	TV (English)	5	FUBAR	FUBAR: Season 1	24500000	7.1333	3400000	4	false	
+2023-06-18	TV (English)	6	Tex Mex Motors	Tex Mex Motors: Season 1	13600000	4.8833	2800000	1	false	
+2023-06-18	TV (English)	7	Manifest	Manifest: Season 4	42900000	15.5833	2800000	9	false	
+2023-06-18	TV (English)	8	Never Have I Ever	Never Have I Ever: Season 1	11900000	4.5833	2600000	3	false	
+2023-06-18	TV (English)	9	Amy Schumer: Emergency Contact	N/A	2000000	0.85	2400000	1	false	
+2023-06-18	TV (English)	10	Never Have I Ever	Never Have I Ever: Season 3	10800000	4.7	2300000	5	false	
+2023-06-18	TV (Non-English)	1	Bloodhounds	Bloodhounds: Season 1	65900000	8.1333	8100000	2	false	
+2023-06-18	TV (Non-English)	2	Fake Profile	Fake Profile: Season 1	35200000	6.3333	5600000	3	false	
+2023-06-18	TV (Non-English)	3	The Surrogacy	The Surrogacy: Season 1	57100000	15.1667	3800000	1	false	
+2023-06-18	TV (Non-English)	4	THE DAYS	THE DAYS: Season 1	12200000	7.35	1700000	3	false	
+2023-06-18	TV (Non-English)	5	Valeria	Valeria: Season 3	8800000	5.3667	1600000	3	false	
+2023-06-18	TV (Non-English)	6	Love Is Blind: Brazil	Love Is Blind: Brazil: Season 3	11400000	7.0667	1600000	1	false	
+2023-06-18	TV (Non-English)	7	King the Land	King the Land: Season 1	2400000	0	1600000	1	true	"[{""episodesLaunched"":1,""countryList"":[""TH"",""LK"",""VN"",""WF"",""MO"",""PN"",""AU"",""BD"",""PF"",""TL"",""UM"",""PG"",""BT"",""HK"",""KH"",""MV"",""JP"",""KI"",""KR"",""TK"",""TO"",""CK"",""FJ"",""ID"",""NC"",""LA"",""TV"",""MN"",""NU"",""CC"",""MY"",""SB"",""TW"",""WS"",""PH"",""BN"",""NF"",""CX"",""MM"",""SG"",""NR"",""VU"",""NP"",""NZ""]},{""episodesLaunched"":2,""countryList"":[""AW"",""BJ"",""BW"",""DK"",""ET"",""GL"",""GM"",""HU"",""IR"",""KM"",""MW"",""SR"",""US"",""BY"",""FM"",""GG"",""JE"",""MZ"",""DM"",""GE"",""HT"",""IE"",""KG"",""KN"",""SX"",""VG"",""AF"",""AM"",""AT"",""BI"",""IS"",""LR"",""LV"",""ME"",""NE"",""TC"",""TD"",""TG"",""AE"",""CG"",""CM"",""EG"",""GH"",""JM"",""KY"",""ML"",""SN"",""LB"",""SI"",""VA"",""GR"",""LU"",""SK"",""ZM"",""AI"",""AO"",""BF"",""CZ"",""FR"",""GA"",""IQ"",""JO"",""MC"",""PT"",""SM"",""UZ"",""AZ"",""BB"",""BS"",""LC"",""MR"",""QA"",""SO"",""KW"",""MF"",""OM"",""PL"",""TJ"",""CW"",""IL"",""IT"",""SC"",""YE"",""BQ"",""GP"",""GY"",""MP"",""MT"",""PK"",""SH"",""TN"",""UG"",""AS"",""CH"",""GU"",""LY"",""MU"",""NA"",""ST"",""CI"",""FI"",""FO"",""LS"",""NG"",""PW"",""RO"",""RS"",""UA"",""AD"",""BG"",""ER"",""TM"",""VI"",""YT"",""CV"",""GF"",""HR"",""LT"",""NO"",""PM"",""SL"",""TR"",""TZ"",""VC"",""BL"",""SS"",""ZW"",""AG"",""GN"",""IM"",""SE"",""AL"",""ES"",""GI"",""IO"",""KZ"",""MS"",""RU"",""AQ"",""CA"",""CD"",""EH"",""FK"",""GW"",""HM"",""MH"",""MK"",""MQ"",""RE"",""SA"",""CY"",""DJ"",""DZ"",""EE"",""GS"",""LI"",""MA"",""MD"",""MG"",""PS"",""RW"",""ZA"",""BH"",""BM"",""CF"",""DE"",""GD"",""SD"",""BA"",""BE"",""GB"",""KE"",""NL"",""SZ"",""TT""]}]"
+2023-06-18	TV (Non-English)	8	Tour de France: Unchained	Tour de France: Unchained: Season 1	8200000	5.5667	1500000	1	false	
+2023-06-18	TV (Non-English)	9	The Playing Card Killer	The Playing Card Killer: Season 1	3300000	2.5167	1300000	1	false	
+2023-06-18	TV (Non-English)	10	The Good Bad Mother	The Good Bad Mother: Season 1	17600000	0	1200000	7	true	"[{""episodesLaunched"":10,""countryList"":[""UY"",""CO"",""BR"",""SV"",""BZ"",""PY"",""EC"",""PA"",""VE"",""CL"",""HN"",""CR"",""DO"",""GQ"",""PE"",""GT"",""PR"",""AR"",""BO"",""CU"",""MX"",""NI""]},{""episodesLaunched"":14,""countryList"":[""AQ"",""AS"",""CH"",""CV"",""DZ"",""GP"",""HU"",""KY"",""LS"",""LV"",""ME"",""NU"",""TZ"",""VC"",""AF"",""AG"",""DM"",""ER"",""FK"",""GE"",""GF"",""GR"",""KG"",""KM"",""SB"",""TO"",""CI"",""CW"",""GG"",""IN"",""NZ"",""PG"",""ZW"",""CF"",""DK"",""GD"",""GI"",""GW"",""HT"",""ID"",""MD"",""MO"",""MR"",""PK"",""SC"",""SO"",""BW"",""CC"",""GU"",""JE"",""KH"",""MG"",""MN"",""MS"",""NC"",""PH"",""SA"",""SL"",""SM"",""SZ"",""TM"",""AD"",""DJ"",""GH"",""MM"",""QA"",""RE"",""TC"",""TD"",""TV"",""BE"",""CZ"",""GY"",""HR"",""KR"",""LC"",""SS"",""TK"",""TL"",""TW"",""WS"",""BD"",""ES"",""JP"",""MP"",""PN"",""SG"",""BY"",""EH"",""IS"",""LT"",""MU"",""MV"",""MY"",""PF"",""RU"",""SK"",""UG"",""US"",""AW"",""BA"",""RW"",""TH"",""VI"",""BJ"",""CX"",""FR"",""JO"",""LA"",""ML"",""NE"",""NL"",""SD"",""TJ"",""AL"",""BH"",""CG"",""FO"",""MC"",""NF"",""TT"",""VN"",""BB"",""LR"",""MH"",""MW"",""NP"",""NR"",""WF"",""AU"",""BI"",""CD"",""FI"",""HK"",""HM"",""IO"",""LI"",""MA"",""SN"",""UA"",""UM"",""UZ"",""VG"",""AO"",""AZ"",""EG"",""GA"",""GN"",""JM"",""KI"",""KW"",""MZ"",""TR"",""AT"",""BG"",""BM"",""BN"",""GL"",""IM"",""KE"",""KN"",""LY"",""PM"",""PT"",""RS"",""VA"",""YE"",""BL"",""BQ"",""BT"",""EE"",""ET"",""FJ"",""GB"",""IT"",""KZ"",""LK"",""LU"",""PS"",""SE"",""ST"",""ZM"",""IL"",""MK"",""MQ"",""SH"",""AI"",""FM"",""MT"",""NO"",""SR"",""TN"",""YT"",""AM"",""NA"",""NG"",""PL"",""SX"",""AE"",""CA"",""CY"",""GM"",""IE"",""TG"",""CM"",""DE"",""IR"",""MF"",""OM"",""SI"",""VU"",""ZA"",""BF"",""BS"",""CK"",""GS"",""IQ"",""LB"",""PW"",""RO""]}]"
+2021-10-31	Films (English)	1	Army of Thieves	N/A	49640000			1	false	
+2021-10-31	Films (English)	2	Hypnotic	N/A	24620000			1	false	
+2021-10-31	Films (English)	3	Night Teeth	N/A	17010000			2	false	
+2021-10-31	Films (English)	4	Final Score	N/A	9840000			1	false	
+2021-10-31	Films (English)	5	King Arthur: Legend of the Sword	N/A	9150000			1	false	
+2021-10-31	Films (English)	6	Only Mine	N/A	6670000			1	false	
+2021-10-31	Films (English)	7	Army of the Dead	N/A	5780000			1	false	
+2021-10-31	Films (English)	8	Bloodshot	N/A	5600000			1	false	
+2021-10-31	Films (English)	9	A Dog's Journey	N/A	5350000			2	false	
+2021-10-31	Films (English)	10	Venom	N/A	4190000			4	false	
+2021-10-31	Films (Non-English)	1	Stuck Together	N/A	12000000			2	false	
+2021-10-31	Films (Non-English)	2	The Forgotten Battle	N/A	8410000			3	false	
+2021-10-31	Films (Non-English)	3	Nobody Sleeps in the Woods Tonight 2	N/A	6560000			1	false	
+2021-10-31	Films (Non-English)	4	In for a Murder	N/A	4790000			2	false	
+2021-10-31	Films (Non-English)	5	The Trip	N/A	3310000			3	false	
+2021-10-31	Films (Non-English)	6	Nobody Sleeps in the Woods Tonight	N/A	1900000			1	false	
+2021-10-31	Films (Non-English)	7	Friendzone	N/A	1410000			5	false	
+2021-10-31	Films (Non-English)	8	The Four of Us	N/A	1190000			2	false	
+2021-10-31	Films (Non-English)	9	Budapest	N/A	1170000			1	false	
+2021-10-31	Films (Non-English)	10	Grudge	N/A	1110000			4	false	
+2021-10-31	TV (English)	1	You	You: Season 3	82790000			3	false	
+2021-10-31	TV (English)	2	Maid	Maid: Limited Series	56700000			5	false	
+2021-10-31	TV (English)	3	Locke & Key	Locke & Key: Season 2	56490000			2	false	
+2021-10-31	TV (English)	4	Dynasty	Dynasty: Season 4	47820000			2	false	
+2021-10-31	TV (English)	5	Maya and the Three	Maya and the Three: Limited Series	34000000			1	false	
+2021-10-31	TV (English)	6	You	You: Season 1	29880000			3	false	
+2021-10-31	TV (English)	7	You	You: Season 2	28050000			2	false	
+2021-10-31	TV (English)	8	Locke & Key	Locke & Key: Season 1	24590000			2	false	
+2021-10-31	TV (English)	9	Inside Job	Inside Job: Part 1	21240000			1	false	
+2021-10-31	TV (English)	10	CoComelon	CoComelon: Season 4	13710000			2	false	
+2021-10-31	TV (Non-English)	1	Squid Game	Squid Game: Season 1	90100000			7	false	
+2021-10-31	TV (Non-English)	2	My Name	My Name: Season 1	38580000			3	false	
+2021-10-31	TV (Non-English)	3	Sintonia	Sintonia: Season 2	25890000			1	false	
+2021-10-31	TV (Non-English)	4	The Five Juanas	The Five Juanas: Season 1	19410000			4	false	
+2021-10-31	TV (Non-English)	5	Hometown Cha-Cha-Cha	Hometown Cha-Cha-Cha: Season 1	18290000			9	false	
+2021-10-31	TV (Non-English)	6	Carinha de Anjo	Carinha de Anjo: Season 1	14070000			4	false	
+2021-10-31	TV (Non-English)	7	Luis Miguel - The Series	Luis Miguel - The Series: Season 3	9990000			1	false	
+2021-10-31	TV (Non-English)	8	The King's Affection	The King's Affection: Season 1	9740000			2	false	
+2021-10-31	TV (Non-English)	9	Love Is Blind: Brazil	Love Is Blind: Brazil: Season 1	9130000			3	false	
+2021-10-31	TV (Non-English)	10	The Chestnut Man	The Chestnut Man: Season 1	8910000			5	false	
