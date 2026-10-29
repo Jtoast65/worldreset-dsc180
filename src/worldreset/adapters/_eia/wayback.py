@@ -6,7 +6,9 @@ hosts: run the backfill where it answers, or save the copies from a browser into
 
 The Archive also refuses connections for a while from a client that asks too fast (about 15
 requests a minute), so every request waits ``PAUSE_SECONDS`` and a refused or failed one is retried
-with growing waits. A copy already saved is reused unfetched, so a run that stops can be rerun.
+with growing waits. A copy the Archive keeps cutting off midway is skipped after a few tries, like
+a copy it no longer serves. A copy already saved is reused unfetched, so a run that stops can be
+rerun, and a rerun tries the skipped copies again.
 """
 
 from __future__ import annotations
@@ -24,19 +26,24 @@ from worldreset.adapters.capture import capture_url
 CDX = "https://web.archive.org/cdx/search/cdx"
 PAUSE_SECONDS = 5.0
 RETRY_WAITS = (30.0, 60.0, 120.0, 300.0, 600.0)
+CUT_OFF_TRIES = 3
 T = TypeVar("T")
 
 
 def _politely(call: Callable[[], T], *, sleep: Callable[[float], None] = time.sleep) -> T:
     """Run one request after the pause; retry it after each wait in ``RETRY_WAITS`` when the
-    Archive refuses the connection, times out, rate-limits (429) or fails (5xx)."""
+    Archive refuses the connection, times out, rate-limits (429) or fails (5xx); a response cut
+    off midway is tried ``CUT_OFF_TRIES`` times in all."""
+    cut_off = 0
     for wait in (*RETRY_WAITS, None):
         sleep(PAUSE_SECONDS)
         try:
             return call()
         except (httpx.TransportError, httpx.HTTPStatusError) as error:
             status = error.response.status_code if isinstance(error, httpx.HTTPStatusError) else None
-            if wait is None or (status is not None and status != 429 and status < 500):
+            cut_off += isinstance(error, httpx.RemoteProtocolError)
+            if (wait is None or cut_off >= CUT_OFF_TRIES
+                    or (status is not None and status != 429 and status < 500)):
                 raise
             sleep(wait)
     raise AssertionError("unreachable")
@@ -66,13 +73,13 @@ def list_copies(url: str, *, start: str, end: str, headers: Mapping[str, str] | 
 def capture_copy(raw_root: Path, url: str, timestamp: str, name: str,
                  headers: Mapping[str, str] | None = None) -> str | None:
     """Save one copy as ``wayback/<timestamp>/<name>`` (reused when already saved); None when the
-    Archive lists it but no longer serves it."""
+    Archive lists it but no longer serves it, or keeps cutting it off."""
     filename = f"wayback/{timestamp}/{name}"
     if not (Path(raw_root) / filename).exists():
         try:
             _politely(lambda: capture_url(raw_root, filename, copy_url(timestamp, url), headers=headers,
                                           timeout=120.0))
-        except httpx.HTTPStatusError:
+        except (httpx.HTTPStatusError, httpx.RemoteProtocolError):
             return None
     return filename
 
