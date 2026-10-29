@@ -1,0 +1,13 @@
+{
+  "issues": [
+    "2025_12_29",
+    "2025_12_31"
+  ],
+  "tables": [
+    1,
+    4
+  ],
+  "schedules": [
+    "schedule/live-20261029/schedule.php"
+  ]
+}

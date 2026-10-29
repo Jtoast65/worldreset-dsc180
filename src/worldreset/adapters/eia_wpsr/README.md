@@ -1,0 +1,33 @@
+# EIA Weekly Petroleum Status Report tables (`eia-wpsr`)
+
+The U.S. Energy Information Administration's Weekly Petroleum Status Report (WPSR): every week's U.S. petroleum balance, crude oil and product stocks, refinery inputs and production, imports, supply estimates and spot prices, in 14 tables. One Record is one table row as printed in one issue, with all its printed columns (current week, prior week, year-ago, differences, percent changes). Archetype `numeric_releases`.
+
+## Records
+
+- `payload_kind` is `table_row`. The payload holds `table` (1–14, an integer), `line` (the row's label; the stub columns of a two-stub table joined by ` | `, e.g. `Crude Oil Production | Alaska`, whitespace collapsed), `issue_date` (the issue's release day), `week_ending` (the issue's current week: the first date column of table 1), `header` (the printed column labels after the stubs) and `values` (the printed cells, text as printed, `"1,178.191"` included), and, when the table's first two columns are the current and prior weeks, `current`, `prior` and `prior_week` (else null).
+- One Record is one row of one issue: the Adapter never compares or subtracts across issues. The first print of week W is the row in the issue whose `week_ending` is W (`current`); its revision is the `prior` column of the next issue, whose `prior_week` is W, visible at that issue's time.
+- `logical_key` is `table<N>:<line>` (with `#2`, `#3` ... when a label repeats in one table), `vintage_key` is the issue's archive folder (`2025_12_31`), `native_order` is `<issue_date>:<week_ending>`, so the latest issue is the current version. `record_id` is `eia-wpsr:<logical_key>:<folder>`.
+- The catalog declares `versions: "replace"` with `issue_date` as the version filter: a search shows each row as of the latest issue visible, a filter on `issue_date` shows a past issue's rows. Other filters: `table` (an integer), `line` (any part of it), `week_ending`. `form: "table"`, `SPEC.shape` is `values`.
+
+## Available-at
+
+- The release day (evidence in this order): the issue's own page states it ("Release Date: November 15, 2023"); for a regular issue whose page is missing, its archive folder is named after its release day (`2025_12_31`). An off-schedule issue (`2022_06_17_data`, `2023_11_03_data`: folders named by week ending, released with the next regular issue on 2022-06-29 and 2023-11-15) without its page is a Gap.
+- The release time, from the captures of the schedule page (`schedule.php`; `_eia/wpsr.py`): "The standard release time and day of the week will be at 10:30 a.m. eastern time on Wednesday with the following exceptions", followed by a table of alternate release dates and times. (1) A release day a copy lists as an exception opens at that time (precision `exact`, basis `source_declared_time`, reference `<copy URL>#alternate_release=<day>T<hh:mm>`): the 2025–26 page lists Thursdays at 12:00 p.m. and Monday 2025-12-29 at 5:00 p.m.; the 2017 Wayback copy lists Thursdays at 11:00 a.m. (2) A Wednesday release no copy lists opens at 10:30 New York (reference `<copy URL>#standard=Wednesday-10:30;...`). (3) Everything else is gated at the end of its release day in New York (precision `day`): an off-schedule issue (no scheduled time; Xinyue's rule for the June 2022 outage), and a non-Wednesday release no copy lists (the 2018 holiday issues, for which there is no Wayback copy, and, until the copies are captured, every pre-2025 holiday issue).
+- Never the gate: the CSV files' `Last-Modified` (table1.csv of 2017-01-11 was written at 08:06 ET, before the release), the folder date of an off-schedule issue, or our capture time.
+
+## Selection and Raw captures
+
+- `EiaWpsrAdapter` reads `issues` (archive folders), optional `tables` (default 1–14) and `schedules` (captures of `schedule.php`). Under the raw root each issue has `<folder>/wpsr_<folder>.php` and `<folder>/table<N>.csv`. No window, so no complete-coverage frontier; `discovery_cursor` is the last issue; `expected_records` is unknown.
+- `acquire.py` captures, per issue, `https://www.eia.gov/petroleum/supply/weekly/archive/<YYYY>/<folder>/wpsr_<folder>.php` and `.../csv/table<N>.csv` (a 404 is skipped, so the Adapter records the Gap), and the live schedule page as `schedule/live-<YYYYMMDD>/schedule.php`. A selection with `start_day` and `end_day` instead of `issues` takes every issue the archive page lists in that range. With `"wayback": true` it also captures every distinct archived copy of `schedule.php` since 2017 (`wayback/<timestamp>/schedule.php`, copies exist for 2017 and 2019–2026). The backfill selection: `{"start_day": "2017-01-01", "end_day": "2026-08-31", "wayback": true}`. web.archive.org refuses the cloud host the sample was made from; run the backfill where it answers, or save the copies from a browser into those paths.
+- The sample (`SAMPLE`, in `samples/eia-wpsr/`, captured 2026-10-29, 264 KB): tables 1 and 4 of the issues released 2025-12-29 (Monday 17:00, week ending 12-19) and 2025-12-31 (Wednesday 10:30, week ending 12-26), their pages and the live schedule page; 167 Records, no Gap.
+
+## License and use
+
+- `license_tag`: `us-eia:us-government-public-domain:cite-eia-as-source`, shared by every EIA Source (`worldreset/adapters/_eia/__init__.py`).
+- EIA's [Copyrights and Reuse](https://www.eia.gov/about/copyrights_reuse.php) page (read 2026-10-28): "U.S. government publications are in the public domain and are not subject to copyright protection. You may use and/or distribute any of our data, files, databases, reports ..."; anyone who uses or reproduces them "should use an acknowledgment, which includes the publication date, such as: 'Source: U.S. Energy Information Administration (Oct 2008).'"
+- Internal use: all seven uses in DATA-LICENSES.md are allowed. Obligation: acknowledge EIA as the source with the release date wherever values are shown outside the environment; each Record keeps the file URL and release day it came from.
+
+## Gaps and limits
+
+- Gap reasons: `file_missing:<error>` (a table the issue does not have; 36 issues from 2025-10-29 have no table 13), `unrecognised_header` (a CSV not starting with `STUB_1`), `issue_page_unavailable:<error>` and `no_release_date_on_page` (the release day then comes from the folder name), `release_day_unknown` (an off-schedule issue without its page), `schedule_unavailable:<error>`.
+- Some issues' table 13 prints stale prices (the 2025-11-26 file shows April 2024); rows are kept as printed. Values first printed with more decimals and reprinted with fewer are separate printed values, not marked. The pre-2025 exception times need the Wayback copies of the schedule page; until then those releases open at the end of their day (late, never early).
