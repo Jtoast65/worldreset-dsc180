@@ -120,12 +120,14 @@ class EiaWpsrAdapter:
                 tables[table] = (capture, rows)
             week = _current_week(tables)
             for table, (capture, rows) in tables.items():
-                stubs = sum(1 for name in rows[0] if name.startswith("STUB_"))
-                header = [name.strip() for name in rows[0][stubs:]]
                 seen: dict[str, int] = {}
-                for row in rows[1:]:
-                    if not any(cell.strip() for cell in row):
+                for row in rows:
+                    if row and row[0] == "STUB_1":          # a table's header, or a second block's
+                        stubs = sum(1 for name in row if name.startswith("STUB_"))
+                        header = [name.strip() for name in row[stubs:]]
                         continue
+                    if not any(cell.strip() and cell.isprintable() for cell in row):
+                        continue                            # blank, or the DOS end-of-file mark
                     line = " | ".join(" ".join(cell.split()) for cell in row[:stubs])
                     seen[line] = seen.get(line, 0) + 1
                     recorder.record(row_record(
