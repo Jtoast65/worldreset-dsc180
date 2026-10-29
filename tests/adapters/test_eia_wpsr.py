@@ -22,7 +22,10 @@ TABLE1 = {
     "2025_12_29": '"STUB_1","12/19/25","12/12/25","Difference","Percent Change","12/20/24","Difference","Percent Change"\n'
                   '"Crude Oil","838.353","835.081","3.273","0.400","818.810","19.544","2.400"\n',
     "2025_12_31": '"STUB_1","12/26/25","12/19/25","Difference","Percent Change","12/27/24","Difference","Percent Change"\n'
-                  '"Crude Oil","840.100","838.400","1.700","0.200","819.000","21.100","2.600"\n',
+                  '"Crude Oil","840.100","838.400","1.700","0.200","819.000","21.100","2.600"\n'
+                  # A second block with its own header, and the DOS end-of-file mark some files end with.
+                  '"STUB_1","STUB_2","12/26/25","12/19/25","Difference"\n'
+                  '"Crude Oil Supply ","(1)     Domestic Production","13,827","13,825","2"\n"\x1a"\n',
     "2025_11_13": '"STUB_1","11/7/25","10/31/25","Difference","Percent Change","11/8/24","Difference","Percent Change"\n'
                   '"Crude Oil","830.000","829.000","1.000","0.100","810.000","20.000","2.500"\n',
     "2022_06_17_data": '"STUB_1","6/17/22","6/10/22","Difference","Percent Change","6/18/21","Difference","Percent Change"\n'
@@ -80,10 +83,14 @@ def test_records_carry_evidence_backed_available_at(tmp_path: Path) -> None:
     # Two stub columns make one line; the current week comes from table 1.
     alaska = records["eia-wpsr:table9:Crude Oil Production | Alaska:2025_12_31"].payload
     assert (alaska["week_ending"], alaska["current"], alaska["prior"]) == ("2025-12-26", "420", "425")
+    # A second block in one file reads under its own header; the end-of-file mark is no Record.
+    supply = records["eia-wpsr:table1:Crude Oil Supply | (1) Domestic Production:2025_12_31"].payload
+    assert (supply["header"], supply["current"], supply["prior"]) == (["12/26/25", "12/19/25", "Difference"],
+                                                                      "13,827", "13,825")
     # The first issue has no table 9: a Gap, the rest of the issue still reads.
     assert [(gap.locator, gap.reason) for gap in run.gaps] == [
         ("2025_12_29/table9.csv", "file_missing:FileNotFoundError")]
-    assert len(run.records) == 4
+    assert len(run.records) == 5
 
 
 def test_a_thursday_exception_and_an_off_schedule_issue(tmp_path: Path) -> None:
