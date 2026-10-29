@@ -1,0 +1,13 @@
+{
+  "respondents": [
+    "Region_US48",
+    "AVA"
+  ],
+  "start_day": "2025-03-07",
+  "end_day": "2025-03-11",
+  "six_month": [
+    "sixmonth/EIA930_BALANCE_2025_Jan_Jun.csv",
+    "sixmonth/EIA930_INTERCHANGE_2025_Jan_Jun.csv",
+    "sixmonth/EIA930_SUBREGION_2025_Jan_Jun.csv"
+  ]
+}
