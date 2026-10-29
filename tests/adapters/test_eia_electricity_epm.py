@@ -157,3 +157,25 @@ def test_page_release_and_acquire_helpers() -> None:
 def sample_records(tmp_path: Path) -> list[Record]:
     """Records the Adapter emits from the sample: table cells and listed units."""
     return list(EiaElectricityEpmAdapter(tmp_path, write_sample(tmp_path)).run(run_id="sample").records)
+
+
+def test_dating_copies_fetch_only_until_a_copy_dates_the_month(tmp_path: Path, monkeypatch: Any) -> None:
+    from worldreset.adapters.eia_electricity_epm import acquire
+
+    pages = {"20260930120000": "September 25, 2026", "20260920120000": "August 26, 2026",
+             "20261031120000": "October 23, 2026"}
+    fetched: list[str] = []
+    monkeypatch.setattr(acquire, "list_copies", lambda *args, **kwargs: sorted(pages))
+
+    def capture_copy(raw_root: Path, url: str, stamp: str, name: str) -> str:
+        fetched.append(stamp)
+        filename = f"wayback/{stamp}/{name}"
+        (raw_root / filename).parent.mkdir(parents=True, exist_ok=True)
+        (raw_root / filename).write_text(f"<p>Release Date: {pages[stamp]}</p>")
+        return filename
+
+    monkeypatch.setattr(acquire, "capture_copy", capture_copy)
+    saved = acquire.dating_copies(tmp_path, ["2026-09", "2026-10"])
+    # The month's last copy dates September; the 09-20 copy is never fetched.
+    assert fetched == ["20260930120000", "20261031120000"]
+    assert saved == ["wayback/20260930120000/monthly.html", "wayback/20261031120000/monthly.html"]

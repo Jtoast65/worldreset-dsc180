@@ -85,3 +85,34 @@ def test_a_missing_copy_is_a_gap_and_its_weeks_fall_back_to_the_calendar(tmp_pat
 def sample_records(tmp_path: Path) -> list[Record]:
     """Records the Adapter emits from the sample: weekly prices."""
     return list(EiaGasolineAdapter(tmp_path, write_sample(tmp_path)).run(run_id="sample").records)
+
+
+def test_wayback_requests_are_paced_and_retried_when_refused() -> None:
+    import httpx
+    import pytest
+
+    from worldreset.adapters._eia import wayback
+
+    waits: list[float] = []
+    outcomes = [httpx.ConnectError("refused"), httpx.ConnectError("refused"), "copy"]
+
+    def call() -> str:
+        outcome = outcomes.pop(0)
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+    assert wayback._politely(call, sleep=waits.append) == "copy"
+    pause, first, second = wayback.PAUSE_SECONDS, *wayback.RETRY_WAITS[:2]
+    assert waits == [pause, first, pause, second, pause]
+    # A plain 404 is not retried.
+    request = httpx.Request("GET", "https://web.archive.org/x")
+    missing = httpx.HTTPStatusError("404", request=request, response=httpx.Response(404, request=request))
+
+    def gone() -> str:
+        raise missing
+
+    waits.clear()
+    with pytest.raises(httpx.HTTPStatusError):
+        wayback._politely(gone, sleep=waits.append)
+    assert waits == [pause]
