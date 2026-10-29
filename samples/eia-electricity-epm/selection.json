@@ -1,0 +1,10 @@
+{
+  "issues": [
+    "september2026",
+    "october2026"
+  ],
+  "release_day_fallback": "end_of_issue_month",
+  "pages": [
+    "page/live-20261029/monthly.html"
+  ]
+}
