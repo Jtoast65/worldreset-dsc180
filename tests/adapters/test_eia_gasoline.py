@@ -116,3 +116,21 @@ def test_wayback_requests_are_paced_and_retried_when_refused() -> None:
     with pytest.raises(httpx.HTTPStatusError):
         wayback._politely(gone, sleep=waits.append)
     assert waits == [pause]
+
+
+def test_a_copy_the_archive_keeps_cutting_off_is_skipped(tmp_path: Path, monkeypatch: Any) -> None:
+    import httpx
+
+    from worldreset.adapters._eia import wayback
+
+    tries: list[str] = []
+
+    def cut_off(*args: Any, **kwargs: Any) -> None:
+        tries.append(args[2])
+        raise httpx.RemoteProtocolError("peer closed connection without sending complete message body")
+
+    monkeypatch.setattr(wayback, "capture_url", cut_off)
+    monkeypatch.setattr(wayback, "PAUSE_SECONDS", 0.0)
+    monkeypatch.setattr(wayback, "RETRY_WAITS", (0.0,) * 5)
+    assert wayback.capture_copy(tmp_path, "https://www.eia.gov/x", "20200101000000", "x.html") is None
+    assert len(tries) == wayback.CUT_OFF_TRIES
