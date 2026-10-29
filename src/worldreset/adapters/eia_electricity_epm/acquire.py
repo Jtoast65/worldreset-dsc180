@@ -13,12 +13,13 @@ from typing import Any
 
 import httpx
 
-from worldreset.adapters._eia.wayback import capture_copies
+from worldreset.adapters._eia.wayback import capture_copy, list_copies
 from worldreset.adapters.capture import capture_url, load_capture, record_capture, write_selection
 from worldreset.adapters.eia_electricity_epm.adapter import (
     MONTHS,
     PAGE_URL,
     SCOPE,
+    page_release,
     parse_issue,
     zip_file,
 )
@@ -74,6 +75,40 @@ def _capture_zip(raw_root: Path, name: str, url: str, tables: list[str] | None) 
                    final_url=f"{url}#filtered=members={','.join(tables)}")
 
 
+def _month_after(month: str) -> str:
+    year, number = (int(part) for part in month.split("-"))
+    return f"{year + 1}-01" if number == 12 else f"{year}-{number + 1:02d}"
+
+
+def dating_copies(raw_root: Path, months: list[str], *, tries: int = 6) -> list[str]:
+    """For each issue month, the Wayback copy of the EPM page that dates that issue.
+
+    One CDX listing (one copy a day) covers every month. A month's issue is usually out by its
+    last copy, so the copies are tried from the month's last day backwards, then from the first
+    day of the next month forwards, until one states a release day in the month; at most
+    ``tries`` copies a month are fetched. Every copy fetched is kept (it may date another issue).
+    """
+    first, last = min(months), _month_after(max(months))
+    end_year, end_month = (int(part) for part in last.split("-"))
+    stamps = list_copies(PAGE_URL, start=first.replace("-", "") + "01",
+                         end=f"{last.replace('-', '')}{calendar.monthrange(end_year, end_month)[1]:02d}",
+                         collapse="timestamp:8")
+    saved: list[str] = []
+    for month in months:
+        key, after = month.replace("-", ""), _month_after(month).replace("-", "")
+        candidates = ([stamp for stamp in reversed(stamps) if stamp.startswith(key)]
+                      + [stamp for stamp in stamps if stamp.startswith(after)])
+        for stamp in candidates[:tries]:
+            filename = capture_copy(raw_root, PAGE_URL, stamp, "monthly.html")
+            if filename is None:
+                continue
+            saved.append(filename)
+            stated = page_release((raw_root / filename).read_bytes().decode("utf-8", errors="replace"))
+            if stated and f"{stated[1].year}-{stated[1].month:02d}" == month:
+                break
+    return list(dict.fromkeys(saved))
+
+
 def acquire(raw_root: Path, selection: Mapping[str, Any], *,
             contact_email: str | None = None) -> dict[str, Any]:
     """Capture today's EPM page and each issue's table ZIP, then write selection.json.
@@ -81,10 +116,9 @@ def acquire(raw_root: Path, selection: Mapping[str, Any], *,
     ``issues`` names archive names (``january2025``); or ``start_month`` and ``end_month`` select
     the issues released in that range. The current issue's ZIP comes from ``current_month/``, the
     others from ``archive/``. With ``tables`` (file names, all in the scope) each ZIP is saved as a
-    filtered copy holding only those members. With ``"wayback": true`` every Wayback copy of the
-    EPM page from each issue's release month (and the month after, for a late copy) is captured as
-    ``wayback/<timestamp>/monthly.html``: the evidence of the release days. ``contact_email`` is
-    unused.
+    filtered copy holding only those members. With ``"wayback": true`` the Wayback copy of the EPM
+    page that dates each issue is captured as ``wayback/<timestamp>/monthly.html``
+    (``dating_copies``). ``contact_email`` is unused.
     """
     del contact_email
     chosen = dict(selection)
@@ -101,12 +135,7 @@ def acquire(raw_root: Path, selection: Mapping[str, Any], *,
         url = (CURRENT_URL if current and current.group(1) == name else ARCHIVE_URL).format(name=name)
         _capture_zip(raw_root, name, url, tables)
     if chosen.pop("wayback", False):
-        for name in chosen["issues"]:
-            year, month = (int(part) for part in parse_issue(name).month.split("-"))
-            after = (year + 1, 1) if month == 12 else (year, month + 1)
-            last = calendar.monthrange(*after)[1]
-            pages += capture_copies(raw_root, PAGE_URL, "monthly.html", start=f"{year}{month:02d}01",
-                                    end=f"{after[0]}{after[1]:02d}{last:02d}")
+        pages += dating_copies(raw_root, [parse_issue(name).month for name in chosen["issues"]])
     chosen["pages"] = list(dict.fromkeys(pages))
     write_selection(raw_root, chosen)
     return chosen

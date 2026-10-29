@@ -15,7 +15,7 @@ The U.S. Energy Information Administration's Electric Power Monthly (EPM): month
 
 ## Available-at
 
-- With a dating copy (precision `day`, basis `source_declared_time`): the end of the release day in America/New_York. The day is the "Release Date" a copy of `https://www.eia.gov/electricity/monthly/` states ("Data for August 2026 Release Date: October 23, 2026"), matched to the issue released that month; reference `<copy URL>#release_date=<day>`. acquire.py captures today's page (it dates the current issue) and, with `"wayback": true`, every Wayback copy from each issue's release month and the month after.
+- With a dating copy (precision `day`, basis `source_declared_time`): the end of the release day in America/New_York. The day is the "Release Date" a copy of `https://www.eia.gov/electricity/monthly/` states ("Data for August 2026 Release Date: October 23, 2026"), matched to the issue released that month; reference `<copy URL>#release_date=<day>`. acquire.py captures today's page (it dates the current issue) and, with `"wayback": true`, for each issue the Wayback copy that dates it (`dating_copies`: one CDX listing, then the month's copies from its last day backwards and the next month's forwards, at most six fetches an issue).
 - An issue no copy dates is a Gap, `release_day_unknown`, and has no Records. Only a development selection with `"release_day_fallback": "end_of_issue_month"` opens it at the end of its release month (precision `month`, flag `release_day_from_issue_month`): late, never early, since the archive names each issue by the month it came out. The backfill selection never sets it.
 - Never the gate: the ZIP members' file times, the PDF, `Last-Modified`, or our capture time.
 
