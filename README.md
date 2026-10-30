@@ -48,7 +48,7 @@ download and no embedding server (every Source is served with exact BM25):
 uv run python scripts/build-mini-world.py --data-root /tmp/mini-world
 ```
 
-It prints each Source's Records and Gaps (385 and 14), one example search per Source with its
+It prints each Source's Records and Gaps (389 and 14), one example search per Source with its
 top results and the same search one microsecond before the found Record became visible, and the
 `export` line that serves the store as shown below. Running it again on that store reuses every
 segment and index.
@@ -127,6 +127,7 @@ a Source: `_reddit` holds the archive capture, page reading and time rules of bo
 | `forecast-news` | dated document stream | [forecast_news](src/worldreset/adapters/forecast_news/README.md) |
 | `reddit-submissions` | text documents | [reddit_submissions](src/worldreset/adapters/reddit_submissions/README.md) |
 | `reddit-comment-bundles` | text documents | [reddit_comment_bundles](src/worldreset/adapters/reddit_comment_bundles/README.md) |
+| `tsa-throughput` | numeric releases | [tsa_throughput](src/worldreset/adapters/tsa_throughput/README.md) |
 
 Which Sources to build, who builds each and its Status are in the
 [Sources tab](https://docs.google.com/spreadsheets/d/1zPwYnjgffily-Ia6JLvOyrjvhm0O6R2zX9WHuZZIUy8/edit#gid=1749661697);

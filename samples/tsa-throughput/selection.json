@@ -1,0 +1,29 @@
+{
+  "dates": [
+    "2020-03-19",
+    "2024-12-01",
+    "2025-12-22"
+  ],
+  "snapshots": [
+    {
+      "filename": "volumes/20200321020324.html",
+      "captured_at": "2020-03-21T02:03:24Z",
+      "url": "https://web.archive.org/web/20200321020324id_/https://www.tsa.gov/coronavirus/passenger-throughput"
+    },
+    {
+      "filename": "volumes/20241202160832.html",
+      "captured_at": "2024-12-02T16:08:32Z",
+      "url": "https://web.archive.org/web/20241202160832id_/https://www.tsa.gov/travel/passenger-volumes"
+    },
+    {
+      "filename": "volumes/20241224055122.html",
+      "captured_at": "2024-12-24T05:51:22Z",
+      "url": "https://web.archive.org/web/20241224055122id_/https://www.tsa.gov/travel/passenger-volumes"
+    },
+    {
+      "filename": "volumes/20251224023408.html",
+      "captured_at": "2025-12-24T02:34:08Z",
+      "url": "https://web.archive.org/web/20251224023408id_/https://www.tsa.gov/travel/passenger-volumes"
+    }
+  ]
+}

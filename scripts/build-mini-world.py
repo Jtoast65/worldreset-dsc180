@@ -83,6 +83,9 @@ EXAMPLES = (
     # 16,000 characters, so their bundle closes at the end of the UTC day.
     Example("reddit-comment-bundles", "S-500 B-52 cruise missile", _at("2019-06-16T00:00:00Z"),
             "reddit-comment-bundles:t3_bzah9a:2019-06-15:1", _at("2019-06-15T23:59:59.999999Z")),
+    # 12/1/2024 is 3,087,393 on the 11:08 ET capture. The 12/24 revision is not visible yet.
+    Example("tsa-throughput", "3087393", _at("2024-12-02T16:08:33Z"),
+            "tsa-throughput:2024-12-01:2024-12-02T16:08:32Z", _at("2024-12-02T16:08:32Z")),
 )
 
 

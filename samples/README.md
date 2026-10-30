@@ -27,7 +27,8 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `forecast-news` | 461 KB | 288 | 14: 12 `article_body_missing`, 2 `day_file_subsampled` | 2026-08-01T23:59:59.999999Z, 2026-08-02T23:59:59.999999Z | a UTC day boundary; rows without a body and the cut days become Gaps |
 | `reddit-submissions` | 684 KB | 73 | 0 | 2026-08-01T00:40:50Z .. 2026-08-02T23:03:10Z | link and self posts opening at their creation; a page chain with an overlap copy; submissions removed at capture or restored later give no Record and no Gap; a day with no submissions |
 | `reddit-comment-bundles` | 505 KB | 24 | 0 | 2019-06-15T23:59:59.999999Z .. 2026-08-02T23:59:59.999999Z | 194 comments bundled under the hourly 16k rule: 5 bundles close at an hour end, 19 at the end of their UTC day; a day archived 108 days late, whose two edited comments are bundled at their edit times |
-| total | 1.6 MB (0.6 MB gzipped) | 385 | 14 | | |
+| `tsa-throughput` | 853 KB | 4 | 0 | 2020-03-21T02:03:24Z .. 2025-12-24T02:34:08Z | 12/1/2024 first captured at 3,087,393 and revised to 3,088,836; the 2020 weekday table; a 2025 page whose latest day is 12/22 |
+| total | 2.4 MB (0.7 MB gzipped) | 389 | 14 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -78,6 +79,12 @@ sections give the exact requests.
     busiest threads, the daily megathreads of r/CredibleDefense, close at 2026-08-01 08:00, 19:00
     and 23:00 and 2026-08-02 20:00 and 23:00 UTC, every other bundle at the end of its day. The
     texts hold 234 to 20,105 characters, so none is cut into pieces.
+- `tsa-throughput`: four Wayback pages. `20200321020324` is the 2020 weekday-pair table.
+  `20241202160832` (11:08 ET) is the first capture in this set that lists 12/1/2024, at
+  3,087,393. `20241224055122` has revised it to 3,088,836. `20251224023408` is the
+  Numbers layout and still ends at 12/22/2025. The selection keeps those three dates
+  out of the year-to-date pages. The sidecar time is the download; `captured_at` in
+  the selection is the Wayback timestamp, and that is the gate.
 
 ## Licenses and attribution
 
@@ -102,3 +109,5 @@ of `samples/`.
   submission Record keeps its `permalink_url`, each bundle Record its comments' ids and its
   thread's `thread_url`. Arctic Shift takes removal requests through a form; this repository
   tracks none.
+- `tsa-throughput`: public TSA passenger volumes, from Wayback copies. Attribute TSA.
+  Keep each version's capture URL. The earliest capture is not the first print.
