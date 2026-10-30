@@ -83,6 +83,12 @@ EXAMPLES = (
     # 16,000 characters, so their bundle closes at the end of the UTC day.
     Example("reddit-comment-bundles", "S-500 B-52 cruise missile", _at("2019-06-16T00:00:00Z"),
             "reddit-comment-bundles:t3_bzah9a:2019-06-15:1", _at("2019-06-15T23:59:59.999999Z")),
+    # kworb's 2024-03-16 capture still shows the 2024-03-13 chart. Rank 1 opens at that capture.
+    Example("spotify-charts-daily", "we can't be friends", _at("2024-03-16T00:02:25Z"),
+            "spotify-charts-daily:2024-03-13|global|top200|1:1", _at("2024-03-16T00:02:24Z")),
+    # The 2021-11-10 payload's week is 2021-11-04. A 2024 capture of another week is not visible yet.
+    Example("spotify-charts-weekly", "Easy On Me", _at("2021-11-10T16:47:55Z"),
+            "spotify-charts-weekly:2021-11-04|songs|1:1", _at("2021-11-10T16:47:54Z")),
 )
 
 

@@ -27,7 +27,9 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `forecast-news` | 461 KB | 288 | 14: 12 `article_body_missing`, 2 `day_file_subsampled` | 2026-08-01T23:59:59.999999Z, 2026-08-02T23:59:59.999999Z | a UTC day boundary; rows without a body and the cut days become Gaps |
 | `reddit-submissions` | 684 KB | 73 | 0 | 2026-08-01T00:40:50Z .. 2026-08-02T23:03:10Z | link and self posts opening at their creation; a page chain with an overlap copy; submissions removed at capture or restored later give no Record and no Gap; a day with no submissions |
 | `reddit-comment-bundles` | 505 KB | 24 | 0 | 2019-06-15T23:59:59.999999Z .. 2026-08-02T23:59:59.999999Z | 194 comments bundled under the hourly 16k rule: 5 bundles close at an hour end, 19 at the end of their UTC day; a day archived 108 days late, whose two edited comments are bundled at their edit times |
-| total | 1.6 MB (0.6 MB gzipped) | 385 | 14 | | |
+| `spotify-charts-daily` | 88 KB | 200 | 1 | 2024-03-16T00:02:24Z .. 2024-03-16T00:02:24Z | global Top 200 for 2024-03-13 from one kworb page; the next day has no capture |
+| `spotify-charts-weekly` | 190 KB | 300 | 0 | 2021-11-10T16:47:54Z .. 2024-03-14T22:55:14Z | two Wayback payloads of different chart weeks: songs, albums and artists, 50 ranks each |
+| total | 1.9 MB (0.7 MB gzipped) | 885 | 15 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -78,6 +80,15 @@ sections give the exact requests.
     busiest threads, the daily megathreads of r/CredibleDefense, close at 2026-08-01 08:00, 19:00
     and 23:00 and 2026-08-02 20:00 and 23:00 UTC, every other bundle at the end of its day. The
     texts hold 234 to 20,105 characters, so none is cut into pieces.
+- `spotify-charts-daily`: one Wayback page of kworb's global daily chart,
+  `20240316000224`, whose title is the chart for 2024-03-13. The selection's window also
+  names 2024-03-14, which has no file, so that day is a Gap. The Kaggle zip is not in
+  this sample. The sidecar time is the download; `captured_at` in the selection is the
+  Wayback timestamp, and that is the gate.
+- `spotify-charts-weekly`: two Wayback copies of Spotify's public weekly charts payload,
+  `20211110164754` (week 2021-11-04) and `20240314225514` (week 2024-03-07). Each has
+  songs, albums and artists. A later copy of a week already seen would add nothing; these
+  two weeks differ, so both are kept.
 
 ## Licenses and attribution
 
@@ -102,3 +113,8 @@ of `samples/`.
   submission Record keeps its `permalink_url`, each bundle Record its comments' ids and its
   thread's `thread_url`. Arctic Shift takes removal requests through a form; this repository
   tracks none.
+- `spotify-charts-daily`: the sample rows are a kworb mirror, which states no license.
+  Keep the capture URL. Kaggle rows, when a backfill has them, are the Open Database
+  License on `dhruvildave/spotify-charts`: attribute the dataset and share alike.
+- `spotify-charts-weekly`: Wayback copies of Spotify's public charts response. Keep each
+  capture URL. These copies are not a license grant from Spotify.

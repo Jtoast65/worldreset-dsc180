@@ -1,0 +1,18 @@
+{
+  "start_day": "2024-03-13",
+  "end_day": "2024-03-14",
+  "regions": [
+    "global"
+  ],
+  "charts": [
+    "top200"
+  ],
+  "captures": [
+    {
+      "route": "kworb",
+      "filename": "kworb/global-20240316.html",
+      "captured_at": "2024-03-16T00:02:24Z",
+      "url": "https://web.archive.org/web/20240316000224id_/https://kworb.net/spotify/country/global_daily.html"
+    }
+  ]
+}
