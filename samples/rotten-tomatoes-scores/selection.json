@@ -1,0 +1,22 @@
+{
+  "films": [
+    {
+      "path": "m/oppenheimer_2023",
+      "aliases": []
+    }
+  ],
+  "captures": [
+    {
+      "path": "m/oppenheimer_2023",
+      "filename": "m/oppenheimer_2023/20230721030529.html",
+      "captured_at": "2023-07-21T03:05:29Z",
+      "url": "https://web.archive.org/web/20230721030529id_/https://www.rottentomatoes.com/m/oppenheimer_2023"
+    },
+    {
+      "path": "m/oppenheimer_2023",
+      "filename": "m/oppenheimer_2023/20230901142805.html",
+      "captured_at": "2023-09-01T14:28:05Z",
+      "url": "https://web.archive.org/web/20230901142805id_/https://www.rottentomatoes.com/m/oppenheimer_2023"
+    }
+  ]
+}

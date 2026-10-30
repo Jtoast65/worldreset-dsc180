@@ -83,6 +83,10 @@ EXAMPLES = (
     # 16,000 characters, so their bundle closes at the end of the UTC day.
     Example("reddit-comment-bundles", "S-500 B-52 cruise missile", _at("2019-06-16T00:00:00Z"),
             "reddit-comment-bundles:t3_bzah9a:2019-06-15:1", _at("2019-06-15T23:59:59.999999Z")),
+    # Oppenheimer's first sample capture, 21 July 2023: Tomatometer 93, no audience score yet.
+    Example("rotten-tomatoes-scores", "Oppenheimer", _at("2023-07-21T04:00:00Z"),
+            "rotten-tomatoes-scores:m/oppenheimer_2023:2023-07-21T03:05:29Z",
+            _at("2023-07-21T03:05:29Z")),
 )
 
 

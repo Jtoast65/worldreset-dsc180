@@ -27,7 +27,8 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `forecast-news` | 461 KB | 288 | 14: 12 `article_body_missing`, 2 `day_file_subsampled` | 2026-08-01T23:59:59.999999Z, 2026-08-02T23:59:59.999999Z | a UTC day boundary; rows without a body and the cut days become Gaps |
 | `reddit-submissions` | 684 KB | 73 | 0 | 2026-08-01T00:40:50Z .. 2026-08-02T23:03:10Z | link and self posts opening at their creation; a page chain with an overlap copy; submissions removed at capture or restored later give no Record and no Gap; a day with no submissions |
 | `reddit-comment-bundles` | 505 KB | 24 | 0 | 2019-06-15T23:59:59.999999Z .. 2026-08-02T23:59:59.999999Z | 194 comments bundled under the hourly 16k rule: 5 bundles close at an hour end, 19 at the end of their UTC day; a day archived 108 days late, whose two edited comments are bundled at their edit times |
-| total | 1.6 MB (0.6 MB gzipped) | 385 | 14 | | |
+| `rotten-tomatoes-scores` | 745 KB | 2 | 0 | 2023-07-21T03:05:29Z .. 2023-09-01T14:28:05Z | Oppenheimer's Tomatometer before and after the audience score appears |
+| total | 2.4 MB | 387 | 14 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -78,6 +79,10 @@ sections give the exact requests.
     busiest threads, the daily megathreads of r/CredibleDefense, close at 2026-08-01 08:00, 19:00
     and 23:00 and 2026-08-02 20:00 and 23:00 UTC, every other bundle at the end of its day. The
     texts hold 234 to 20,105 characters, so none is cut into pieces.
+- `rotten-tomatoes-scores`: two Wayback captures of `m/oppenheimer_2023`,
+  `20230721030529` and `20230901142805`. The first has Tomatometer 93 and no audience
+  score; the second adds audience score 91. Quotes and the consensus line stay in the
+  HTML and are not Records. These two captures are not the film's whole history.
 
 ## Licenses and attribution
 
@@ -102,3 +107,6 @@ of `samples/`.
   submission Record keeps its `permalink_url`, each bundle Record its comments' ids and its
   thread's `thread_url`. Arctic Shift takes removal requests through a form; this repository
   tracks none.
+- `rotten-tomatoes-scores`: Wayback copies only. Rotten Tomatoes' terms bar scraping the
+  live site and bar training on the pages. Keep the Wayback URL. Do not fetch
+  rottentomatoes.com.
