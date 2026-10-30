@@ -27,7 +27,8 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `forecast-news` | 461 KB | 288 | 14: 12 `article_body_missing`, 2 `day_file_subsampled` | 2026-08-01T23:59:59.999999Z, 2026-08-02T23:59:59.999999Z | a UTC day boundary; rows without a body and the cut days become Gaps |
 | `reddit-submissions` | 684 KB | 73 | 0 | 2026-08-01T00:40:50Z .. 2026-08-02T23:03:10Z | link and self posts opening at their creation; a page chain with an overlap copy; submissions removed at capture or restored later give no Record and no Gap; a day with no submissions |
 | `reddit-comment-bundles` | 505 KB | 24 | 0 | 2019-06-15T23:59:59.999999Z .. 2026-08-02T23:59:59.999999Z | 194 comments bundled under the hourly 16k rule: 5 bundles close at an hour end, 19 at the end of their UTC day; a day archived 108 days late, whose two edited comments are bundled at their edit times |
-| total | 1.6 MB (0.6 MB gzipped) | 385 | 14 | | |
+| `who-don` | 12 KB | 5 | 0 | 2020-07-08T23:59:59.999999Z .. 2026-05-17T09:35:15Z | a one-day lag, a re-created notice captured on its display day, the earlier of two `2020-DON286` rows, a PHEIC declaration that opens at a later capture, and a speech captured the same day |
+| total | 1.6 MB (0.6 MB gzipped) | 390 | 14 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -78,6 +79,16 @@ sections give the exact requests.
     busiest threads, the daily megathreads of r/CredibleDefense, close at 2026-08-01 08:00, 19:00
     and 23:00 and 2026-08-02 20:00 and 23:00 UTC, every other bundle at the end of its day. The
     texts hold 234 to 20,105 characters, so none is cut into pieces.
+- `who-don`: three WHO listing pages and six Wayback CDX rows, captured 2026-10-29T15:00:35Z
+  through 2026-10-29T15:00:57Z. The DON page is the exact response for `2026-DON602`,
+  `2024-DON514` and both `2020-DON286` UrlNames (`start_day` `2019-07-17`, `end_day`
+  `2026-05-16`). The news page is the Ebola DRC PHEIC declaration; the speeches page is the
+  5 September 2025 briefing. Each CDX file is the earliest HTTP 200 of that page (timestamp
+  and status only). `selection.json` is that request plus `pheic_url_names` and the files
+  `acquire.py` wrote. The bytes are unchanged. These items are not one window of every item
+  in the range, so the run states no frontier. Five Records: the later `2020-DON286` row is
+  a duplicate copy. The declaration opens at its first capture, 2020-10-21, so the earliest
+  Record is the 8 July 2020 notice (the Source card).
 
 ## Licenses and attribution
 
@@ -102,3 +113,8 @@ of `samples/`.
   submission Record keeps its `permalink_url`, each bundle Record its comments' ids and its
   thread's `thread_url`. Arctic Shift takes removal requests through a form; this repository
   tracks none.
+- `who-don`: listing fields from the WHO website under its
+  [terms of use](https://www.who.int/about/policies/terms-of-use). Extracts may be used for
+  research or private study, not for sale or commercial purposes; acknowledge WHO and keep
+  each item's URL. The pages are the API responses as WHO returned them. Each CDX file is a
+  Wayback timestamp and status, not WHO text.

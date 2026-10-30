@@ -83,6 +83,10 @@ EXAMPLES = (
     # 16,000 characters, so their bundle closes at the end of the UTC day.
     Example("reddit-comment-bundles", "S-500 B-52 cruise missile", _at("2019-06-16T00:00:00Z"),
             "reddit-comment-bundles:t3_bzah9a:2019-06-15:1", _at("2019-06-15T23:59:59.999999Z")),
+    # Bundibugyo DON, lag 1. DateCreated is 2026-05-17 09:35:15 UTC. Wayback first saw the
+    # page the same day at 10:31, so the Record opens at DateCreated, after the display day.
+    Example("who-don", "Bundibugyo virus Congo Uganda", _at("2026-05-17T10:00:00Z"),
+            "who-don:2026-DON602:1", _at("2026-05-17T09:35:15Z")),
 )
 
 

@@ -1,0 +1,65 @@
+{
+  "start_day": "2019-07-17",
+  "end_day": "2026-05-16",
+  "page_size": 100,
+  "don_url_names": [
+    "2026-DON602",
+    "2024-DON514",
+    "2020-DON286",
+    "influenza-a(h1n2)-variant-virus-brazil"
+  ],
+  "news_url_names": [
+    "ebola-outbreak-in-the-democratic-republic-of-the-congo-declared-a-public-health-emergency-of-international-concern"
+  ],
+  "speech_url_names": [
+    "who-director-general-s-opening-remarks-at-the-media-briefing---5-september-2025"
+  ],
+  "pheic_url_names": [
+    "ebola-outbreak-in-the-democratic-republic-of-the-congo-declared-a-public-health-emergency-of-international-concern",
+    "who-director-general-s-opening-remarks-at-the-media-briefing---5-september-2025"
+  ],
+  "captures": [
+    {
+      "route": "don",
+      "filename": "don/page-0.json"
+    },
+    {
+      "route": "newsitems",
+      "filename": "newsitems/page-0.json"
+    },
+    {
+      "route": "speeches",
+      "filename": "speeches/page-0.json"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/influenza-a(h1n2)-variant-virus-brazil.json",
+      "url_name": "influenza-a(h1n2)-variant-virus-brazil"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/2020-DON286.json",
+      "url_name": "2020-DON286"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/2024-DON514.json",
+      "url_name": "2024-DON514"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/2026-DON602.json",
+      "url_name": "2026-DON602"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/ebola-outbreak-in-the-democratic-republic-of-the-congo-declared-a-public-health-emergency-of-international-concern.json",
+      "url_name": "ebola-outbreak-in-the-democratic-republic-of-the-congo-declared-a-public-health-emergency-of-international-concern"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/who-director-general-s-opening-remarks-at-the-media-briefing---5-september-2025.json",
+      "url_name": "who-director-general-s-opening-remarks-at-the-media-briefing---5-september-2025"
+    }
+  ]
+}

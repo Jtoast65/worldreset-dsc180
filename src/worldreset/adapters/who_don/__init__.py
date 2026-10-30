@@ -1,4 +1,4 @@
-"""WHO Disease Outbreak News listing (see README.md)."""
+"""WHO Disease Outbreak News, Emergency Committee items and DG speeches (see README.md)."""
 
 from __future__ import annotations
 
@@ -18,22 +18,31 @@ SPEC = SourceSpec(
     adapter="WhoDonAdapter",
     # What the research Tools tell agents about this Source; keys in adapters/spec.py.
     catalog={
-        "name": "WHO Disease Outbreak News listing",
+        "name": "WHO Disease Outbreak News and PHEIC items",
         "topics": ["WHO", "disease outbreak", "public health", "emergency committee", "PHEIC"],
-        "purpose": "WHO's Disease Outbreak News notices and IHR Emergency Committee / PHEIC "
-                   "items (title, date, WHO link only; the full text is not in this Source).",
+        "purpose": "WHO's Disease Outbreak News notices, IHR Emergency Committee and PHEIC "
+                   "announcements, and the Director-General speeches named with them "
+                   "(title, date and WHO link only; the full text is not in this Source).",
         "fields": {
             "url_name": field("string", "WHO's UrlName for the item, exactly as WHO prints it "
                               "(the Record's key)"),
-            "don_id": field("string", "WHO's DonId, exactly as WHO prints it (not unique: "
-                            "some ids name several items)"),
-            "title": field("string", "Title as the WHO page shows it", match="contains"),
+            "don_id": field("string", "WHO's DonId, exactly as WHO prints it, or null when the "
+                            "route has none (not unique: some ids name several items)"),
+            "title": field("string", "The heading the page shows: OverrideTitle when WHO set "
+                            "one, otherwise Title, plus TitleSuffix when that is set",
+                            match="contains"),
             "item_type": field("string", "disease-outbreak-news, emergency-committee or speech"),
             "published": field("string", "WHO display date (YYYY-MM-DD, UTC)", fmt="date"),
         },
-        "time_semantics": "A notice is visible from the end of its WHO display date (UTC); "
-                          "back-dated or re-created items open later, from the first capture "
-                          "or creation time that shows them.",
+        "time_semantics": "An item is visible from the end of its WHO display day (UTC). A "
+                          "Disease Outbreak News item created 1–7 days later opens at the earlier "
+                          "of DateCreated and the first capture, and not before that day ends. "
+                          "One re-created on or after 2021-06-01 stays on the display day when a "
+                          "capture falls on that day or the next; otherwise it opens at the "
+                          "earlier of DateCreated and the first capture. A notice displayed "
+                          "before June 2021 with a longer creation lag stays on the display day. "
+                          "News and speeches ignore DateCreated. A named PHEIC start or end "
+                          "whose first capture is later than the next day opens at that capture.",
         "versions": None,
         # "table" when the sheet's "Index & retrieval" names a table or price lookup, else
         # "documents" (README, Adding a Source).
