@@ -21,25 +21,18 @@ from question_pipeline.qa.model import (
     parse_qa_candidate,
     qa_candidate_json,
 )
+from question_pipeline.qa.review import DIMENSIONS, REVIEW_RUBRIC, REVIEW_VERSION
 from question_pipeline.qa.validate import (
     AuthorityRegistry,
     ValidationFinding,
     validate_candidates,
 )
 
-PIPELINE_VERSION = "politics-qa-pipeline-v0.3"
-PROMPT_VERSION = "politics-qa-prompts-v2"
+PIPELINE_VERSION = "politics-qa-pipeline-v0.4"
+PROMPT_VERSION = "politics-qa-prompts-v3"
 GENERATION_BATCH_SIZE = 1
 GENERATION_SCHEMA_ATTEMPTS = 3
 AUTO_REVIEW_SCHEMA_ATTEMPTS = 3
-DIMENSIONS = (
-    "clarity",
-    "forecasting_value",
-    "difficulty",
-    "temporal_validity",
-    "resolution_evidence",
-    "subclaim_consistency",
-)
 _TOKEN = re.compile(r"[a-z0-9]+")
 
 
@@ -214,6 +207,16 @@ class QAPipeline:
             value = _read_json(self.manifest_path)
             if not isinstance(value, dict):
                 raise PipelineError("manifest must be a JSON object")
+            versions = {
+                "pipeline_version": PIPELINE_VERSION,
+                "prompt_version": PROMPT_VERSION,
+                "review_version": REVIEW_VERSION,
+            }
+            if any(value.get(key) != version for key, version in versions.items()):
+                raise PipelineError(
+                    "pipeline, prompt or review contract changed; use a new output directory "
+                    "to preserve previous artifacts"
+                )
             expected = {
                 "evidence": _digest(self.config.evidence_file),
                 "authorities": _digest(self.config.authorities_file),
@@ -232,6 +235,7 @@ class QAPipeline:
         manifest = {
             "pipeline_version": PIPELINE_VERSION,
             "prompt_version": PROMPT_VERSION,
+            "review_version": REVIEW_VERSION,
             "created_at": _iso_now(),
             "model": self.model.model_name,
             "temperature": self.model.temperature,
@@ -668,6 +672,8 @@ class QAPipeline:
                     "summary": "brief overall assessment",
                 },
                 "candidate": qa_candidate_json(candidate),
+                "rubric": REVIEW_RUBRIC,
+                "evidence_bundle": self.evidence,
             }
             for schema_attempt in range(1, AUTO_REVIEW_SCHEMA_ATTEMPTS + 1):
                 response = self.model.complete_json(
@@ -711,6 +717,8 @@ class QAPipeline:
             {
                 "candidate_id": item.id,
                 "candidate": qa_candidate_json(item),
+                "rubric": REVIEW_RUBRIC,
+                "evidence_bundle": self.evidence,
                 "scores": {dimension: None for dimension in DIMENSIONS},
                 "reasons": {dimension: "" for dimension in DIMENSIONS},
                 "summary": "",

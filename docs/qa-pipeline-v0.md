@@ -44,14 +44,32 @@ Hard errors exclude a candidate before model review. Planned Outcome authorities
 they permit pilot review but remain promotion blockers. Exact duplicates are removed first;
 token overlap only shortlists pairs for a structured semantic-duplicate decision.
 
-Automated and human reviewers use the same six 1-to-5 dimensions:
+Automated and human reviewers use the same nine 1-to-5 dimensions. The shared rubric in
+`src/question_pipeline/qa/review.py` is included verbatim in the automated request and blinded
+human packet, alongside the opening evidence bundle (including Record text and Available-at):
 
 1. clarity;
 2. forecasting value;
 3. difficulty;
 4. temporal validity;
 5. resolution evidence; and
-6. sub-claim and scoring consistency.
+6. sub-claim and scoring consistency;
+7. coverage: sub-questions test the central conclusions requested by the parent;
+8. integration: answering the parent requires connecting and interpreting forecasts; and
+9. feasibility: the analysis fits the word limit using Records visible at the Prediction time.
+
+The new dimensions have these anchors; 2 and 4 represent intermediate judgments:
+
+| Dimension | 1: fails | 3: meets with material limitations | 5: meets convincingly |
+|---|---|---|---|
+| Coverage | Central conclusions are untested | Central conclusions are tested, with meaningful gaps | Central conclusions are covered without filler |
+| Integration | A forecast list adequately answers the parent | Some connections are needed, but a largely list-like answer works | Meaningful comparison and interpretation across forecasts are required |
+| Feasibility | Scope exceeds the word limit or needs unavailable evidence | Achievable with material scope or evidence limitations | Scope and supplied visible evidence support an adequate answer within the word limit |
+
+Each dimension requires a reason identifying specific strengths or deficiencies. These are
+reviews of the candidate Question, not grades of a written Forecast. Reviewers must not rely on
+information after the Prediction time. The human packet includes neither automated scores nor
+automated reasons or summaries.
 
 Automated review cannot override a hard error and is hidden from the human packet. A candidate
 qualifies only when every human score is at least 3 and the mean is at least 4.0. Qualifying
@@ -128,6 +146,11 @@ reviews, the blinded human packet, accepted and rejected results, captured model
 manifest with prompt/pipeline versions, input digests, model name, temperature and stage status.
 Credentials are never written.
 
+The manifest records the review contract version (`qa-candidate-review-v2`) as well as pipeline
+and prompt versions. Resuming a run with missing or different versions fails before changing
+its artifacts. Use a new output directory for the revised rubric; old six-dimension reviews
+cannot be reused. A run with matching versions and inputs can still resume completed stages.
+
 An accepted pilot candidate remains `pilot_status: provisional`. Promotion requires all of:
 
 1. Xinyue approves the QA schema and judging contract;
@@ -138,3 +161,19 @@ An accepted pilot candidate remains `pilot_status: provisional`. Promotion requi
 
 The pilot does not build Source Adapters, resolve sub-questions, grade Forecast syntheses, or
 claim that one expert reviewer is sufficient for the final 150-question QA benchmark.
+
+## Next evaluation steps
+
+1. Run the 20-candidate pilot with the revised rubric in a new output directory. Complete the
+   blinded human reviews and select up to five; report a shortfall without relaxing thresholds.
+2. Define a separate written-Forecast rubric for evidence grounding, synthesis, uncertainty,
+   and consistency with explicit sub-question forecasts. Report eventual forecast accuracy
+   separately from reasoning quality; assess the latter using only evidence visible at the
+   Prediction time.
+3. For each selected Question, compare a substantive synthesis, a fluent list of forecasts,
+   an essay with unsupported central claims, and a response contradicting its probabilities.
+4. Have two reviewers independently grade these responses. Examine disagreements and refine
+   ambiguous criteria before expanding generation or introducing automated scoring.
+
+These steps require actual pilot reviews and a separately agreed response-grading contract;
+the candidate-review pipeline does not perform or simulate them.

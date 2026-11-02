@@ -6,8 +6,11 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
+import pytest
+
 from question_pipeline.qa.llm import FakeJSONModel
 from question_pipeline.qa.pipeline import DIMENSIONS, PipelineConfig, PipelineError, QAPipeline
+from question_pipeline.qa.review import REVIEW_RUBRIC, REVIEW_VERSION
 
 
 def qa_candidate(number: int) -> dict:
@@ -248,3 +251,85 @@ def test_selection_waits_for_complete_human_review(tmp_path: Path) -> None:
         assert "human review is incomplete" in str(error)
     else:
         raise AssertionError("selection ran without human signoff")
+
+
+def test_reviews_share_rubric_and_visible_evidence_without_auto_judgments(tmp_path: Path) -> None:
+    def handler(system: str, user: str):
+        if system.startswith("You design"):
+            return {"candidates": [qa_candidate(1)]}
+        request = json.loads(user)
+        assert request["rubric"] == REVIEW_RUBRIC
+        assert request["evidence_bundle"]["records"][0]["text"]
+        value = review_value()
+        value["summary"] = "AUTOMATED JUDGMENT MUST STAY BLINDED"
+        return value
+
+    qa = pipeline(tmp_path, 1, handler)
+    qa.run()
+    packet = json.loads(qa.human_review_path.read_text())
+    assert packet["rubric"] == REVIEW_RUBRIC
+    assert packet["evidence_bundle"] == qa.evidence
+    assert len(packet["scores"]) == 9
+    assert all(value is None for value in packet["scores"].values())
+    assert all(value == "" for value in packet["reasons"].values())
+    assert "AUTOMATED JUDGMENT" not in qa.human_review_path.read_text()
+    assert json.loads(qa.manifest_path.read_text())["review_version"] == REVIEW_VERSION
+
+
+@pytest.mark.parametrize("dimension", ["coverage", "integration", "feasibility"])
+@pytest.mark.parametrize("field", ["scores", "reasons"])
+def test_both_review_paths_require_new_scores_and_reasons(dimension: str, field: str) -> None:
+    value = review_value()
+    value.update(reviewer="expert-1", reviewed_at="2026-10-16T12:00:00Z")
+    del value[field][dimension]
+    with pytest.raises(PipelineError):
+        QAPipeline._review(value, "politics-qa-01")
+    assert not QAPipeline._human_review_complete(value)
+
+
+@pytest.mark.parametrize("dimension", ["coverage", "integration", "feasibility"])
+def test_low_new_dimension_rejects_high_mean_and_reports_shortfall(
+    tmp_path: Path, dimension: str
+) -> None:
+    qa = pipeline(
+        tmp_path, 1,
+        lambda system, _user: {"candidates": [qa_candidate(1)]}
+        if system.startswith("You design") else review_value(),
+    )
+    qa.run()
+    row = json.loads(qa.human_review_path.read_text())
+    row.update(review_value(), reviewer="expert-1", reviewed_at="2026-10-16T12:00:00Z")
+    row["scores"] = dict.fromkeys(DIMENSIONS, 5)
+    row["scores"][dimension] = 2
+    assert sum(row["scores"].values()) / len(DIMENSIONS) > 4
+    qa.human_review_path.write_text(json.dumps(row) + "\n")
+    assert qa.select() == []
+    assert json.loads(qa.rejected_path.read_text())["reasons"] == ["below_quality_threshold"]
+    assert json.loads(qa.manifest_path.read_text())["stages"]["select"]["shortfall"] == 1
+
+
+@pytest.mark.parametrize("key", ["pipeline_version", "prompt_version", "review_version"])
+@pytest.mark.parametrize("missing", [False, True])
+def test_incompatible_resume_preserves_artifacts(tmp_path: Path, key: str, missing: bool) -> None:
+    qa = pipeline(tmp_path, 1, lambda _system, _user: {"candidates": [qa_candidate(1)]})
+    qa.generate()
+    manifest = json.loads(qa.manifest_path.read_text())
+    if missing:
+        del manifest[key]
+    else:
+        manifest[key] = "old-contract"
+    qa.manifest_path.write_text(json.dumps(manifest))
+    before = {path.name: path.read_bytes() for path in qa.output.iterdir() if path.is_file()}
+    with pytest.raises(PipelineError, match="use a new output directory"):
+        QAPipeline(qa.config, FakeJSONModel(responses=[]))
+    assert before == {
+        path.name: path.read_bytes() for path in qa.output.iterdir() if path.is_file()
+    }
+
+
+def test_compatible_run_resumes_without_model_calls(tmp_path: Path) -> None:
+    qa = pipeline(tmp_path, 1, lambda _system, _user: {"candidates": [qa_candidate(1)]})
+    qa.generate()
+    resumed = QAPipeline(qa.config, FakeJSONModel(responses=[]))
+    assert resumed.generate()[0].id == "politics-qa-01"
+    assert resumed.model.calls == []
