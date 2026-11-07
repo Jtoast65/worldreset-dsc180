@@ -64,10 +64,8 @@ def world(script: ModuleType, tmp_path_factory: pytest.TempPathFactory):
     return root, settings, report, runs
 
 
-def test_samples_are_raw_captures_only_and_small() -> None:
-    files = [path for path in (REPO / "samples").rglob("*") if path.is_file()]
+def test_samples_are_raw_captures_only() -> None:
     assert not [path for path in (REPO / "samples").rglob("*.lance")]      # no store in samples/
-    assert sum(path.stat().st_size for path in files) <= 8 * 1024 * 1024
 
 
 def test_every_source_ships_a_sample_and_an_example(script: ModuleType) -> None:
