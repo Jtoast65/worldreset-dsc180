@@ -19,6 +19,7 @@ URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
 # The ECB's layout: a row per rate date, newest first, a column per currency, a trailing comma.
 HISTORY = (
     "Date,USD,CYP,RUB,ISK,\n"
+    "2026-09-01,1.1702,N/A,N/A,160.3,\n"     # after the replay window: still read
     "2022-03-29,1.1003,N/A,N/A,141.1,\n"     # the day after the change to summer time
     "2022-03-25,1.0982,N/A,N/A,140.7,\n"
     "2022-03-02,1.1106,N/A,N/A,142.9,\n"     # the rouble suspended
@@ -73,6 +74,13 @@ def test_a_currency_opens_at_its_first_quote_in_the_window(tmp_path: Path) -> No
     assert "ISK:2017-01-02" not in records
     assert records["RUB:2017-01-02"].payload["value"] == "64.2"
     assert not run.gaps
+
+
+def test_days_after_the_replay_window_are_read_like_any_other(tmp_path: Path) -> None:
+    write_sample(tmp_path)
+    run = EcbFxAdapter(tmp_path, {"start_day": "2026-09-01", "end_day": "2026-09-01"}).run(run_id="t")
+    assert {key: record.payload["kind"] for key, record in _by_key(run.records).items()} == {
+        "USD:2026-09-01": "value", "RUB:2026-09-01": "missing", "ISK:2026-09-01": "value"}
 
 
 @pytest.mark.parametrize("row", [

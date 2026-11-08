@@ -8,7 +8,7 @@ rate days:
 
 ``acquire.py`` saves the whole history, ``eurofxref-hist.zip`` (one CSV, a row per rate date and
 a column per currency, 1999 on). A currency opens on the first day the ECB quotes it inside the
-replay window (``WINDOW``); from then on ``N/A`` is a Record of kind ``missing`` (not published),
+replay window (on or after ``WINDOW_START``); from then on ``N/A`` is a Record of kind ``missing`` (not published),
 never 0 or a carried-forward rate. Days before that first quote give no Records: a row per day
 for a currency not yet quoted would tell an agent that it is quoted later (ISK, back on
 2018-02-01). A currency ``N/A`` throughout the window (a legacy currency replaced by the euro
@@ -31,16 +31,17 @@ from worldreset.core.time_rules import at_local
 
 SOURCE_ID = "ecb-fx"
 ARCHETYPE = "numeric_releases"
-ADAPTER_VERSION = "ecb-fx-v2"      # raise it whenever a parsing or time rule changes
+ADAPTER_VERSION = "ecb-fx-v3"      # raise it whenever a parsing or time rule changes
 ZONE = "Europe/Berlin"
 RELEASE_TIME = time(16, 0)
 HISTORY_FILE = "eurofxref-hist.zip"
 MEMBER = "eurofxref-hist.csv"
 LICENSE_TAG = "ecb:free-use-cite-source:reproduce-accurately-cite-ecb-state-changes"
 LABEL = "ECB euro reference rate (not a market close)"
-# The replay window. A currency opens at its first quote inside it; this never depends on the
-# selection, so every run treats a currency alike.
-WINDOW = (date(2017, 1, 1), date(2026, 8, 31))
+# The replay window's first day. A currency opens at its first quote on or after it; this never
+# depends on the selection, so every run treats a currency alike. Rows before it are not read:
+# the legacy currencies' pre-euro rates would otherwise open them in 1999.
+WINDOW_START = date(2017, 1, 1)
 NOT_PUBLISHED = "N/A"
 _RATE = re.compile(r"\d+(\.\d+)?")
 
@@ -87,7 +88,7 @@ class EcbFxAdapter:
                 recorder.raw_only_row(capture.locator, f"invalid_date:{row[0]}",
                                       period=self.start.isoformat())
                 continue
-            if not WINDOW[0] <= day <= WINDOW[1]:
+            if day < WINDOW_START:
                 continue
             cells = [cell.strip() for cell in row]
             # Every cell is a printed rate or N/A; a row of another width or with any other cell
