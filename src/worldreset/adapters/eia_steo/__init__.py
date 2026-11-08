@@ -7,12 +7,13 @@ from worldreset.core.models import Record
 
 
 def title(record: Record) -> str | None:
-    """"STEO 2025-01: WTIPUUS West Texas Intermediate Spot Average, 2025-06 (forecast)"."""
+    """"STEO 2025-01: WTIPUUS West Texas Intermediate Spot Average, 2025-06 (forecast)"; a repost
+    says so ("STEO 2024-06 repost: ...")."""
     p = record.payload
-    if not p.get("series") or not p.get("month") or not p.get("issue_month"):
+    if not {"series", "observed_month", "issue_month"} <= p.keys():     # the registry checks sparse payloads
         return None
-    return (f"STEO {p['issue_month']}: {p['series']} {p.get('name') or ''}, {p['month']}"
-            f" ({p.get('kind') or 'value'})")
+    repost = " repost" if p["post"] == "repost" else ""
+    return f"STEO {p['issue_month']}{repost}: {p['series']} {p['name']}, {p['observed_month']} ({p['kind']})"
 
 
 SPEC = SourceSpec(
@@ -25,18 +26,23 @@ SPEC = SourceSpec(
                    "consumption, inventories by month), history and forecast, as that issue "
                    "printed them.",
         "fields": {
-            "series": field("string", "STEO series code, e.g. WTIPUUS (WTI spot price)", fmt="upper"),
-            "month": field("string", "Month the value is for, YYYY-MM", fmt="month"),
+            "series": field("string", "STEO series code as printed, e.g. WTIPUUS (WTI spot price), "
+                                      "papr_world (world liquid fuels production)"),
+            "observed_month": field("string", "Month the value is for, YYYY-MM", fmt="month"),
             "issue_month": field("string", "STEO issue, YYYY-MM (January 2025 = 2025-01)", fmt="month"),
-            "table": field("string", "Workbook sheet, e.g. 2tab (energy prices)", fmt="lower"),
+            "post": field("string", "original (as the issue was released) or repost (the file EIA "
+                                    "replaced it with after a correction notice)", fmt="lower"),
+            "table": field("string", "Workbook sheets printing the series, e.g. 2tab (energy prices)",
+                           match="contains"),
             "kind": field("string", "value (history in that issue) or forecast", fmt="lower"),
         },
-        "time_semantics": "Each issue is visible on its release day at 12:15 New York; a reposted "
-                          "issue at the end of its correction notice's day.",
+        "time_semantics": "Each issue is visible on its release day at 12:15 New York; a repost "
+                          "from the time its correction notice states.",
         "versions": "replace", "version_fields": ["issue_month"], "form": "table",
-        "table": {"columns": [("month", "month"), ("series", "series"), ("value", "value"),
-                              ("kind", "kind"), ("issue", "issue_month"), ("unit", "unit")],
-                  "constants": ["name"], "order": ["series", "month"]},
+        "table": {"columns": [("month", "observed_month"), ("series", "series"), ("value", "value"),
+                              ("kind", "kind"), ("issue", "issue_month"), ("post", "post"),
+                              ("unit", "unit")],
+                  "constants": ["name"], "order": ["series", "observed_month"]},
     },
     title=title,
     shape=PayloadShape("values", url_fields=("provenance.url",)),

@@ -99,10 +99,11 @@ EXAMPLES = (
     # The Wednesday 10:30 issue; before it only the Monday issue's row is visible.
     Example("eia-wpsr", "WPSR table 4 Total Stocks Excluding SPR issue 2025-12-31", _at("2025-12-31T15:31:00Z"),
             "eia-wpsr:table4:Total Stocks (Excluding SPR):2025_12_31", _at("2025-12-31T15:30:00Z")),
-    # A reposted STEO issue opens at the end of its correction notice's day.
+    # The January 2025 STEO opens on the release day EIA's page states, at 12:15 New York; its
+    # correction notice did not replace the workbook.
     Example("eia-steo", "STEO 2025-01 WTIPUUS West Texas Intermediate Spot Average 2025-06",
-            _at("2025-01-16T05:01:00Z"), "eia-steo:2tab:WTIPUUS:2025-06:2025-01",
-            _at("2025-01-16T04:59:59.999999Z")),
+            _at("2025-01-14T17:16:00Z"), "eia-steo:WTIPUUS:2025-06:2025-01",
+            _at("2025-01-14T17:15:00Z")),
     # A local day of grid demand opens the next day at 10:00 New York (EDT from 2025-03-09).
     Example("eia-electricity-930-daily", "EIA-930 AVA daily demand 2025-03-09", _at("2025-03-10T14:01:00Z"),
             "eia-electricity-930-daily:AVA:2025-03-09", _at("2025-03-10T14:00:00Z")),

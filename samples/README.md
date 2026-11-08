@@ -33,7 +33,7 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `eia-gasoline` | 128 KB | 12 | 0 | 2025-03-17T21:00:00Z .. 2025-06-03T14:00:00Z | the switch from Monday 17:00 to Tuesday 10:00 (week of 2025-04-07) and a holiday week |
 | `eia-crude-prices` | 1.1 MB | 18 | 0 | 2024-03-28T03:59:59.999999Z .. 2024-04-11T03:59:59.999999Z | each day's WTI spot and CL1 price opens with the first weekly report two or more days later; Good Friday 2024 has no price and no Record; CL's last days at EIA |
 | `eia-wpsr` | 69 KB | 164 | 0 | 2025-12-29T22:00:00Z .. 2025-12-31T15:30:00Z | a Monday 17:00 exception and a Wednesday 10:30 issue; week 12-19 in both issues (837.8 in the one-decimal table 1 of 12-29, 837.793 in the next issue's prior-week column: precision, not a revision); a CSV with two blocks; region rows under the row they break down (table 4's PADDs and Cushing under `Commercial (Excluding SPR)`) |
-| `eia-steo` | 1.2 MB | 1,934 | 1: `original_before_repost_not_captured` | 2025-01-16T04:59:59.999999Z (all) | a reposted issue opening at the end of its correction notice's day; history and forecast in one issue |
+| `eia-steo` | 1.3 MB | 1,934 | 0 | 2025-01-14T17:15:00Z (all) | an issue opening at 12:15 New York on the release day a Wayback copy of EIA's page states; a correction notice that did not replace the workbook; history and forecast in one issue |
 | `eia-electricity-930-daily` | 343 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT; AVA's life read from EIA's reference tables; the About page the gate cites |
 | `eia-electricity-epm` | 222 KB | 1,788 | 1: `release_day_unknown` | 2026-10-01T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | an issue dated by the EPM page and one opened by the development fallback; July 2026's first print and revision; a listing table |
 | total | 5.6 MB (2.7 MB gzipped) | 4,780 | 17 | | |
@@ -101,8 +101,11 @@ sections give the exact requests.
   crude futures contract 1), captured 2026-11-08T01:48Z; days 2024-03-25 to 2024-04-05.
 - `eia-wpsr`: tables 1 and 4 of the 2025-12-29 and 2025-12-31 issues, captured 2026-10-29, and the
   live release schedule page, captured 2026-11-08.
-- `eia-steo`: `jan25_base.xlsx` (the January 2025 Short-Term Energy Outlook, today's repost) and the
-  STEO page (`steo-outlook.html`) for the release dates, captured 2026-10-29; table 2 is read.
+- `eia-steo`: `jan25_base.xlsx` (the January 2025 Short-Term Energy Outlook, as released: saved
+  2025-01-08) and the STEO page (`steo-outlook.html`) with the archive table, captured 2026-10-29;
+  its correction notice (`notice_data_01_15_2025.php`) and the Wayback copy of EIA's STEO page of
+  2025-01-31 that states its release day (`wayback/20250131020123/steo.html`), captured 2026-11-08;
+  table 2 is read.
 - `eia-electricity-930-daily`: filtered copies of the Grid Monitor workbooks `Region_US48.xlsx` and
   `AVA.xlsx` (37 MB and 67 MB whole), keeping only the `Published Hourly Data` and `Published Daily
   Data` sheets, the daily rows of local dates 2025-03-07 to 2025-03-11 and the hourly rows of
