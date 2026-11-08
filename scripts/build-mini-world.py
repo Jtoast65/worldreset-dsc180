@@ -83,6 +83,34 @@ EXAMPLES = (
     # 16,000 characters, so their bundle closes at the end of the UTC day.
     Example("reddit-comment-bundles", "S-500 B-52 cruise missile", _at("2019-06-16T00:00:00Z"),
             "reddit-comment-bundles:t3_bzah9a:2019-06-15:1", _at("2019-06-15T23:59:59.999999Z")),
+    # Treasury's par yields open at 18:00 New York on their rate date.
+    Example("treasury-rates", "Treasury 30 Yr par yield 2018-10-01", _at("2018-10-01T22:01:00Z"),
+            "treasury-rates:30 Yr:2018-10-01", _at("2018-10-01T22:00:00Z")),
+    # ECB reference rates open at 16:00 Frankfurt; a minute before, only the previous day's.
+    Example("ecb-fx", "ECB reference rate USD per EUR 2022-03-04", _at("2022-03-04T15:01:00Z"),
+            "ecb-fx:USD:2022-03-04", _at("2022-03-04T15:00:00Z")),
+    # Retail gasoline in the Tuesday 10:00 era, after the Memorial Day week.
+    Example("eia-gasoline", "Weekly U.S. Regular Retail Gasoline Prices week of 2025-06-02",
+            _at("2025-06-03T14:01:00Z"), "eia-gasoline:EMM_EPMR_PTE_NUS_DPG:2025-06-02",
+            _at("2025-06-03T14:00:00Z")),
+    # A daily WTI price opens with the first weekly report two or more days later.
+    Example("eia-crude-prices", "RWTC Cushing WTI Spot Price 2024-04-05", _at("2024-04-11T04:01:00Z"),
+            "eia-crude-prices:RWTC:2024-04-05", _at("2024-04-11T03:59:59.999999Z")),
+    # The Wednesday 10:30 issue; before it only the Monday issue's row is visible.
+    Example("eia-wpsr", "WPSR table 4 Total Stocks Excluding SPR issue 2025-12-31", _at("2025-12-31T15:31:00Z"),
+            "eia-wpsr:table4:Total Stocks (Excluding SPR):2025_12_31", _at("2025-12-31T15:30:00Z")),
+    # A reposted STEO issue opens at the end of its correction notice's day.
+    Example("eia-steo", "STEO 2025-01 WTIPUUS West Texas Intermediate Spot Average 2025-06",
+            _at("2025-01-16T05:01:00Z"), "eia-steo:2tab:WTIPUUS:2025-06:2025-01",
+            _at("2025-01-16T04:59:59.999999Z")),
+    # A local day of grid demand opens the next day at 10:00 New York (EDT from 2025-03-09).
+    Example("eia-electricity-930-daily", "EIA-930 AVA daily demand 2025-03-09", _at("2025-03-10T14:01:00Z"),
+            "eia-electricity-930-daily:AVA:2025-03-09", _at("2025-03-10T14:00:00Z")),
+    # The October 2026 EPM issue, dated by the page, opens at the end of 2026-10-23 New York.
+    Example("eia-electricity-epm", "EPM Table 5.6.A California Residential August 2026",
+            _at("2026-10-24T04:01:00Z"),
+            "eia-electricity-epm:5.6.A:California:Residential / August 2026:2026-10",
+            _at("2026-10-24T03:59:59.999999Z")),
 )
 
 

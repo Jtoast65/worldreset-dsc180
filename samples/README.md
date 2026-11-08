@@ -5,8 +5,9 @@ One small, real sample per Source, laid out exactly as its Adapter reads it: eac
 `_manifest.json`, and the `selection.json` the run reads. Nothing here is synthetic and no byte of
 a capture was changed; a sample is a subset of the files `acquire.py` captured into
 `data/raw/<source-id>/`, except news, which is a seeded subsample of real day
-files, and the two Reddit Sources, whose pages were saved without their author fields (below);
-both are listed under URLs that name the change. `.gitattributes` keeps git from converting line
+files, the two Reddit Sources, whose pages were saved without their author fields, and the two
+EIA electricity Sources, whose large files were saved as filtered copies (below); all are listed
+under URLs that name the change. `.gitattributes` keeps git from converting line
 endings, which would break the digests.
 
 Build and search all of it with no download and no embedding server:
@@ -27,7 +28,15 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `forecast-news` | 461 KB | 288 | 14: 12 `article_body_missing`, 2 `day_file_subsampled` | 2026-08-01T23:59:59.999999Z, 2026-08-02T23:59:59.999999Z | a UTC day boundary; rows without a body and the cut days become Gaps |
 | `reddit-submissions` | 684 KB | 73 | 0 | 2026-08-01T00:40:50Z .. 2026-08-02T23:03:10Z | link and self posts opening at their creation; a page chain with an overlap copy; submissions removed at capture or restored later give no Record and no Gap; a day with no submissions |
 | `reddit-comment-bundles` | 505 KB | 24 | 0 | 2019-06-15T23:59:59.999999Z .. 2026-08-02T23:59:59.999999Z | 194 comments bundled under the hourly 16k rule: 5 bundles close at an hour end, 19 at the end of their UTC day; a day archived 108 days late, whose two edited comments are bundled at their edit times |
-| total | 1.6 MB (0.6 MB gzipped) | 385 | 14 | | |
+| `treasury-rates` | 18 KB | 254 | 0 | 2018-10-01T22:00:00Z .. 2018-10-31T22:00:00Z | par yields open at 18:00 New York; the `2 Mo` tenor gives Records only from its first day, 2018-10-16 |
+| `ecb-fx` | 642 KB | 224 | 0 | 2022-02-24T15:00:00Z .. 2022-03-04T15:00:00Z | reference rates open at 16:00 Frankfurt; RUB, last quoted 2022-03-01, then a `missing` Record per day |
+| `eia-gasoline` | 128 KB | 12 | 0 | 2025-03-17T21:00:00Z .. 2025-06-03T14:00:00Z | the switch from Monday 17:00 to Tuesday 10:00 (week of 2025-04-07) and a holiday week |
+| `eia-crude-prices` | 648 KB | 9 | 0 | 2024-03-28T03:59:59.999999Z .. 2024-04-11T03:59:59.999999Z | each day's WTI price opens with the first weekly report two or more days later; Good Friday 2024 has no price and no Record |
+| `eia-wpsr` | 205 KB | 164 | 0 | 2025-12-29T22:00:00Z .. 2025-12-31T15:30:00Z | a Monday 17:00 exception and a Wednesday 10:30 issue; week 12-19's first print and its revision; a CSV with two blocks |
+| `eia-steo` | 1.2 MB | 1,934 | 1: `original_before_repost_not_captured` | 2025-01-16T04:59:59.999999Z (all) | a reposted issue opening at the end of its correction notice's day; history and forecast in one issue |
+| `eia-electricity-930-daily` | 178 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT |
+| `eia-electricity-epm` | 222 KB | 1,788 | 1: `release_day_unknown` | 2026-10-01T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | an issue dated by the EPM page and one opened by the development fallback; July 2026's first print and revision; a listing table |
+| total | 5.6 MB (2.7 MB gzipped) | 4,780 | 17 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -79,6 +88,33 @@ sections give the exact requests.
     and 23:00 and 2026-08-02 20:00 and 23:00 UTC, every other bundle at the end of its day. The
     texts hold 234 to 20,105 characters, so none is cut into pieces.
 
+- `treasury-rates`: `2018.csv`, the 2018 daily par yield curve CSV of
+  `home.treasury.gov/resource-center/data-chart-center/interest-rates/` (the exact request is in its
+  sidecar), captured 2026-10-29T00:00Z; the selection reads October 2018.
+- `ecb-fx`: `eurofxref-hist.zip`, the ECB's full history of euro reference rates
+  (`https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip`), captured 2026-10-29T00:03Z; the
+  selection reads 2022-02-24 to 2022-03-04.
+- `eia-gasoline`: `EMM_EPMR_PTE_NUS_DPGw.xls`, the U.S. regular gasoline series workbook of EIA's
+  data browser, captured 2026-10-29T00:07Z; weeks 2025-03-17 to 2025-06-02.
+- `eia-crude-prices`: `RWTCd.xls` (daily WTI Cushing spot price) and the WPSR archive page
+  (`wpsr-archive.html`) for the report days, captured 2026-10-29T00:09Z; days 2024-03-25 to
+  2024-04-05.
+- `eia-wpsr`: tables 1 and 4 and the issue pages of the 2025-12-29 and 2025-12-31 issues, and the
+  live release schedule page, captured 2026-10-29.
+- `eia-steo`: `jan25_base.xlsx` (the January 2025 Short-Term Energy Outlook, today's repost) and the
+  STEO page (`steo-outlook.html`) for the release dates, captured 2026-10-29; table 2 is read.
+- `eia-electricity-930-daily`: filtered copies of the Grid Monitor workbooks `Region_US48.xlsx` and
+  `AVA.xlsx` (37 MB and 67 MB whole), keeping only the `Published Hourly Data` and `Published Daily
+  Data` sheets and the rows of local dates 2025-03-07 to 2025-03-11, and of the three six-month
+  files of 2025 Jan-Jun (BALANCE, INTERCHANGE, SUBREGION), keeping the header and AVA's rows of
+  those dates. Each sidecar's `url` is the file URL plus `#filtered=<the cut>`; captured
+  2026-10-29T00:24Z by `acquire.py` with `"filter": true`. Every kept row is unchanged.
+- `eia-electricity-epm`: filtered copies of the September 2026 and October 2026 table ZIPs, keeping
+  the members `Table_5_03.xlsx`, `Table_5_06_A.xlsx` and `Table_6_04.xlsx` byte for byte (sidecar
+  `url`: the ZIP URL plus `#filtered=members=...`), and today's EPM page, captured 2026-10-29T00:31Z.
+  The selection sets the development fallback (`release_day_fallback`) so the undated September
+  issue opens at the end of September; the backfill never sets it.
+
 ## Licenses and attribution
 
 These are small samples kept with attribution and provenance: each sidecar or manifest names the
@@ -102,3 +138,9 @@ of `samples/`.
   submission Record keeps its `permalink_url`, each bundle Record its comments' ids and its
   thread's `thread_url`. Arctic Shift takes removal requests through a form; this repository
   tracks none.
+- The EIA Sources (`eia-gasoline`, `eia-crude-prices`, `eia-wpsr`, `eia-steo`,
+  `eia-electricity-930-daily`, `eia-electricity-epm`) and `treasury-rates`: U.S. government
+  publications in the public domain. Acknowledge the U.S. Energy Information Administration (or the
+  U.S. Department of the Treasury) with the publication date where values are shown.
+- `ecb-fx`: the ECB's reference rates, free to reuse with the source cited ("Source: ECB
+  statistics"), reproduced accurately, and saying when they were changed.
