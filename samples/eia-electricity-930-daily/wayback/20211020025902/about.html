@@ -1,0 +1,320 @@
+<h1>About the EIA-930 data</h1>
+<p>EIA’s <a target="_blank" href="/survey/#eia-930">Form EIA-930</a> data collection provides a centralized and comprehensive source for hourly operating data about the high-voltage bulk electric power grid in the Lower 48 states.  The data is collected from the electricity balancing authorities (BAs) that operate the grid.</p>
+<p>The information submitted by reporting entities is preliminary data and is made available "as-is" by EIA. Neither EIA nor reporting entities are responsible for reliance on the data for any specific use.</p>
+<p><a target="_blank" href="..\930-content\EIA930_Reference_Tables.xlsx">See all EIA-930 data reference tables</a></p>
+
+<br>
+<h3>Reporting entities</h3>
+<p>Balancing authorities, a functional role defined by the <a target="_blank" href="https://nerc.com">North American Electric Reliability Corporation (NERC)</a>, are primarily responsible for balancing electricity supply, demand, and interchange on their electric system in real-time.</p>
+
+<p>Balancing authority acronyms used are official NERC BA codes and may not match the full name of the balancing authority due to changes in corporate ownership, mergers, or other business transactions.</p>
+<p><a target="_parent" href="openAcroDialog/BA">See list of balancing authorities</a>
+<br>
+<a target="_blank" href="..\930-content\EIA930_Reference_Tables.xlsx">See all EIA-930 data reference tables</a></p>
+
+<br>
+<h3>Data elements</h3>
+<p>The EIA-930 contains the following hourly data elements:</p>
+<p>
+<ul>
+<li>Demand</li>
+<li>Demand by subregion (available for select BAs beginning July 1, 2018)</li>
+<li>Demand forecast </li>
+<li>Net generation </li>
+<li>Net generation by energy source (beginning July 1, 2018)</li>
+<li>Total net interchange </li>
+<li>Interchange with directly interconnected balancing authorities </li>
+</ul>
+</p>
+
+<p>Below are brief descriptions of the reported data elements.  For more detailed discussion of the data elements, see the <em>Data notes</em> and <em>Data quality</em> sections below.</p>
+
+<p><b>Demand & demand by subregion</b><br>
+Demand is a calculated value representing the amount of electricity load within the balancing authority’s electric system.  A BA derives its demand value by taking the total metered net electricity generation within its electric system and subtracting the total metered net electricity interchange occurring between the BA and its neighboring BAs.</p>
+
+<p>For select BAs, demand by subregion data provides demand at a further level of geographic disaggregation (e.g., load zones, weather zones, operating company areas, local balancing authorities, etc.) within the BA’s electric system.  See the <em>Balancing authorities reporting demand by subregion</em> section below.</p>
+
+<p><b>Demand forecast</b><br>
+Each BA produces a day-ahead electricity demand forecast for every hour of the next day.  These forecasts help BAs plan for and coordinate the reliable operation of their electric system on the following day.  </p>
+
+<p><b>Net generation & net generation by energy source</b><br>
+Net generation represents the metered output of electric generating units in the balancing authority’s electric system.  This generation only includes generating units that are managed by the balancing authority or whose operations are visible to the balancing authority.</p>
+
+<p>Generators on the distribution system—both large-scale resources and small-scale distributed resources, such as rooftop solar photovoltaic (PV) systems—are typically not included.</p>
+
+<p>Balancing authorities report generation from dual-fuel (switching from one fuel to another) and multiple-fuel (using multiple fuels simultaneously) generators under the actual energy source used, if known, and under the generator’s primary energy source, if not known.</p>
+
+<p>To maintain generator confidentiality, generation may sometimes be reported in the <em>Other</em> category if too few generators are reported for a particular energy source category.</p>
+
+<p><b>Total interchange and interchange with directly interconnected BAs</b><br>
+Interchange is the net metered tie line flow from one BA to another directly interconnected BA.  Total net interchange is the net sum of all interchange occurring between a BA and its directly interconnected neighboring BAs.</p>
+
+<p>Negative interchange values indicate net inflows, and positive interchange values indicate net outflows.</p>
+
+<br>
+<h3>Time reporting</h3>
+<p>BAs report all data as hourly “integrated” values, meaning they are time-weighted hourly averaged values. Hourly data are published using the “hour ending” time reporting convention.  For example, the data for the hour ending 1:00 a.m. on August 1, 2019 is reported with a timestamp of August 1, 2019 1:00 a.m.</p>
+
+<p>Balancing authority data is published using the <a target="_parent" href="openAcroDialog/BA">local time zone</a> chosen by each BA.  There are a few BAs that have chosen local time zones users might not expect:</p>
+
+<p>
+<ul>
+<li>El Paso Electric Company (EPE) – Located in the Mountain Time zone, but reports in Arizona Time. </li>
+<li>Idaho Power Company (IPCO) – Located in the Mountain Time zone, but reports in Pacific Time. </li>
+<li>Louisville Gas and Electric Company and Kentucky Utilities Company (LGEE) – Located in the Eastern Time zone, but reports in Central Standard Time all year long. </li>
+<li>Midcontinent Independent System Operator, Inc. (MISO) – Mostly located in the Central Time zone, but reports in Eastern Standard Time all year long. </li>
+<li>Public Service Company of New Mexico (PNM) – Located in the Mountain Time zone, but reports in Arizona Time. </li>
+<li>Western Area Power Administration - Rocky Mountain Region (WACM) – Located in the Mountain Time zone, but reports in Arizona Time. </li>
+<li>Southeastern Power Administration (SEPA) – Located in the Eastern Time zone, but reports in Central Time</li>
+</ul>
+</p>
+
+<p>For BAs that report using local time zones that observe daylight saving time, the March daylight saving transition day will have 23 hours of data while the November daylight saving transition day will have 25 hours of data.</p>
+
+<br>
+<h3>Data availability</h3>
+<p>Hourly data for balancing authorities, regions, and the Lower 48 states are available on the following schedule:</p>
+
+<p>
+<ul>
+<li>Demand for today is typically available 1 hour after the end of the operating hour. </li>
+<li>Day-ahead demand forecast for each hour of today (in the BA’s reporting time zone) is typically available by 10:00 a.m. Eastern Time today. </li>
+<li>Net generation, net generation by energy source, and total interchange for each hour of yesterday (in the BA’s reporting time zone) are typically available by 10:00 a.m. Eastern Time today. </li>
+<li>Interchange with directly interconnected balancing authorities for each hour of two days ago (in the BA’s reporting time zone) is typically available by 10:00 a.m. Eastern Time today. </li>
+<li>Demand by subregion, where available, is available on a lag of 1-30 days</li>
+</ul>
+</p>
+
+<p>Daily data for each data element are generally available at the same time as hourly data for that data element, with the exception that yesterday’s daily demand data is typically available by 10:00 a.m. Eastern Time today.</p>
+
+<br>
+<h3>Data aggregations</h3>
+<p>Regional and U.S. data are calculated by aggregating reported balancing authority data into 13 regions and in total for the Lower 48 states.</p>
+
+<p>Daily data are calculated by aggregating hourly data for balancing authorities, regions, and the Lower 48 states.</p>
+
+<p>Due to the differing reporting time zones of balancing authorities, viewing daily aggregations in the time zone specified below will provide the most current daily aggregation available.</p>
+
+<p><a target="_parent" href="openAcroDialog/region">See list of regions</a>
+<br>
+<a target="_parent" href="openAcroDialog/BA">See list of balancing authorities</a>
+<br>
+<a target="_blank" href="..\930-content\EIA930_Reference_Tables.xlsx">See all EIA-930 data reference tables</a></p>
+
+<hr>
+<h1>Data notes</h1>
+<p>Some balancing authorities have unique characteristics that affect their data.  Several of these situations are noted below.</p>
+
+<br>
+<h3>Balancing authorities reporting demand by subregion</h3>
+<p>BAs that calculate hourly demand values for subregions (e.g., load zones, weather zones, operating company areas, local balancing authorities, etc.) within their system in the normal course of business began reporting subregional demand beginning July 1, 2018.</p>
+
+<p>Currently, the following BAs report demand by subregion:
+<br><em>Click the links below for a map of each BA's subregions; see the <a target="_blank" href="..\930-content\EIA930_Reference_Tables.xlsx">EIA-930 data reference tables</a> for subregion codes and names</em></p>
+
+<p>
+<ul>
+<li>California Independent System Operator (CISO)</li>
+<li><a target="_blank" href="http://www.ercot.com/content/wcm/landing_pages/89373/ercotWeatherZoneMap.png">Electric Reliability Council of Texas, Inc. (ERCO)</a></li>
+<li><a target="_blank" href="https://etariff.ferc.gov/TariffSectionDetails.aspx?tid=1162&sid=272842">Midcontinent Independent System Operator, Inc. (MISO)</a></li>
+<li><a target="_blank" href="https://www.iso-ne.com/about/key-stats/maps-and-diagrams/#load-zones">New England ISO (ISNE)</a></li>
+<li><a target="_blank" href="..\930-content\NYISO-load-zone-map-WEB-062119.jpg">New York Independent System Operator (NYIS)</a></li>
+<li><a target="_blank" href="https://www.pjm.com/library/~/media/about-pjm/pjm-zones.ashx">PJM Interconnection, LLC (PJM)</a></li>
+<li>Public Service Company of New Mexico (PNM)</li>
+<li>Southwest Power Pool (SWPP)</li>
+</ul>
+</p>
+
+<br>
+<h3>Generation-only balancing authorities</h3>
+<p>Generation-only BAs consist of a power plant or group of power plants and do not directly serve retail customers.  Therefore, they only report net generation and interchange and do not report demand or demand forecasts.</p>
+
+<p>The following BAs are generation-only BAs:</p>
+
+<p>
+<ul>
+<li>Avangrid Renewables, LLC (AVRN)</li>
+<li>Arlington Valley, LLC – AVBA (DEAA) </li>
+<li>Electric Energy, Inc. (EEI) </li>
+<li>Gridforce Energy Management, LLC (GRID) </li>
+<li>Griffith Energy, LLC (GRIF) </li>
+<li>Gila River Power, LLC (GRMA) </li>
+<li>NaturEner Power Watch, LLC (GWA) </li>
+<li>New Harquahala Generating Company, LLC – HGBA (HGMA) </li>
+<li>Southeastern Power Administration (SEPA) </li>
+<li>NaturEner Wind Watch, LLC (WWA) </li>
+<li>Alcoa Power Generating, Inc. - Yadkin Division (YAD) </li>
+</ul>
+<p>
+
+<br>
+<h3>Limited-generation balancing authorities</h3>
+<p>Most BAs produce electricity within their balancing authority area. However, the following BAs have a small number of local generators that do not always produce electricity, therefore they will not always have net generation to report:</p>
+<p>
+<ul>
+<li>City of Homestead (HST) </li>
+<li>Utilities Commission of New Smyrna Beach (NSB) </li>
+</ul>
+</p>
+
+<br>
+<h3>Retired balancing authorities</h3>
+<p>Entities occasionally stop performing the role of balancing authority as their electric system is incorporated into another BA’s system or other arrangements are made.  The following BAs retired after July 1, 2015, the first date of EIA-930 data availability:</p>
+
+<p>
+<ul>
+<li>Gila River Power, LLC (GRMA) – retired 5/3/2018</li>
+<li>Ohio Valley Electric Corporation (OVEC) – retired 12/1/2018</li>
+</ul>
+</p>
+
+<br>
+<h3>Pseudo-ties and dynamic scheduling</h3>
+<p>The EIA-930 data attempts to represent as purely as possible a physical picture of supply, demand, and energy flow (interchange) on the U.S. electric grid. For the purposes of the EIA-930, interchange is the physical flow of electricity metered at the tie line boundaries between electric systems. Net generation is a metered value of the output of generating units in the balancing authority. Demand (or load) is a calculated value based on the activity occurring within the tie line boundaries of the electric system.</p>
+
+<p>This physical picture of balancing authority operations is not the way many electric systems account for and report how they dispatch their generators, manage interchange, and balance their systems. Utilities sometimes enter into commercial arrangements with other systems to (1) dispatch generating units located in other systems or to serve customers in other systems (this is called dynamic scheduling) or (2) to transfer electric energy through “virtual” interchange, where no direct physical connections exist between the two systems (these are called pseudo-ties).</p>
+
+<h5>Impact of pseudo-ties and dynamic scheduling on demand, net generation, and interchange</h5>
+<p>If operating data were reported with these commercial arrangements incorporated, then “demand” might include demand served outside the BA’s tie line boundaries or exclude internal demand served by others BAs; “net generation” might include the output of generating units outside the BA’s tie line boundaries or might exclude the output of internal units dispatched by other systems; and energy flows might be reported between BAs that are not directly interconnected. To incorporate commercial arrangements such as dynamic scheduling arrangements and interchanges on pseudo ties, BAs normally adjust their metered physical flow values to produce this alternate view of grid operations.</p>
+
+<p>Since physical tie line flows and generating unit output are metered, BAs are asked to adjust their accounting to report the physical values of net generation and total interchange for the EIA-930 data collection. In some cases, this causes significant changes to reported demand values, which are derived from net generation and total interchange. EIA is working with respondents to make corrections when it appears that their data submissions erroneously include dynamic scheduling or pseudo-tie arrangements.</p>
+
+<h5>Impact of pseudo-ties and dynamic scheduling on demand forecast</h5>
+<p>Electric systems produce demand forecasts aligned with the way they normally operate and account for electricity on their system.  Consequently, the demand forecasts incorporate the effects of commercial arrangements such as dynamic scheduling and pseudo-ties. EIA has not asked respondents to produce a demand forecast consistent with a purely physical picture of their operations. This means that for some BAs, where a significant portion of their demand is outside their system or other BAs control a significant amount of demand inside their system, the comparison between actual and forecast demand is not very meaningful.</p>
+
+<p>Those systems include:</p>
+<p>
+<ul>
+<li>PowerSouth Energy Cooperative (AEC) </li>
+<li>Avista Corporation (AVA) </li>
+<li>Duke Energy Florida, Inc. (FPC) </li>
+<li>Gainesville Regional Utilities (GVL) </li>
+<li>Ohio Valley Electric Corporation (OVEC) </li>
+<li>Puget Sound Energy, Inc. (PSEI) </li>
+<li>Seminole Electric Cooperative (SEC) </li>
+<li>Southwestern Power Administration (SPA), and perhaps </li>
+<li>Tucson Electric Power (TEPC) </li>
+</ul>
+</p>
+
+<hr>
+<h1>Data quality</h1>
+<p>The EIA-930 was designed to balance the desire for timely reporting of electric system operating data with the desire for a reasonably accurate level of data quality. Consequently, EIA collects the various data elements with different time lags and collects certain data elements multiple times.  For example, demand data are collected in two ways: every hour after the operating hour is completed and again at 7 a.m. the next day for every hour of the previous day. The reported values may or not be the same depending on the source of the data and revisions that have taken place in between reporting periods.</p>
+
+<p>The reporting of data by balancing authorities depends on serial automated processes from generators and tie line meters to energy management and accounting systems to data presentation and delivery. Things can and do happen to disrupt these processes and produce missing or anomalous values. EIA performs a basic imputation process for some anomalous values as discussed below. Notwithstanding the “as is” nature of the collection, EIA expects respondents to correct anomalous values for the historical record.</p>
+
+<p>The information submitted by reporting entities is preliminary data and is made available "as-is" by EIA. Neither EIA nor reporting entities are responsible for reliance on the data for any specific use.</p>
+
+<br>
+<h3>Data relationships</h3>
+<p>Relationships among the data elements can be used to check the quality of data reporting.</p>
+
+<p><b>System energy balance:</b> BAs typically derive the value for demand each hour from total interchange and net generation, which are both aggregated metered values. Typically, demand equals net generation minus total interchange.</p>
+
+<p><b>Demand:</b> Total demand should equal or approximate the sum of demand by subregion. Discrepancies may exist due to different methods for calculating these two data elements.</p>
+
+<p><b>Net generation:</b> Total net generation should equal the sum of net generation by energy source.</p>
+
+<p><b>Internal interchange reporting consistency:</b> EIA collects interchange data with each directly interconnected BA two days after the operating day. The timing of this collection takes advantage of a mandatory requirement—known as the interchange “check-out” process—that BAs agree on the interchange value with its neighboring BAs by the end of the next business day. However, for timelier reporting of interchange, EIA collects total interchange data one day after the operating day, before the check-out process.</p>
+
+<p>Because of the data revision process and the possible use of different data sources, total interchange may or may not equal the sum of interchange with all directly interconnected neighboring BAs.</p>
+
+<p><b>External interchange reporting consistency:</b> BAs are physically connected to their neighboring BAs by one or more transmission lines. These lines have meters that measure the flow of electricity between BAs. Interchange reported by BA 1 with BA 2 should be the exact reverse of the interchange reported by BA 2 with BA 1.  For example, if BA 1 reports +100 MW interchange with BA 2, BA 2 should report -100 MW with BA 1.</p>
+
+<p>Correcting incorrect interchange values for one or both of the BAs in a BA pair is particularly challenging due to the difficulty in identifying misreported data and the reason for mismatches.  EIA has found that a number of BAs are not reporting using a data source with “checked-out” values.  Additionally, some BAs are not reporting with pseudo-ties or dynamic schedules appropriately accounted for.</p>
+
+<br>
+<h3>Direct tie-line connections between balancing authorities</h3>
+<p>Not all BAs agree on which BAs they are directly connected to. EIA is working with respondents to correct these discrepancies.</p>
+
+<br>
+<h3>Daylight saving time reporting</h3>
+<p>Daylight saving time transition days are particularly prone to being misreported, which may include duplicate values reported for the same hour, a missing value for an hour, or incorrect timestamps for the daylight saving transition day.  EIA is continuing to monitor daylight saving time reporting issues and notifying BAs to resubmit corrected data.</p>
+
+<br>
+<h3>Imputation</h3>
+<p>Balancing authorities occasionally report anomalous data values such as blank, zero, negative, and unreasonably high or low values. EIA performs a basic imputation process for several data elements as discussed below.</p>
+
+<p>Hourly balancing authority data reported to EIA is published exactly as reported without imputation.  Hourly U.S. and regional aggregations and all daily data aggregations incorporate EIA’s imputations.</p>
+
+<h5>Demand</h5>
+<p>EIA imputes for anomalous values for total demand if the value is missing or reported as negative, zero, or at least 1.5 times greater than the maximum of past total demand values reported by that BA.</p>
+<p>When imputing demand, the following steps are used:</p>
+
+<p>
+<ol>
+<li>The demand forecast for that hour is used if the forecast exists, is not anomalous, and is not associated with one of the BAs whose demand forecast values cannot be meaningfully compared with their demand values.  (See the <em>Impact of pseudo-ties and dynamic scheduling on demand forecast</em> section above.)</li>
+<li>If the demand forecast value is not used, then the value for demand from the previous hour is used as long as that prior hour demand exists and is not anomalous.  </li>
+<li>If the previous hour demand is also not used, then the value for demand for the same hour of the previous day is used as long as that prior day’s demand exists and is not anomalous.  </li>
+<li>If the value for the previous day is also missing or anomalous, then the problem data value is flagged as needing imputation, but no imputed value is assigned.  The missing value will effectively be treated as a zero when aggregations are calculated.</li>
+</ol>
+</p>
+
+<h5>Net generation</h5>
+<p>EIA imputes for anomalous values for total net generation and net generation by energy source if the value is missing or reported as negative, zero, or at least 1.5 times greater than the maximum of past total net generation values reported by that BA with the following exceptions.  Small negative net generation and zero net generation values are accepted for generation-only balancing authorities (See the <em>Generation-only balancing authorities</em> section above) and for City of Homestead (HST), Duke Energy Progress West (CPLW), and the Utilities Commission of New Smyrna Beach (NSB) since they may not be running their generators during all hours. Hydro net generation may also have negative values due to pumped storage, although EIA has asked balancing authorities to count pumped storage negative net generation as demand instead.</p>
+
+<p>When imputing net generation the following steps are used:</p>
+<p>
+<ol>
+<li>The value for net generation from the previous hour is used as long as that prior hour net generation exists and is not anomalous.</li>
+<li>If the previous hour net generation is not used, then the value for net generation for the same hour of the previous day is used as long as that prior day’s net generation exists and is not anomalous.  </li>
+<li>If the value for the previous day is also missing or anomalous, then the problem data value is flagged as needing imputation, but no imputed value is assigned.  The missing value will effectively be treated as a zero when aggregations are calculated.</li>
+</ol>
+</p>
+
+<h5>Total interchange</h5>
+<p>EIA imputes for anomalous values for total interchange if the value is as at least 1.5 times greater than the maximum of past positive total interchange values reported by that BA or at least 1.5 times less than the minimum of past negative total interchange values reported by that BA.</p>
+
+<p>Anomalous values of total interchange are imputed with a value of 0.</p>
+
+<hr>
+<h1>A brief introduction to the U.S. electric system</h1>
+
+<p>When a major earthquake struck near Washington, DC, in 2011, two large nuclear units in Virginia tripped offline. The sudden loss of electric supply reverberated for 12 seconds across eastern North America. </p>
+
+<p>Disturbances in the electric supply-demand balance can quickly spread across vast areas, as <a target="_blank" href="https://youtu.be/XUN_h-k8kBg">this video illustrates</a>. The system was able to recover quickly because many power plants (also referred to as electric generators or generating units) across the area automatically detected the loss of electricity supply and immediately increased their output slightly. Collectively they made up most of the loss. </p>
+
+<p>Electric system disturbances occur too quickly to rely on human intervention to detect losses and to manually bring on new generating capacity. In this sense, system operators do not "operate” electric systems. Their job is to maintain conditions that allow an electric system to automatically maintain the balance of supply and demand by providing adequate electricity supply to meet demand and to respond to outages.</p>
+
+<br>
+<h3>The U.S. electric grid has three interconnections</h3>
+<p>Electricity moves quickly over large areas. This movement is made possible by a vast high-voltage transmission network called the grid. The grid covering the continental United States is divided into three separate interconnections.<br>
+<img src="..\930-content\930_map.png" alt="Balancing Authority Map"></p>
+
+<p>The 2011 earthquake affected the <b>Eastern Interconnection</b>, the large electric system encompassing the area east of the Rocky Mountain states and a portion of northern Texas. The <b>Western Interconnection</b> encompasses the area from the Rockies to the West Coast. Most, but not all, of Texas is covered by the <b>Electric Reliability Council of Texas (ERCOT) Interconnection</b> and is operated by a single balancing authority of the same name. There is a fourth interconnection in Canada, the Quebec Interconnection, that is also operated by a single balancing authority, Hydro-Quebec TransEnergie.</p>
+
+<br>
+<h3>Balancing authorities maintain electric system operations</h3>
+<p>No single entity is responsible for the real-time operation of a given electric interconnection. Instead, balancing authorities are responsible for maintaining operating conditions under mandatory reliability standards issued by the <a target="_blank" href="https://www.nerc.com">North American Electric Reliability Corporation (NERC)</a> and approved by the <a target="_blank" href="https://www.ferc.gov">U.S. Federal Energy Regulatory Commission (FERC)</a> and by Canadian regulators.</p>
+
+<p>Balancing authorities maintain the appropriate conditions by ensuring that a sufficient supply of electricity is available to serve expected demand and by managing transfers of electricity with other BA systems. Each day, balancing authorities forecast hourly electricity demand on their systems for the next day. The forecast reflects daily, weekly, and seasonal demand patterns plus expected weather conditions. </p>
+
+<p>Based on the daily demand forecast, each BA coordinates which generating units will be available to run the next day. A utility serving as its own balancing authority selects units from its own fleet of generators and other supply resources. In areas served by one of the large independent system operators (ISOs) or regional transmission organizations (RTOs), about two-thirds of the country, generators submit offers into the RTO/ISO’s day-ahead energy market to generate power the next day. RTO/ISO day-ahead energy markets use sophisticated optimization models to select bids and set wholesale prices. These arrangements are financially binding, and generators who fail to perform as agreed may face financial penalties. </p>
+
+<br>
+<h3>Statistics about the system’s electricity balance</h3>
+<p>For simplicity, BAs usually record system operating information as time-weighted hourly averages instead of instantaneous values.</p>
+
+<p>BA systems record the output of most—but not all—of their generators. The sum of these metered values for a system is called net generation.</p>
+
+<p>BAs also record the flow of electricity over the transmission lines (called tie lines) that directly connect them to neighboring BAs. The flow of electricity into or out of a BA’s system from neighboring systems is called interchange. Total system demand is derived by subtracting actual interchange from net generation.</p>
+
+<br>
+<h3>Flows on the electricity grid</h3>
+<p>Electric systems use alternating current (AC) electricity. Electric systems in North America are designed and operated to maintain an alternating current wave frequency of 60 cycles per second (hertz). Frequency is the primary measure that system operators use to assess the real-time state of the interconnection.</p>
+
+<p>Deviations from 60 hertz (Hz) indicate instantaneous mismatches between electricity supply and demand. When frequency is higher than 60 Hz, there is more supply on the system than demand. When frequency is lower than 60 Hz, there is more demand than supply. Deviations between electricity supply and demand outside a narrow frequency band can result in electric system failures.</p>
+
+<p>Electricity flows freely within an interconnection. Transfers of electricity from one BA’s system to another’s are not directed along a certain transmission path. Instead, the electricity travels along all interconnecting paths based on the laws of physics.</p>
+
+<p>A planned transfer of power between BAs doesn’t happen through a system of opening and closing valves or lines. Transfers happen when BAs coordinate a controlled imbalance in their systems between supply and demand. For example, BA #1 will increase the output of its generators and BA #2 will decrease the output of its generators by the same amount at the same time. The result is that an incremental amount of electricity will flow between the two systems.</p>
+
+<p>Electricity does not flow freely between the interconnections. Interconnections are linked through a small number of special transmission ties. These ties include a facility that converts the alternating current (AC) of one interconnection into direct current (DC) and then converts the direct current into the alternating current of the second interconnection.</p>
+
+<p>These AC-DC-AC ties act like valves. The ties prevent electrical disturbances in one interconnection from spreading into other interconnections. Most of the ties have limited transfer capacity. However, the ties between Quebec and New York and New England in the Eastern Interconnection have substantial transfer capacity to move hydroelectric power from Quebec to customers in the United States.</p>
+
+<!--- <a target="_blank" href="/realtime_grid/docs/userguide-knownissues.pdf">PDF of user guide</a> --->
+<p> <br> <br>
+<p> <br> <br>
+<p><em>The information submitted by reporting entities is preliminary data and is made available "as-is" by EIA. Neither EIA nor reporting entities are responsible for reliance on the data for any specific use.</em><br><br></p>
+

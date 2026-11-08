@@ -11,21 +11,26 @@ Two file families hold it, both today's snapshot of every hour since July 2015:
 
 ``hourly_rows`` (a workbook) and ``balance_rows`` (a BALANCE file) give the same ``HourlyRow``, so
 an hourly series can be fed from either with this code. Times are the end of each hour, as both
-families print them.
+families print them. ``day_hours`` gives the hours a daily total sums; ``respondent_lives`` reads
+the days each balancing authority reported from EIA's reference tables.
 """
 
 from __future__ import annotations
 
 import csv
 import io
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, time, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
 
 HOURLY_SHEET = "Published Hourly Data"
 DAILY_SHEET = "Published Daily Data"
 SIX_MONTH_FAMILIES = ("BALANCE", "INTERCHANGE", "SUBREGION")
+# The zones the daily sheet's "Time zone" names (Arizona keeps standard time all year).
+TIME_ZONES = {"Eastern": "America/New_York", "Central": "America/Chicago", "Mountain": "America/Denver",
+              "Pacific": "America/Los_Angeles", "Arizona": "America/Phoenix"}
 # The first columns each six-month family starts with; a file that does not is not read.
 SIX_MONTH_HEADERS = {
     "BALANCE": ("Balancing Authority", "Data Date", "Hour Number", "Local Time at End of Hour",
@@ -40,7 +45,7 @@ SIX_MONTH_HEADERS = {
 class HourlyRow:
     respondent: str              # a balancing authority (CISO), a region (CAL) or US48
     utc_end: datetime            # the end of the hour, UTC
-    local_date: date             # the respondent's local day the hour belongs to
+    local_date: date             # the file's local date (a fixed UTC-5 for MISO, LGEE: see day_hours)
     demand: float | None         # MW (an hour's average, so also MWh), as published
     imputed: float | None        # EIA's imputed demand, when it replaced a missing or bad value
     adjusted: float | None       # EIA's adjusted demand
@@ -50,7 +55,7 @@ class HourlyRow:
 class DailyRow:
     respondent: str
     local_date: date
-    time_zone: str | None
+    time_zone: str               # EIA's name, a key of TIME_ZONES
     demand: float | None         # MWh, EIA's daily total
     demand_forecast: float | None
 
@@ -113,16 +118,53 @@ def daily_rows(book: Any) -> list[DailyRow]:
     rows = _rows(book, DAILY_SHEET)
     header = next(rows)
     first = str(header[0]).strip()
-    index = _columns(header, (first, "Local date", "Demand"))
+    index = _columns(header, (first, "Local date", "Time zone", "Demand"))
     out = []
     for row in rows:
         if not row or row[0] in (None, "") or row[index["Local date"]] is None:
             continue
-        zone = row[index["Time zone"]] if "Time zone" in index else None
-        out.append(DailyRow(str(row[0]).strip(), _day(row[index["Local date"]]),
-                            str(zone).strip() if zone else None, _number(row[index["Demand"]]),
+        zone = str(row[index["Time zone"]]).strip()
+        if zone not in TIME_ZONES:
+            raise ValueError(f"unknown time zone {zone!r}")
+        out.append(DailyRow(str(row[0]).strip(), _day(row[index["Local date"]]), zone,
+                            _number(row[index["Demand"]]),
                             _number(row[index["Demand forecast"]]) if "Demand forecast" in index else None))
     return out
+
+
+def day_hours(day: DailyRow, by_end: Mapping[datetime, HourlyRow]) -> list[HourlyRow]:
+    """The hours EIA's daily total of ``day`` sums, from hours keyed by their UTC end: those of the
+    local day in prevailing time of the zone the daily sheet names (23 or 25 on clock-change days).
+    Not the hourly sheet's ``Local date``: MISO and LGEE date their hours on a fixed UTC-5 all
+    year, yet their daily totals cover the New York day, like every other Eastern respondent's
+    (checked on every day 2017-01..2026-08 of eight workbooks)."""
+    zone = ZoneInfo(TIME_ZONES[day.time_zone])
+    start = datetime.combine(day.local_date, time(0), zone).astimezone(UTC)
+    end = datetime.combine(day.local_date + timedelta(1), time(0), zone).astimezone(UTC)
+    ends = (start + timedelta(hours=n) for n in range(1, (end - start) // timedelta(hours=1) + 1))
+    return [by_end[stamp] for stamp in ends if stamp in by_end]
+
+
+def respondent_lives(book: Any) -> dict[str, tuple[date, date]]:
+    """The first and last day of each respondent, keyed by its workbook name, from EIA's reference
+    tables (an openpyxl workbook): a balancing authority from its activation date through the day
+    before its retirement date (the first day it no longer reports, as its daily sheet shows),
+    unbounded when a date is blank; a region (``Region_<code>``) unbounded."""
+    rows = _rows(book, "BAs")
+    index = _columns(next(rows), ("BA Code", "Activation Date", "Retirement Date"))
+    lives = {}
+    for row in rows:
+        if not row or not row[index["BA Code"]]:
+            continue
+        active, retired = row[index["Activation Date"]], row[index["Retirement Date"]]
+        lives[str(row[index["BA Code"]]).strip()] = (
+            _day(active) if active else date.min, _day(retired) - timedelta(1) if retired else date.max)
+    rows = _rows(book, "Regions")
+    index = _columns(next(rows), ("Region/Country Code",))
+    for row in rows:
+        if row and row[index["Region/Country Code"]]:
+            lives[f"Region_{str(row[index['Region/Country Code']]).strip()}"] = (date.min, date.max)
+    return lives
 
 
 def _utc(text: str) -> datetime:
@@ -153,7 +195,3 @@ def balance_rows(text: str) -> Iterator[HourlyRow]:
                         _day(row[index["Data Date"]]), _number(row[index["Demand (MW)"]]),
                         _number(row[index["Demand (MW) (Imputed)"]]),
                         _number(row[index["Demand (MW) (Adjusted)"]]))
-
-
-def six_month_file(family: str, year: int, first_half: bool) -> str:
-    return f"EIA930_{family}_{year}_{'Jan_Jun' if first_half else 'Jul_Dec'}.csv"
