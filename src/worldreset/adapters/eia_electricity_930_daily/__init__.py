@@ -27,7 +27,8 @@ SPEC = SourceSpec(
             "respondent": field("string", "Balancing authority (CISO), region (CAL) or US48", fmt="upper"),
             "local_date": field("string", "The respondent's local day, YYYY-MM-DD", fmt="date"),
         },
-        "time_semantics": "Each local day is visible the next day at 10:00 New York; values are "
+        "time_semantics": "Each local day is visible the next day at 10:00 New York (two days "
+                          "later through 2018-02-04 for ten authorities EIA withheld); values are "
                           "today's revised ones, not the first print.",
         "versions": None, "form": "table",
         "table": {"columns": [("date", "local_date"), ("respondent", "respondent"),

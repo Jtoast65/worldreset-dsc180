@@ -34,7 +34,7 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `eia-crude-prices` | 648 KB | 9 | 0 | 2024-03-28T03:59:59.999999Z .. 2024-04-11T03:59:59.999999Z | each day's WTI price opens with the first weekly report two or more days later; Good Friday 2024 has no price and no Record |
 | `eia-wpsr` | 205 KB | 164 | 0 | 2025-12-29T22:00:00Z .. 2025-12-31T15:30:00Z | a Monday 17:00 exception and a Wednesday 10:30 issue; week 12-19's first print and its revision; a CSV with two blocks |
 | `eia-steo` | 1.2 MB | 1,934 | 1: `original_before_repost_not_captured` | 2025-01-16T04:59:59.999999Z (all) | a reposted issue opening at the end of its correction notice's day; history and forecast in one issue |
-| `eia-electricity-930-daily` | 178 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT |
+| `eia-electricity-930-daily` | 343 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT; AVA's life read from EIA's reference tables; the About page the gate cites |
 | `eia-electricity-epm` | 222 KB | 1,788 | 1: `release_day_unknown` | 2026-10-01T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | an issue dated by the EPM page and one opened by the development fallback; July 2026's first print and revision; a listing table |
 | total | 5.6 MB (2.7 MB gzipped) | 4,780 | 17 | | |
 
@@ -105,10 +105,13 @@ sections give the exact requests.
   STEO page (`steo-outlook.html`) for the release dates, captured 2026-10-29; table 2 is read.
 - `eia-electricity-930-daily`: filtered copies of the Grid Monitor workbooks `Region_US48.xlsx` and
   `AVA.xlsx` (37 MB and 67 MB whole), keeping only the `Published Hourly Data` and `Published Daily
-  Data` sheets and the rows of local dates 2025-03-07 to 2025-03-11, and of the three six-month
-  files of 2025 Jan-Jun (BALANCE, INTERCHANGE, SUBREGION), keeping the header and AVA's rows of
-  those dates. Each sidecar's `url` is the file URL plus `#filtered=<the cut>`; captured
-  2026-10-29T00:24Z by `acquire.py` with `"filter": true`. Every kept row is unchanged.
+  Data` sheets, the daily rows of local dates 2025-03-07 to 2025-03-11 and the hourly rows of
+  2025-03-06 to 2025-03-12, captured 2026-11-08T01:54Z; of the three six-month files of 2025
+  Jan-Jun (BALANCE, INTERCHANGE, SUBREGION), keeping the header and AVA's rows of those dates,
+  captured 2026-10-29T00:25Z. Each sidecar's `url` is the file URL plus `#filtered=<the cut>`;
+  every kept row is unchanged. Whole: EIA's reference tables (`EIA930_Reference_Tables.xlsx`), its
+  six-month file list (`EIA930_File_List_Meta.csv`), the Grid Monitor's About page and its Wayback
+  copy of 2021-10-20, captured 2026-11-08T01:54-55Z. All by `acquire.py` with `"filter": true`.
 - `eia-electricity-epm`: filtered copies of the September 2026 and October 2026 table ZIPs, keeping
   the members `Table_5_03.xlsx`, `Table_5_06_A.xlsx` and `Table_6_04.xlsx` byte for byte (sidecar
   `url`: the ZIP URL plus `#filtered=members=...`), and today's EPM page, captured 2026-10-29T00:31Z.
