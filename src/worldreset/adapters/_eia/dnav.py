@@ -8,11 +8,13 @@ later row a date and one value per series (an empty cell: no value printed).
 
 from __future__ import annotations
 
+import struct
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
 import xlrd
+from xlrd.compdoc import CompDocError
 
 
 @dataclass(frozen=True)
@@ -46,9 +48,15 @@ def printed(value: float) -> str:
 def read_workbook(path: Path) -> Workbook:
     """The release dates and every series of one data browser workbook.
 
-    Raises ValueError when the layout is not the one above, so a changed layout is a Gap.
+    Raises ValueError when the file is not a readable workbook or the layout is not the one
+    above, so an unreadable copy or a changed layout is a Gap.
     """
-    book = xlrd.open_workbook(str(path), on_demand=True)
+    try:
+        book = xlrd.open_workbook(str(path), on_demand=True)
+    except (xlrd.XLRDError, CompDocError, IndexError, struct.error) as error:
+        # What xlrd raises on a file that is not a whole .xls: an archived copy of zero bytes
+        # (Wayback's 20221101090404 copy of pswrgvwall.xls) or one cut off midway.
+        raise ValueError(f"unreadable workbook: {type(error).__name__}: {error}") from error
     if "Contents" not in book.sheet_names():
         raise ValueError("no Contents sheet")
     contents = book.sheet_by_name("Contents")
@@ -64,6 +72,8 @@ def read_workbook(path: Path) -> Workbook:
             latest[row[1]] = _us_date(row[5])
     if release is None:
         raise ValueError("no Release Date on the Contents sheet")
+    if not latest:
+        raise ValueError("no Latest Data dates on the Contents sheet")
     series: list[Series] = []
     for name in book.sheet_names():
         if not name.startswith("Data "):

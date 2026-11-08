@@ -11,6 +11,7 @@ release days come from the WPSR archive page. A selection:
 
 Values are read from today's workbooks: EIA does not revise them (0 of 9,085 WTI days differ from
 Wayback copies). The CL contracts' first prints are not verified that way: ``first_print_unverified``.
+The prices are not EIA's own: each series carries its data owner's license tag (``LICENSE_TAGS``).
 """
 
 from __future__ import annotations
@@ -20,7 +21,8 @@ from datetime import date, time, timedelta
 from pathlib import Path
 from typing import Any
 
-from worldreset.adapters._eia import LICENSE_TAG, ZONE
+from worldreset.adapters._eia import ZONE
+from worldreset.adapters._eia.calendar import selected_days
 from worldreset.adapters._eia.dnav import read_workbook, unit_of
 from worldreset.adapters._eia.wpsr import regular_release_days
 from worldreset.adapters.run_recorder import RunRecorder
@@ -29,15 +31,19 @@ from worldreset.core.time_rules import at_local, end_of_day
 
 SOURCE_ID = "eia-crude-prices"
 ARCHETYPE = "numeric_releases"
-ADAPTER_VERSION = "eia-crude-prices-v1"      # raise it whenever a parsing or time rule changes
+ADAPTER_VERSION = "eia-crude-prices-v2"      # raise it whenever a parsing or time rule changes
 UNVERIFIED_FIRST_PRINTS = ("RCLC",)          # series whose today's values are not checked against copies
-
-
-def selected_days(selection: dict[str, Any]) -> tuple[date, date]:
-    start, end = date.fromisoformat(selection["start_day"]), date.fromisoformat(selection["end_day"])
-    if end < start:
-        raise ValueError("end_day is before start_day")
-    return start, end
+# EIA republishes other owners' prices, which its public-domain grant does not cover ("information
+# resources contributed or licensed by private individuals, companies, or organizations"): WTI spot
+# is Refinitiv's (an LSEG business), the futures settlements NYMEX's (CME Group). See README.md.
+LSEG_TAG = "lseg-refinitiv-via-eia:third-party-not-public-domain:cite-eia-public-release-needs-lseg"
+CME_TAG = "cme-nymex-via-eia:third-party-not-public-domain:cite-eia-public-release-needs-cme"
+LICENSE_TAGS = {"RWTC": LSEG_TAG, "RCLC1": CME_TAG, "RCLC2": CME_TAG, "RCLC3": CME_TAG, "RCLC4": CME_TAG}
+# Prices EIA printed and later took out of its files: its release of 2019-11-14 carried Veterans
+# Day 2019 (Wayback copies RWTCd.xls 20191118214946: 56.61, RCLC1d.xls 20191118215010: 56.86);
+# by 2020 the day is gone. A price that was public is not dropped silently: a Gap names it. No
+# copy of RCLC2-4 exists between 2017-06 and 2021-04, so whether they printed it is unknown.
+REMOVED_PRINTS = frozenset({("RWTC", date(2019, 11, 11)), ("RCLC1", date(2019, 11, 11))})
 
 
 def release_day(trade_day: date, releases: list[date]) -> date | None:
@@ -74,6 +80,10 @@ class EiaCrudePricesAdapter:
                 recorder.gap(filename, f"capture_unavailable:{type(error).__name__}")
                 continue
             for series in book.series:
+                printed = dict(series.points)
+                for key, day in sorted(REMOVED_PRINTS):
+                    if key == series.key and self.start <= day <= self.end and printed.get(day) is None:
+                        recorder.gap(f"{key}:{day.isoformat()}", "printed_then_removed")
                 for day, value in series.points:
                     if not self.start <= day <= self.end or value is None:
                         continue
@@ -101,6 +111,6 @@ def price_record(key: str, name: str, day: date, value: str, released: date, cap
         payload={"series": key, "name": name, "trade_date": day.isoformat(), "value": value,
                  "unit": unit_of(name), "release_day": released.isoformat(),
                  "flag": "first_print_unverified" if key.startswith(UNVERIFIED_FIRST_PRINTS) else None},
-        provenance=capture.as_provenance(), license_tag=LICENSE_TAG,
+        provenance=capture.as_provenance(), license_tag=LICENSE_TAGS[key],
         observed_at=at_local(day, time(14, 30), ZONE),
     )

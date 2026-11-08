@@ -30,11 +30,11 @@ SPEC = SourceSpec(
         },
         "time_semantics": "Each week's prices are visible at their release: Monday 17:00 New York "
                           "until March 2025, Tuesday 10:00 from the week of 2025-04-07, a day "
-                          "later after a holiday.",
+                          "later after a holiday, or on the later day archived copies show.",
         "versions": None, "form": "table",
-        "table": {"columns": [("week", "week"), ("series", "series"), ("value", "value"),
-                              ("release_day", "release_day")],
-                  "constants": ["name", "unit"], "order": ["week", "series"]},
+        "table": {"columns": [("week", "week"), ("series", "series"), ("name", "name"),
+                              ("value", "value"), ("release_day", "release_day"), ("flag", "flag")],
+                  "constants": ["unit"], "order": ["week", "series"]},
     },
     title=title,
     shape=PayloadShape("values", url_fields=("provenance.url",)),
