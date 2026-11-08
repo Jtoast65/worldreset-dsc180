@@ -4,10 +4,10 @@
     "2025_12_31"
   ],
   "tables": [
-    1,
-    4
+    "1",
+    "4"
   ],
   "schedules": [
-    "schedule/live-20261029/schedule.php"
+    "schedule/live-20261108/schedule.php"
   ]
 }

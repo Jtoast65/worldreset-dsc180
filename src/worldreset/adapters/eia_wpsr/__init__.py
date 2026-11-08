@@ -7,7 +7,8 @@ from worldreset.core.models import Record
 
 
 def title(record: Record) -> str | None:
-    """"WPSR table 1, Crude Oil, issue 2025-12-31 (week ending 2025-12-26)"."""
+    """"WPSR table 4, Commercial (Excluding SPR) | Cushing, issue 2025-12-31 (week ending
+    2025-12-26)"; None for a sparse payload, which every Source's title must allow."""
     p = record.payload
     if not p.get("table") or not p.get("line") or not p.get("issue_date"):
         return None
@@ -21,13 +22,16 @@ SPEC = SourceSpec(
     catalog={
         "name": "EIA Weekly Petroleum Status Report tables",
         "topics": ["crude oil", "petroleum", "inventories", "stocks", "refining", "energy", "eia"],
-        "purpose": "Every row of the 14 tables of each weekly issue (U.S. petroleum balance, "
+        "purpose": "Every row of the tables of each weekly issue (U.S. petroleum balance, "
                    "stocks, production, imports, refinery inputs, prices) as printed, with its "
                    "current-week, prior-week and year-ago columns.",
         "fields": {
-            "table": field("integer", "WPSR table number, 1-14 (1: U.S. petroleum balance sheet, "
-                                      "4: stocks of crude oil and products)"),
-            "line": field("string", "Row label as printed, e.g. 'Crude Oil' or "
+            "table": field("string", "WPSR table as the issue numbers it: '1' to '9', '5A', '11' to "
+                                     "'14' (1: U.S. petroleum balance sheet, 4: stocks of crude oil "
+                                     "and products, 5A: gasoline stocks by sub-PADD; 10 is "
+                                     "discontinued)"),
+            "line": field("string", "Row label under the rows it breaks down, e.g. 'Crude Oil', "
+                                    "'Distillate Fuel Oil | East Coast (PADD 1)' or "
                                     "'Crude Oil Production | Domestic Production'", match="contains"),
             "issue_date": field("string", "Release day of the issue YYYY-MM-DD", fmt="date"),
             "week_ending": field("string", "The issue's current week (its Friday) YYYY-MM-DD", fmt="date"),

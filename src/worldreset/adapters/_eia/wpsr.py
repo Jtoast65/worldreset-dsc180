@@ -4,7 +4,9 @@ The archive page (``petroleum/supply/weekly/archive/``) links every issue as
 ``archive/<YYYY>/<folder>/wpsr_<folder>.php`` (``.html`` before 2012). A regular issue's folder is
 its release day, ``YYYY_MM_DD``; a folder ending ``_data`` (``2022_06_17_data``,
 ``2023_11_03_data``) is an issue released off schedule, named by its week ending, whose own page
-says when it came out ("Release Date: November 15, 2023").
+says when it came out ("Release Date: November 15, 2023"). A regular issue's page is no evidence
+of its release day: the page of ``2026_06_24`` says "Release Date: June 14, 2026" (a Sunday before
+the week it covers ended) and that of ``2017_02_23`` says March 1, 2017.
 
 The release schedule page (``schedule.php``) states the standard time, 10:30 a.m. Eastern on
 Wednesday, "with the following exceptions": a table of alternate release dates and times.
@@ -34,6 +36,11 @@ def _long_date(text: str) -> date:
     return datetime.strptime(text.replace(".", ""), "%B %d, %Y").date()   # noqa: DTZ007 (a day)
 
 
+def issue_url(folder: str) -> str:
+    """The issue's archive folder; its page and ``csv/table<N>.csv`` files sit under it."""
+    return f"{ARCHIVE_URL}{folder[:4]}/{folder}/"
+
+
 def folder_day(folder: str) -> date:
     """The day a folder is named after: the release day of a regular issue, the week ending of
     an ``_data`` issue."""
@@ -59,7 +66,8 @@ def regular_release_days(archive_html: str) -> list[date]:
 
 
 def stated_release_day(issue_page_html: str) -> date | None:
-    """The "Release Date: <Month D, YYYY>" an issue's own page states, or None."""
+    """The "Release Date: <Month D, YYYY>" an issue's own page states, or None (read only for an
+    off-schedule issue: see the module docstring)."""
     match = re.search(r"Release Date:\s*" + _MONTH_DAY_YEAR.pattern, text_of(issue_page_html))
     return _long_date(" ".join((match.group(1), match.group(2) + ",", match.group(3)))) if match else None
 
