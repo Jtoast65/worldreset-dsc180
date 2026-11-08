@@ -35,8 +35,8 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `eia-wpsr` | 69 KB | 164 | 0 | 2025-12-29T22:00:00Z .. 2025-12-31T15:30:00Z | a Monday 17:00 exception and a Wednesday 10:30 issue; week 12-19 in both issues (837.8 in the one-decimal table 1 of 12-29, 837.793 in the next issue's prior-week column: precision, not a revision); a CSV with two blocks; region rows under the row they break down (table 4's PADDs and Cushing under `Commercial (Excluding SPR)`) |
 | `eia-steo` | 1.3 MB | 1,934 | 0 | 2025-01-14T17:15:00Z (all) | an issue opening at 12:15 New York on the release day a Wayback copy of EIA's page states; a correction notice that did not replace the workbook; history and forecast in one issue |
 | `eia-electricity-930-daily` | 343 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT; AVA's life read from EIA's reference tables; the About page the gate cites |
-| `eia-electricity-epm` | 222 KB | 1,788 | 1: `release_day_unknown` | 2026-10-01T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | an issue dated by the EPM page and one opened by the development fallback; July 2026's first print and revision; a listing table |
-| total | 5.6 MB (2.7 MB gzipped) | 4,780 | 17 | | |
+| `eia-electricity-epm` | 612 KB | 3,917 | 0 | 2026-09-25T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | two issues dated by Wayback copies of the EPM page; July 2026's first print and revision; year-to-date rows and 6.1's windows named by month; a planned retirement that moves and 13 that leave (tombstones) |
+| total | 5.9 MB (3.1 MB gzipped) | 6,918 | 14 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -116,10 +116,10 @@ sections give the exact requests.
   six-month file list (`EIA930_File_List_Meta.csv`), the Grid Monitor's About page and its Wayback
   copy of 2021-10-20, captured 2026-11-08T01:54-55Z. All by `acquire.py` with `"filter": true`.
 - `eia-electricity-epm`: filtered copies of the September 2026 and October 2026 table ZIPs, keeping
-  the members `Table_5_03.xlsx`, `Table_5_06_A.xlsx` and `Table_6_04.xlsx` byte for byte (sidecar
-  `url`: the ZIP URL plus `#filtered=members=...`), and today's EPM page, captured 2026-10-29T00:31Z.
-  The selection sets the development fallback (`release_day_fallback`) so the undated September
-  issue opens at the end of September; the backfill never sets it.
+  the members `Table_5_03.xlsx`, `Table_5_06_A.xlsx`, `Table_6_01.xlsx` and `Table_6_06.xlsx` byte
+  for byte with their dates (sidecar `url`: the ZIP URL plus `#filtered=members=...`), today's EPM
+  page and the Wayback copies of it of 2026-09-30 and 2026-10-30 that date the two issues,
+  captured 2026-11-08T02:02Z by `acquire.py`.
 
 ## Licenses and attribution
 

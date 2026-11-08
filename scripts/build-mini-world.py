@@ -107,11 +107,12 @@ EXAMPLES = (
     # A local day of grid demand opens the next day at 10:00 New York (EDT from 2025-03-09).
     Example("eia-electricity-930-daily", "EIA-930 AVA daily demand 2025-03-09", _at("2025-03-10T14:01:00Z"),
             "eia-electricity-930-daily:AVA:2025-03-09", _at("2025-03-10T14:00:00Z")),
-    # The October 2026 EPM issue, dated by the page, opens at the end of 2026-10-23 New York.
-    Example("eia-electricity-epm", "EPM Table 5.6.A California Residential August 2026",
-            _at("2026-10-24T04:01:00Z"),
-            "eia-electricity-epm:5.6.A:California:Residential / August 2026:2026-10",
-            _at("2026-10-24T03:59:59.999999Z")),
+    # The September 2026 EPM issue, dated by a Wayback copy of the EPM page, opens at the end of
+    # 2026-09-24 New York.
+    Example("eia-electricity-epm", "EPM Table 5.6.A California Residential July 2026",
+            _at("2026-09-25T04:01:00Z"),
+            "eia-electricity-epm:5.6.A:California:Residential / July 2026:2026-09",
+            _at("2026-09-25T03:59:59.999999Z")),
 )
 
 

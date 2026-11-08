@@ -3,8 +3,9 @@
     "september2026",
     "october2026"
   ],
-  "release_day_fallback": "end_of_issue_month",
   "pages": [
-    "page/live-20261029/monthly.html"
+    "page/live-20261108/monthly.html",
+    "wayback/20260930000340/monthly.html",
+    "wayback/20261030071506/monthly.html"
   ]
 }

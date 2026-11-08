@@ -24,16 +24,20 @@ SPEC = SourceSpec(
                    "power plants", "eia"],
         "purpose": "Each monthly Electric Power Monthly issue's tables as printed: retail prices "
                    "(5.3, 5.6.A/B), sales (5.4.A/B) by state and sector, net generation by source "
-                   "(1.1), and capacity, additions and retirements of generating units (6.x).",
+                   "(1.1), and capacity, additions and retirements of generating units (6.x). "
+                   "A search shows each value as of the latest issue visible; planned units an "
+                   "issue no longer lists are gone from that issue on.",
         "fields": {
             "table": field("string", "EPM table, e.g. 5.6.A (average retail price by state)"),
             "row": field("string", "Row label, e.g. 'California' or 'Year 2026 | July'", match="contains"),
             "column": field("string", "Column label, e.g. 'Residential / July 2026'", match="contains"),
-            "observed_month": field("string", "Month the value is for, YYYY-MM, when one month", fmt="month"),
-            "issue_month": field("string", "Month the issue was released, YYYY-MM", fmt="month"),
+            "observed_month": field("string", "Month the value is for, YYYY-MM; for a year-to-date or "
+                                    "rolling window, its last month", fmt="month"),
+            "issue_month": field("string", "Month of the issue (its archive name), YYYY-MM", fmt="month"),
         },
         "time_semantics": "Each issue is visible at the end of its release day in New York, the "
-                          "day the EPM page states for it.",
+                          "day the EPM page states for it; a table EIA rewrote later opens at the end "
+                          "of the day it was rewritten.",
         "versions": "replace", "version_fields": ["issue_month"], "form": "table",
         "table": {"columns": [("row", "row"), ("column", "column"), ("value", "value"),
                               ("month", "observed_month"), ("issue", "issue_month")],
