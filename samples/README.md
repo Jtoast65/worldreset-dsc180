@@ -31,7 +31,7 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `treasury-rates` | 18 KB | 254 | 0 | 2018-10-01T22:00:00Z .. 2018-10-31T22:00:00Z | par yields open at 18:00 New York; the `2 Mo` tenor gives Records only from its first day, 2018-10-16 |
 | `ecb-fx` | 642 KB | 224 | 0 | 2022-02-24T15:00:00Z .. 2022-03-04T15:00:00Z | reference rates open at 16:00 Frankfurt; RUB, last quoted 2022-03-01, then a `missing` Record per day |
 | `eia-gasoline` | 128 KB | 12 | 0 | 2025-03-17T21:00:00Z .. 2025-06-03T14:00:00Z | the switch from Monday 17:00 to Tuesday 10:00 (week of 2025-04-07) and a holiday week |
-| `eia-crude-prices` | 648 KB | 9 | 0 | 2024-03-28T03:59:59.999999Z .. 2024-04-11T03:59:59.999999Z | each day's WTI price opens with the first weekly report two or more days later; Good Friday 2024 has no price and no Record |
+| `eia-crude-prices` | 1.1 MB | 18 | 0 | 2024-03-28T03:59:59.999999Z .. 2024-04-11T03:59:59.999999Z | each day's WTI spot and CL1 price opens with the first weekly report two or more days later; Good Friday 2024 has no price and no Record; CL's last days at EIA |
 | `eia-wpsr` | 205 KB | 164 | 0 | 2025-12-29T22:00:00Z .. 2025-12-31T15:30:00Z | a Monday 17:00 exception and a Wednesday 10:30 issue; week 12-19's first print and its revision; a CSV with two blocks |
 | `eia-steo` | 1.2 MB | 1,934 | 1: `original_before_repost_not_captured` | 2025-01-16T04:59:59.999999Z (all) | a reposted issue opening at the end of its correction notice's day; history and forecast in one issue |
 | `eia-electricity-930-daily` | 178 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT |
@@ -97,8 +97,8 @@ sections give the exact requests.
 - `eia-gasoline`: `EMM_EPMR_PTE_NUS_DPGw.xls`, the U.S. regular gasoline series workbook of EIA's
   data browser, captured 2026-10-29T00:07Z; weeks 2025-03-17 to 2025-06-02.
 - `eia-crude-prices`: `RWTCd.xls` (daily WTI Cushing spot price) and the WPSR archive page
-  (`wpsr-archive.html`) for the report days, captured 2026-10-29T00:09Z; days 2024-03-25 to
-  2024-04-05.
+  (`wpsr-archive.html`) for the report days, captured 2026-10-29T00:09Z, and `RCLC1d.xls` (NYMEX
+  crude futures contract 1), captured 2026-11-08T01:48Z; days 2024-03-25 to 2024-04-05.
 - `eia-wpsr`: tables 1 and 4 and the issue pages of the 2025-12-29 and 2025-12-31 issues, and the
   live release schedule page, captured 2026-10-29.
 - `eia-steo`: `jan25_base.xlsx` (the January 2025 Short-Term Energy Outlook, today's repost) and the

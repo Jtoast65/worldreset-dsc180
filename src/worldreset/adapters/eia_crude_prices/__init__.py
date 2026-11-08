@@ -7,11 +7,11 @@ from worldreset.core.models import Record
 
 
 def title(record: Record) -> str | None:
-    """"RWTC (Cushing, OK WTI Spot Price FOB ...) 2024-04-01"; None without series or day."""
+    """"RWTC (Cushing, OK WTI Spot Price FOB ...) 2024-04-01"; None without series, name or day."""
     p = record.payload
-    if not p.get("series") or not p.get("trade_date"):
+    if not p.get("series") or not p.get("name") or not p.get("trade_date"):
         return None
-    return f"{p['series']} ({p.get('name') or 'EIA daily price'}) {p['trade_date']}"
+    return f"{p['series']} ({p['name']}) {p['trade_date']}"
 
 
 SPEC = SourceSpec(

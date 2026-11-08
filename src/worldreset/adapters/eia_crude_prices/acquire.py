@@ -6,18 +6,19 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+from worldreset.adapters._eia.calendar import selected_days
 from worldreset.adapters._eia.wpsr import ARCHIVE_URL
 from worldreset.adapters.capture import capture_url, write_selection
-from worldreset.adapters.eia_crude_prices.adapter import selected_days
 
 WORKBOOK_URL = "https://www.eia.gov/dnav/pet/hist_xls/{name}"
 # The full backfill reads all five workbooks.
 ALL_FILES = ["RWTCd.xls", "RCLC1d.xls", "RCLC2d.xls", "RCLC3d.xls", "RCLC4d.xls"]
 
-# The sample in samples/eia-crude-prices/: WTI spot (RWTCd.xls, 471 KB) for 2024-03-25..2024-04-05,
-# which crosses the Good Friday of 2024 (no price) and two WPSR releases, and the WPSR archive
-# page (176 KB) for the release days. The CL contracts are covered by the test's synthetic files.
-SAMPLE: dict[str, Any] = {"files": ["RWTCd.xls"], "archive": "wpsr-archive.html",
+# The sample in samples/eia-crude-prices/: WTI spot (RWTCd.xls, 471 KB) and the first CL contract
+# (RCLC1d.xls, 495 KB, whose last day at EIA is 2024-04-05) for 2024-03-25..2024-04-05, which
+# crosses the Good Friday of 2024 (no price) and two WPSR releases, and the WPSR archive page
+# (176 KB) for the release days.
+SAMPLE: dict[str, Any] = {"files": ["RWTCd.xls", "RCLC1d.xls"], "archive": "wpsr-archive.html",
                           "start_day": "2024-03-25", "end_day": "2024-04-05"}
 
 
