@@ -35,7 +35,7 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `eia-wpsr` | 205 KB | 164 | 0 | 2025-12-29T22:00:00Z .. 2025-12-31T15:30:00Z | a Monday 17:00 exception and a Wednesday 10:30 issue; week 12-19's first print and its revision; a CSV with two blocks |
 | `eia-steo` | 1.2 MB | 1,934 | 1: `original_before_repost_not_captured` | 2025-01-16T04:59:59.999999Z (all) | a reposted issue opening at the end of its correction notice's day; history and forecast in one issue |
 | `eia-electricity-930-daily` | 178 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT |
-| `eia-electricity-epm` | 222 KB | 1,788 | 1: `release_day_unknown` | 2026-10-01T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | an issue dated by the EPM page and one opened by the development fallback; July 2026's first print and revision; a listing table |
+| `eia-electricity-epm` | 612 KB | 3,917 | 0 | 2026-09-25T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | two issues dated by Wayback copies of the EPM page; July 2026's first print and revision; year-to-date rows and 6.1's windows named by month; a planned retirement that moves and 13 that leave (tombstones) |
 | total | 5.6 MB (2.7 MB gzipped) | 4,780 | 17 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
@@ -110,10 +110,10 @@ sections give the exact requests.
   those dates. Each sidecar's `url` is the file URL plus `#filtered=<the cut>`; captured
   2026-10-29T00:24Z by `acquire.py` with `"filter": true`. Every kept row is unchanged.
 - `eia-electricity-epm`: filtered copies of the September 2026 and October 2026 table ZIPs, keeping
-  the members `Table_5_03.xlsx`, `Table_5_06_A.xlsx` and `Table_6_04.xlsx` byte for byte (sidecar
-  `url`: the ZIP URL plus `#filtered=members=...`), and today's EPM page, captured 2026-10-29T00:31Z.
-  The selection sets the development fallback (`release_day_fallback`) so the undated September
-  issue opens at the end of September; the backfill never sets it.
+  the members `Table_5_03.xlsx`, `Table_5_06_A.xlsx`, `Table_6_01.xlsx` and `Table_6_06.xlsx` byte
+  for byte with their dates (sidecar `url`: the ZIP URL plus `#filtered=members=...`), today's EPM
+  page and the Wayback copies of it of 2026-09-30 and 2026-10-30 that date the two issues,
+  captured 2026-11-08T02:02Z by `acquire.py`.
 
 ## Licenses and attribution
 
