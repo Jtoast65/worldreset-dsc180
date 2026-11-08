@@ -56,16 +56,20 @@ ABOUT_COPY = "20211020025902"
 # EIA's EIA-930 user guide of 2016-07-14, which the Archive served unchanged from 2016-12-25 to
 # 2017-06-10: "Data Temporarily Withheld: ... ten BAs for which data is withheld for two days.
 # Data for the following BAs for two days ago (1 am to midnight local time) become available after
-# 8:30 am eastern time today". Regions and US48 included them on time. The guide that replaced it,
-# dated 2018-02-05, has no such section, so the rule holds through the day before.
+# 8:30 am eastern time today". Regions and US48 included them on time. The guide that replaced it
+# (its only copy is Wayback 20190102045237; it prints "January 11, 2018", its PDF was created
+# 2018-02-05) has no such section, so the rule holds through 2018-02-04: late, never early.
 GUIDE_URL = "http://www.eia.gov/beta/realtime_grid/docs/UserGuideAndKnownIssues.pdf"
 GUIDE_COPY = "20161225045028"
+NEW_GUIDE_URL = "https://www.eia.gov/realtime_grid/docs/userguide-knownissues.pdf"
+NEW_GUIDE_COPY = "20190102045237"
 WITHHELD = frozenset({"AEC", "DOPD", "GVL", "HST", "NSB", "PGE", "SCL", "TAL", "TIDC", "TPWR"})
 WITHHELD_THROUGH = date(2018, 2, 4)
 REFERENCE_FILE = "reference/EIA930_Reference_Tables.xlsx"
 ABOUT_FILE = "evidence/about.html"
 ABOUT_COPY_FILE = f"wayback/{ABOUT_COPY}/about.html"
 GUIDE_FILE = f"wayback/{GUIDE_COPY}/UserGuideAndKnownIssues.pdf"
+NEW_GUIDE_FILE = f"wayback/{NEW_GUIDE_COPY}/userguide-knownissues.pdf"
 FLAG = "revised_not_first_print"
 
 
@@ -83,10 +87,11 @@ def release_day(respondent: str, day: date) -> date:
 
 
 def evidence_files(respondents: list[str], start: date) -> list[str]:
-    """The captures the time rules rest on: the About page and its 2021 copy, and the 2016 user
-    guide when a withheld balancing authority's days through 2018-02-04 are selected."""
+    """The captures the time rules rest on: the About page and its 2021 copy, and, when a withheld
+    balancing authority's days through 2018-02-04 are selected, the 2016 user guide (the rule) and
+    the guide that replaced it (its end)."""
     guide = start <= WITHHELD_THROUGH and not WITHHELD.isdisjoint(respondents)
-    return [ABOUT_FILE, ABOUT_COPY_FILE, *([GUIDE_FILE] if guide else [])]
+    return [ABOUT_FILE, ABOUT_COPY_FILE, *([GUIDE_FILE, NEW_GUIDE_FILE] if guide else [])]
 
 
 def selected_days(selection: dict[str, Any]) -> tuple[date, date]:

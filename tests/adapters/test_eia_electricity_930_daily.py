@@ -31,6 +31,9 @@ from worldreset.adapters.eia_electricity_930_daily.adapter import (
     GUIDE_COPY,
     GUIDE_FILE,
     GUIDE_URL,
+    NEW_GUIDE_COPY,
+    NEW_GUIDE_FILE,
+    NEW_GUIDE_URL,
     REFERENCE_FILE,
     EiaElectricity930DailyAdapter,
 )
@@ -94,6 +97,8 @@ EIA-930 OC,EIA930_INTERCHANGE_2018_Jul_Dec.csv,EIA930_INTERCHANGE_2018_Jul_Dec.c
 EIA-930 OC,EIA930_SUBREGION_2018_Jul_Dec.csv,EIA930_SUBREGION_2018_Jul_Dec.csv,SUBREGION,2018,2,Jul_Dec,11/06/2026 10:42:19.000000,11/06/2026 10:42:19.000
 EIA-930 OC,EIA930_BALANCE_2019_Jan_Jun.csv,EIA930_BALANCE_2019_Jan_Jun.csv,BALANCE,2019,1,Jan_Jun,11/06/2026 10:42:25.000000,11/06/2026 10:42:25.000
 """
+# The replacement guide's first lines (Wayback 20190102045237): no "Data Temporarily Withheld".
+NEW_GUIDE = b"U.S. Electric System Operating Data: User Guide and Known Issues, January 11, 2018"
 GUIDE_EVIDENCE = (f"https://web.archive.org/web/{GUIDE_COPY}/{GUIDE_URL}#data_temporarily_withheld;"
                   "gate=two_days_later_10:00_eastern")
 ABOUT_EVIDENCE = f"{ABOUT_URL}#yesterdays_daily_demand_by_10:00_eastern"
@@ -146,6 +151,7 @@ def _write_reference_and_evidence(raw_root: Path, *, guide: bool = False) -> Non
     _capture(raw_root, ABOUT_COPY_FILE, wayback.copy_url(ABOUT_COPY, ABOUT_URL), ABOUT_2021)
     if guide:
         _capture(raw_root, GUIDE_FILE, wayback.copy_url(GUIDE_COPY, GUIDE_URL), GUIDE)
+        _capture(raw_root, NEW_GUIDE_FILE, wayback.copy_url(NEW_GUIDE_COPY, NEW_GUIDE_URL), NEW_GUIDE)
 
 
 def _run(raw_root: Path, selection: dict[str, Any]) -> AdapterRun:
@@ -231,7 +237,7 @@ def test_a_withheld_days_gap_holds_the_frontier_before_its_own_release(tmp_path:
     run = _run(tmp_path, {"respondents": ["AVA", "TPWR"], "start_day": "2017-03-01", "end_day": "2017-03-02"})
     assert [gap.locator for gap in run.gaps] == ["gridmonitor/TPWR.xlsx#TPWR:2017-03-02"]
     assert run.complete_coverage_frontier == datetime(2017, 3, 3, 15, tzinfo=UTC)
-    assert GUIDE_FILE in {capture.locator for capture in run.raw_captures}
+    assert {GUIDE_FILE, NEW_GUIDE_FILE} <= {capture.locator for capture in run.raw_captures}
 
 
 @pytest.mark.parametrize(("name", "zone", "days", "daily", "records", "gaps"), [
@@ -305,9 +311,10 @@ def test_unusable_captures_are_gaps(tmp_path: Path, filename: str, body: bytes |
 
 def test_acquire_refuses_error_pages_and_takes_six_month_files_from_eias_list(
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """eia.gov answers a workbook it does not have (Region_CAN) with HTTP 200 and an HTML page:
-    nothing is captured, and the Adapter records a Gap. The six-month files are those EIA lists
-    (SUBREGION from 2018 Jul_Dec). A filtered copy cut for another window is refused, not reused."""
+    """eia.gov answers a workbook it does not have (Region_CAN, listed in EIA's Regions table) with
+    HTTP 200 and an HTML page: acquire stops rather than capture it or drop the respondent. The
+    six-month files are those EIA lists (SUBREGION from 2018 Jul_Dec). A filtered copy cut for
+    another window is refused, not reused."""
     ava = _workbook("AVA", BA_HOURLY, [], [[date(2018, 6, 30), "Pacific", None, 25263],
                                            [date(2018, 7, 1), "Pacific", None, 25242]])
     six_month = {"BALANCE": BALANCE, "INTERCHANGE": INTERCHANGE, "SUBREGION": SUBREGION}
@@ -327,17 +334,17 @@ def test_acquire_refuses_error_pages_and_takes_six_month_files_from_eias_list(
     client = httpx.Client
     monkeypatch.setattr(httpx, "Client", lambda **options: client(transport=httpx.MockTransport(eia), **options))
     monkeypatch.setattr(wayback, "PAUSE_SECONDS", 0.0)
-    selection = {"respondents": ["AVA", "Region_CAN"], "start_day": "2018-06-30", "end_day": "2018-07-01",
-                 "filter": True}
+    selection = {"respondents": ["AVA"], "start_day": "2018-06-30", "end_day": "2018-07-01", "filter": True}
+    with pytest.raises(ValueError, match="Region_CAN.xlsx with an HTML page"):
+        acquire(tmp_path / "can", {**selection, "respondents": ["AVA", "Region_CAN"]})
     chosen = acquire(tmp_path, selection)
     assert chosen["six_month"] == [f"sixmonth/EIA930_{name}.csv" for name in (
         "BALANCE_2018_Jan_Jun", "INTERCHANGE_2018_Jan_Jun", "BALANCE_2018_Jul_Dec", "INTERCHANGE_2018_Jul_Dec",
         "SUBREGION_2018_Jul_Dec")]
-    assert not (tmp_path / "gridmonitor/Region_CAN.xlsx").exists()
+    assert not (tmp_path / "can/gridmonitor/Region_CAN.xlsx").exists()
     run = _run(tmp_path, chosen)
     assert [record.logical_key for record in run.records] == ["AVA:2018-06-30", "AVA:2018-07-01"]
-    assert [(gap.locator, gap.reason) for gap in run.gaps] == [
-        ("gridmonitor/Region_CAN.xlsx", "capture_unavailable:FileNotFoundError")]
+    assert not run.gaps
     with pytest.raises(FileExistsError, match="local_dates=2018-06-30..2018-07-01"):
         acquire(tmp_path, {**selection, "end_day": "2018-07-02"})
 

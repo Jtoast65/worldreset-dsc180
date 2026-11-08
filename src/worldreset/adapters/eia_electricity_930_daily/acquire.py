@@ -40,6 +40,9 @@ from worldreset.adapters.eia_electricity_930_daily.adapter import (
     GUIDE_COPY,
     GUIDE_FILE,
     GUIDE_URL,
+    NEW_GUIDE_COPY,
+    NEW_GUIDE_FILE,
+    NEW_GUIDE_URL,
     REFERENCE_FILE,
     evidence_files,
     selected_days,
@@ -93,7 +96,9 @@ def _capture(raw_root: Path, filename: str, url: str, cut: str | None = None,
              reduce: Callable[[bytes], bytes] | None = None) -> None:
     """Capture one data file whole or, with ``cut``, as the filtered copy ``reduce`` makes. A
     capture already retained is reused only when it was made from the same URL with the same cut;
-    a copy cut for another window is an error, never a silent reuse."""
+    a copy cut for another window is an error, never a silent reuse. Every file asked for is one
+    EIA lists (its reference tables, its six-month file list), so eia.gov's HTML answer for a file
+    it does not have (HTTP 200) is an error, never a capture or a quiet missing respondent."""
     filtered = None if cut is None else f"{url}#filtered={cut}"
     if (raw_root / filename).exists():
         prior = load_capture(raw_root, filename)
@@ -102,7 +107,7 @@ def _capture(raw_root: Path, filename: str, url: str, cut: str | None = None,
         return
     body, content_type, final_url, captured_at = _download(url)
     if content_type.startswith("text/html"):
-        return          # eia.gov's page for a file it does not have: nothing to capture
+        raise ValueError(f"eia.gov answered {url} with an HTML page, not the file")
     record_capture(raw_root, filename, url, reduce(body) if reduce else body, captured_at=captured_at,
                    content_type=content_type, final_url=filtered or final_url)
 
@@ -173,6 +178,8 @@ def acquire(raw_root: Path, selection: Mapping[str, Any], *,
     _wayback(raw_root, ABOUT_URL, ABOUT_COPY, "about.html")
     if GUIDE_FILE in evidence:
         _wayback(raw_root, GUIDE_URL, GUIDE_COPY, "UserGuideAndKnownIssues.pdf")
+    if NEW_GUIDE_FILE in evidence:
+        _wayback(raw_root, NEW_GUIDE_URL, NEW_GUIDE_COPY, "userguide-knownissues.pdf")
     span = f"{start.isoformat()}..{end.isoformat()}"
     hourly_span = f"{(start - timedelta(1)).isoformat()}..{(end + timedelta(1)).isoformat()}"
     for name in chosen["respondents"]:
