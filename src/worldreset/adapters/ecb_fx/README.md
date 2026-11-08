@@ -5,7 +5,7 @@ The European Central Bank's euro foreign exchange reference rates: one rate per 
 ## Records
 
 - `payload_kind` is `reference_rate`. The payload holds `currency` (ISO 4217, e.g. `USD`), `rate_date` (`YYYY-MM-DD`), `value` (the printed decimal string, e.g. `"1.1162"`; null for `N/A`), `unit` (`<currency> per EUR`), `kind` (`value`, or `missing` for `N/A`), `flag` (`not_published` for a missing value, else null) and `label` (`ECB euro reference rate (not a market close)`): a reference rate, never to be read as a market close.
-- `N/A` is a Record of kind `missing`, never 0 and never the last rate, but only for a currency the ECB quoted at some time inside the replay window 2017-01-01..2026-08-31 (`WINDOW` in `adapter.py`; judged on the window, not on the selection, so every run treats a currency alike). In the window that gives missing values for ISK (2017-01-02..2018-01-31), RUB (from 2022-03-02, after the suspension; the last rate is 2022-03-01), HRK (from 2023-01-02, after Croatia joined the euro) and BGN (from 2026-01-02, after Bulgaria joined). A currency `N/A` throughout the window gives no Records (CYP, EEK, LTL, LVL, MTL, ROL, SIT, SKK, TRL), listed in `extras.currencies_never_quoted_in_window`.
+- A currency opens on its first rate inside the replay window 2017-01-01..2026-08-31 (`WINDOW` in `adapter.py`; judged on the window, not on the selection, so every run treats a currency alike). From then on `N/A` is a Record of kind `missing`, never 0 and never the last rate: RUB from 2022-03-02 (after the suspension; the last rate is 2022-03-01), HRK from 2023-01-02 (Croatia joined the euro) and BGN from 2026-01-02 (Bulgaria joined). Days before a currency's first rate give no Records: ISK, `N/A` until the ECB quoted it again on 2018-02-01, opens that day, since `missing` rows in 2017 would tell an agent that ISK comes back. A currency `N/A` throughout the window gives no Records (CYP, EEK, LTL, LVL, MTL, ROL, SIT, SKK, TRL), listed in `extras.currencies_never_quoted_in_window`.
 - `logical_key` is `<currency>:<rate_date>`, `vintage_key` is `published`, `native_order` is null; `record_id` is `ecb-fx:<currency>:<rate_date>`, e.g. `ecb-fx:USD:2022-03-01`. `observed_at` is 14:10 Frankfurt time on the rate date, the concertation.
 - The catalog declares `versions: None`, `form: "table"` and the filters `currency` (upper-cased) and `rate_date` (a date). `SPEC.shape` is `values`.
 
@@ -30,5 +30,5 @@ The European Central Bank's euro foreign exchange reference rates: one rate per 
 
 ## Gaps and limits
 
-- Gap reasons: `capture_unavailable:<error>` (the history file missing or changed, or not a zip holding `eurofxref-hist.csv`), `unrecognised_header` (a CSV not starting with `Date`), and raw-only rows `invalid_date:<text>`.
-- TARGET closing days have no row and give no Record and no Gap. Unverified: whether the ECB ever amended a rate on its next business day inside the window.
+- Gap reasons: `capture_unavailable:<error>` (the history file missing or changed, or not a zip holding `eurofxref-hist.csv`), `unrecognised_header` (a CSV not starting with `Date`), and raw-only rows `invalid_date:<text>` and `row_does_not_fit_file` (a row of the selection with another number of cells than the header, or a cell that is neither a rate nor `N/A`).
+- TARGET closing days have no row and give no Record and no Gap.

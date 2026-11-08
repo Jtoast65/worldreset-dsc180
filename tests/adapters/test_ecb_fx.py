@@ -8,6 +8,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from worldreset.adapters.capture import record_capture
 from worldreset.adapters.ecb_fx.adapter import EcbFxAdapter
 from worldreset.core.models import Record
@@ -62,12 +64,28 @@ def test_records_carry_evidence_backed_available_at(tmp_path: Path) -> None:
     assert run.manifest.complete_coverage_frontier == datetime(2022, 3, 29, 14, 0, tzinfo=UTC)
 
 
-def test_quoting_is_judged_on_the_window_not_the_selection(tmp_path: Path) -> None:
+def test_a_currency_opens_at_its_first_quote_in_the_window(tmp_path: Path) -> None:
     write_sample(tmp_path)
     run = EcbFxAdapter(tmp_path, {"start_day": "2017-01-02", "end_day": "2017-01-02"}).run(run_id="t")
     records = _by_key(run.records)
-    assert records["ISK:2017-01-02"].payload["kind"] == "missing"     # quoted later in the window
+    # ISK is N/A on 2017-01-02 and first quoted in 2022 (in the real file, on 2018-02-01): a
+    # missing Record in 2017 would tell an agent that ISK comes back, so there is none.
+    assert "ISK:2017-01-02" not in records
     assert records["RUB:2017-01-02"].payload["value"] == "64.2"
+    assert not run.gaps
+
+
+@pytest.mark.parametrize("row", [
+    "2022-03-25,1.0982,N/A,\n",               # cut short
+    "2022-03-25,1.0982,N/A,,140.7,\n",        # an empty cell where a rate or N/A belongs
+])
+def test_an_unreadable_row_is_raw_only_never_a_missing_value(tmp_path: Path, row: str) -> None:
+    history = HISTORY.replace("2022-03-25,1.0982,N/A,N/A,140.7,\n", row)
+    record_capture(tmp_path, "eurofxref-hist.zip", URL, _zip(history), captured_at=CAPTURED,
+                   content_type="application/zip")
+    run = EcbFxAdapter(tmp_path, {"start_day": "2022-03-01", "end_day": "2022-03-29"}).run(run_id="t")
+    assert not [key for key in _by_key(run.records) if key.endswith(":2022-03-25")]
+    assert [gap.reason for gap in run.gaps] == ["row_does_not_fit_file"]
 
 
 def test_a_missing_history_file_is_a_gap(tmp_path: Path) -> None:

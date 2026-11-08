@@ -7,16 +7,19 @@ rate days:
     {"start_day": "2022-02-24", "end_day": "2022-03-04"}
 
 ``acquire.py`` saves the whole history, ``eurofxref-hist.zip`` (one CSV, a row per rate date and
-a column per currency, 1999 on). ``N/A`` is a Record of kind ``missing`` (not published), never 0
-or a carried-forward rate, but only for a currency the ECB quoted at some time inside the replay
-window (``WINDOW``): a currency that is ``N/A`` throughout it (a legacy currency replaced by the
-euro before 2017) gives no Records at all.
+a column per currency, 1999 on). A currency opens on the first day the ECB quotes it inside the
+replay window (``WINDOW``); from then on ``N/A`` is a Record of kind ``missing`` (not published),
+never 0 or a carried-forward rate. Days before that first quote give no Records: a row per day
+for a currency not yet quoted would tell an agent that it is quoted later (ISK, back on
+2018-02-01). A currency ``N/A`` throughout the window (a legacy currency replaced by the euro
+before 2017) gives no Records at all.
 """
 
 from __future__ import annotations
 
 import csv
 import io
+import re
 import zipfile
 from datetime import date, time, timedelta
 from pathlib import Path
@@ -28,17 +31,18 @@ from worldreset.core.time_rules import at_local
 
 SOURCE_ID = "ecb-fx"
 ARCHETYPE = "numeric_releases"
-ADAPTER_VERSION = "ecb-fx-v1"      # raise it whenever a parsing or time rule changes
+ADAPTER_VERSION = "ecb-fx-v2"      # raise it whenever a parsing or time rule changes
 ZONE = "Europe/Berlin"
 RELEASE_TIME = time(16, 0)
 HISTORY_FILE = "eurofxref-hist.zip"
 MEMBER = "eurofxref-hist.csv"
 LICENSE_TAG = "ecb:free-use-cite-source:reproduce-accurately-cite-ecb-state-changes"
 LABEL = "ECB euro reference rate (not a market close)"
-# The replay window. Whether a currency is quoted inside it decides whether its N/A days are
-# missing values or the currency is simply not part of the Source; it never depends on the
+# The replay window. A currency opens at its first quote inside it; this never depends on the
 # selection, so every run treats a currency alike.
 WINDOW = (date(2017, 1, 1), date(2026, 8, 31))
+NOT_PUBLISHED = "N/A"
+_RATE = re.compile(r"\d+(\.\d+)?")
 
 
 def selected_days(selection: dict[str, Any]) -> tuple[date, date]:
@@ -46,10 +50,6 @@ def selected_days(selection: dict[str, Any]) -> tuple[date, date]:
     if end < start:
         raise ValueError("end_day is before start_day")
     return start, end
-
-
-def _not_published(cell: str) -> bool:
-    return cell in ("", "N/A")
 
 
 class EcbFxAdapter:
@@ -87,20 +87,34 @@ class EcbFxAdapter:
                 recorder.raw_only_row(capture.locator, f"invalid_date:{row[0]}",
                                       period=self.start.isoformat())
                 continue
-            table.append((day, [cell.strip() for cell in row]))
-        quoted = {name for index, name in currencies
-                  if any(WINDOW[0] <= day <= WINDOW[1] and index < len(cells)
-                         and not _not_published(cells[index]) for day, cells in table)}
+            if not WINDOW[0] <= day <= WINDOW[1]:
+                continue
+            cells = [cell.strip() for cell in row]
+            # Every cell is a printed rate or N/A; a row of another width or with any other cell
+            # is unreadable, never a "not published" value.
+            if len(cells) != len(header) or not all(
+                    cells[index] == NOT_PUBLISHED or _RATE.fullmatch(cells[index])
+                    for index, _ in currencies):
+                if self.start <= day <= self.end:
+                    recorder.raw_only_row(capture.locator, "row_does_not_fit_file",
+                                          period=day.isoformat())
+                continue
+            table.append((day, cells))
+        first_quote: dict[str, date] = {}
+        for day, cells in table:
+            for index, name in currencies:
+                if cells[index] != NOT_PUBLISHED:
+                    first_quote[name] = min(day, first_quote.get(name, day))
         for day, cells in table:
             if not self.start <= day <= self.end:
                 continue
             for index, name in currencies:
-                if name not in quoted:
-                    continue
-                cell = cells[index] if index < len(cells) else ""
-                recorder.record(rate_record(name, day, None if _not_published(cell) else cell, capture))
+                if name in first_quote and day >= first_quote[name]:
+                    cell = cells[index]
+                    recorder.record(rate_record(name, day, None if cell == NOT_PUBLISHED else cell,
+                                                capture))
         return recorder.finish(extras={"currencies_never_quoted_in_window":
-                                       sorted({name for _, name in currencies} - quoted)})
+                                       sorted({name for _, name in currencies} - first_quote.keys())})
 
 
 def rate_record(currency: str, day: date, value: str | None, capture: Any) -> Record:
