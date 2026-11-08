@@ -139,8 +139,9 @@ of `samples/`.
   thread's `thread_url`. Arctic Shift takes removal requests through a form; this repository
   tracks none.
 - The EIA Sources (`eia-gasoline`, `eia-crude-prices`, `eia-wpsr`, `eia-steo`,
-  `eia-electricity-930-daily`, `eia-electricity-epm`) and `treasury-rates`: U.S. government
-  publications in the public domain. Acknowledge the U.S. Energy Information Administration (or the
-  U.S. Department of the Treasury) with the publication date where values are shown.
+  `eia-electricity-930-daily`, `eia-electricity-epm`): U.S. government publications in the public
+  domain. Acknowledge the U.S. Energy Information Administration with the publication date where
+  values are shown.
+- `treasury-rates`: a U.S. government work in the public domain; no obligations.
 - `ecb-fx`: the ECB's reference rates, free to reuse with the source cited ("Source: ECB
   statistics"), reproduced accurately, and saying when they were changed.

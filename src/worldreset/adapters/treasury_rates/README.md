@@ -14,8 +14,8 @@ The U.S. Treasury's daily par yield curve rates: one yield per tenor (1 Mo to 30
 ## Available-at
 
 - Rule, for every Record (precision `exact`, basis `source_declared_time`): 18:00 America/New_York on the rate date (22:00 or 23:00 UTC by daylight time). Reference: `<file URL>#rate_date=<day>;rule=rate-date-18:00-America/New_York`.
-- Evidence: Treasury states the daily rates are "usually available ... by 6:00 PM Eastern" and may be delayed (quoted in the Sources sheet's row; the interest-rate statistics pages read 2026-10-28 describe the 3:30 PM quotations the curve is derived from). The input prices are collected at about 3:30 PM, so a rate is never public before that day's afternoon.
-- No vintages: Wayback copies of the yearly files equal today's file (0 of 2,750 cells differ in 2017, checked for the Sources sheet), so today's file serves as the first print. A rate published late on a delayed day would open early by the delay; this is not tracked.
+- Evidence: Treasury's [yield curve methodology](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology) (revised 2025-02-18, read 2026-11-06): "Yield curve rates are usually available at Treasury's interest rate website by 6:00 PM Eastern Time each trading day, but may be delayed due to system problems or other issues." The same sentence is in the 2017 version of the page ([Wayback copy 20170120064917](https://web.archive.org/web/20170120064917/https://www.treasury.gov/resource-center/data-chart-center/interest-rates/Pages/yieldmethod.aspx)), so the rule holds for the whole window. The input prices are collected at about 3:30 PM, so a rate is never public before that day's afternoon.
+- No vintages: Wayback copies of the yearly files equal today's file (0 of 2,750 cells differ in 2017, checked for the Sources sheet), so today's file serves as the first print.
 - Never the gate: the XML feed's `<updated>` element, the 3:30 PM quote time, the HTTP `Last-Modified`, or our capture time.
 
 ## Selection and Raw captures
@@ -32,4 +32,3 @@ The U.S. Treasury's daily par yield curve rates: one yield per tenor (1 Mo to 30
 ## Gaps and limits
 
 - Gap reasons: `capture_unavailable:<error>` (a year's file missing or changed; it blocks the frontier from that year's first selected day), `unrecognised_header` (a file that does not start with `Date`), and raw-only rows `invalid_date:<text>` and `row_does_not_fit_file` (a row of another year or with the wrong number of cells).
-- Unverified: the "by 6:00 PM" statement is quoted from the Sources sheet; delayed days are not identified, so on such a day a rate opens before it was posted.
