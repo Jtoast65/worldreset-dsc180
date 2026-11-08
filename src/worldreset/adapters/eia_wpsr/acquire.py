@@ -9,23 +9,29 @@ from typing import Any
 
 import httpx
 
-from worldreset.adapters._eia.wayback import capture_copies
-from worldreset.adapters._eia.wpsr import ARCHIVE_URL, SCHEDULE_URL, folder_day, issue_folders
+from worldreset.adapters._eia.wayback import capture_copy, list_copies
+from worldreset.adapters._eia.wpsr import (
+    ARCHIVE_URL,
+    SCHEDULE_URL,
+    folder_day,
+    is_off_schedule,
+    issue_folders,
+    issue_url,
+)
 from worldreset.adapters.capture import capture_url, write_selection
 from worldreset.adapters.eia_wpsr.adapter import ALL_TABLES, issue_page, table_file
 
-ISSUE_URL = "https://www.eia.gov/petroleum/supply/weekly/archive/{year}/{folder}/"
-
 # The sample in samples/eia-wpsr/: tables 1 and 4 of the issues released 2025-12-29 (a Monday,
 # 5:00 p.m. on the schedule, for the week ending 12-19) and 2025-12-31 (Wednesday 10:30, week
-# ending 12-26, whose prior-week column revises the first). The live schedule page lists the
-# Monday exception; the 2017-2024 Wayback copies are captured by the backfill.
-SAMPLE: dict[str, Any] = {"issues": ["2025_12_29", "2025_12_31"], "tables": [1, 4]}
+# ending 12-26, whose prior-week column reprints the first issue's week). The live schedule page
+# lists the Monday exception; the 2017-2024 Wayback copies are captured by the backfill.
+SAMPLE: dict[str, Any] = {"issues": ["2025_12_29", "2025_12_31"], "tables": ["1", "4"]}
 
 
 def acquire(raw_root: Path, selection: Mapping[str, Any], *,
             contact_email: str | None = None) -> dict[str, Any]:
-    """Capture each issue's page and tables and the schedule page, then write selection.json.
+    """Capture each issue's tables (and an off-schedule issue's page) and the schedule page, then
+    write selection.json.
 
     ``issues`` names archive folders; or ``start_day`` and ``end_day`` select every issue whose
     folder day falls in that range (read from the archive page, which is not kept). The live
@@ -42,11 +48,12 @@ def acquire(raw_root: Path, selection: Mapping[str, Any], *,
         chosen["issues"] = [folder for folder in issue_folders(listing.text)
                             if start <= folder_day(folder) <= end]
     for folder in chosen["issues"]:
-        base = ISSUE_URL.format(year=folder[:4], folder=folder)
-        capture_url(raw_root, issue_page(folder), f"{base}wpsr_{folder}.php")
+        if is_off_schedule(folder):       # only its page says when it came out
+            capture_url(raw_root, issue_page(folder), f"{issue_url(folder)}wpsr_{folder}.php")
         for table in chosen.get("tables", ALL_TABLES):
             try:
-                capture_url(raw_root, table_file(folder, table), f"{base}csv/table{table}.csv")
+                capture_url(raw_root, table_file(folder, table),
+                            f"{issue_url(folder)}csv/table{table.lower()}.csv")
             except httpx.HTTPStatusError as error:
                 if error.response.status_code != 404:
                     raise
@@ -54,7 +61,11 @@ def acquire(raw_root: Path, selection: Mapping[str, Any], *,
     schedules = [f"schedule/live-{today}/schedule.php"]
     capture_url(raw_root, schedules[0], SCHEDULE_URL)
     if chosen.pop("wayback", False):
-        schedules += capture_copies(raw_root, SCHEDULE_URL, "schedule.php", start="20170101", end=today)
+        # A copy the Archive lists but will not serve stays listed without its file, so the
+        # Adapter records a Gap for it: which copies are read decides which listing wins.
+        schedules += [capture_copy(raw_root, SCHEDULE_URL, stamp, "schedule.php")
+                      or f"wayback/{stamp}/schedule.php"
+                      for stamp in list_copies(SCHEDULE_URL, start="20170101", end=today)]
     chosen["schedules"] = schedules
     write_selection(raw_root, chosen)
     return chosen

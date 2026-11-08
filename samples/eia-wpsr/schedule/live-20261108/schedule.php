@@ -1,46 +1,31 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!doctype html>
+<html>
 
 <head>
-  <title>Weekly Petroleum Status Report Archives</title>
-  
+	<title>Weekly Petroleum Status Report Schedule - U.S. Energy Information Administration (EIA)</title>
+	<meta property="og:title" content="Weekly Petroleum Status Report Schedule - U.S. Energy Information Administration (EIA)">
+	<meta property="og:url" content="https://www.eia.gov/petroleum/supply/weekly/schedule.php">
+	<meta name="url" content="https://www.eia.gov/petroleum/supply/weekly/schedule.php">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
 <meta http-equiv="Content-Language" content="en-us" />
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
 <meta name="robots" content="all" />
 <meta name="agency" content="EIA - Energy Information Administration" />
 <meta name="subject" content="official energy statistics, data, analysis and forecasting" />
 <meta name="Description" content="Energy Information Administration - EIA - Official Energy Statistics from the U.S. Government" />
+<link rel="shortcut icon" href="//www.eia.gov/favicon.ico" />
+<link rel="icon" href="//www.eia.gov/favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" type="image/vnd.microsoft.icon" href="//www.eia.gov/favicon.ico" />
 
-<link href="/global/styles/screen.css" type="text/css" media="screen, projection" rel="stylesheet" />
-<link href="/global/styles/eia-styles.min.css?v=10.14.26" media="screen, projection" rel="stylesheet" />
+<link href="/global/styles/global.min.css?v=10.07.26" type="text/css" media="screen, projection" rel="stylesheet" />
+<link href="/global/styles/global.print.min.css?v=09.01.26" type="text/css" media="print" rel="stylesheet" />
 
-<link type="text/css" href="/global/scripts/jquery/datepicker/jquery-ui-dp.custom.css?v=11.1" rel="stylesheet" />
-<link href="/global/styles/EIA_global.css?v=8.27.26" type="text/css" media="screen, projection" rel="stylesheet" />
+<script src="/global/scripts/vendor/jquery/jquery.min.js"></script>
+<script src="/global/scripts/vendor/jquery-migrate/jquery.migrate.min.js"></script>
+<script src="/global/scripts/vendor/jquery-ui/jquery.ui.min.js"></script>
+<script src="/global/scripts/vendor/jquery-ui/jquery.ui.touch-punch.min.js"></script>
 
-<link href="/global/styles/print.css" type="text/css" media="print" rel="stylesheet" />
-<link href="/global/styles/eia-print.min.css" type="text/css" media="print" rel="stylesheet" />
-
-
-<script src="/global/scripts/jquery/jquery-1.11.1.min.js"></script>
-<script type="text/javascript" src="/global/scripts/jquery/jquery-migrate-1.2.1.min.js"></script>
-<script type="text/javascript" src="/global/scripts/jquery/ui/1.10.3/js/jquery-ui-1.10.3.custom.min.js"></script>
-<script type="text/javascript" src="/global/scripts/jquery/touch-punch/jquery.ui.touch-punch.min.js"></script>
-<script type="text/javascript" src="/global/scripts/jquery/eia_utils.js"></script>
-<script type="text/javascript" src="/global/scripts/eia_global.js?v=11.0"></script>
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0/dist/fancybox.umd.js"></script>
-<script>
-
-	$.fn.fancybox = function (){
-	
-	};
-</script>
-
-<style>
-.fancybox__content .fancybox__iframe {
-	background-color: #ffffff;
-}
-</style>
 <script type="text/javascript" src="/global/scripts/jquery/highcharts/3.0.10/js/highcharts.js"></script>		<script type="text/javascript" src="/global/scripts/jquery/highcharts/3.0.10/js/highcharts-more.js"></script>
 
 		<script type="text/javascript" src="/global/scripts/jquery/highcharts/3.0.10/js/modules/exporting.js"></script>
@@ -48,8 +33,8 @@
 		<script type="text/javascript" src="/global/scripts/jquery/highcharts/3.0.10/js/modules/no-data-to-display.js"></script>
 
 		
-	<script src="/global/scripts/jquery/ga/ga-file-downloads.js"></script>
-		
+<script src="/global/scripts/jquery/ga/ga-file-downloads.js"></script>
+	
 	<!-- Global site tag (gtag.js) - Google Analytics -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-25837230-1"></script>
 	<script>
@@ -62,29 +47,12 @@
 
 
 
-
-<link rel="shortcut icon" href="//www.eia.gov/favicon.ico" />
-<link rel="icon" href="//www.eia.gov/favicon.ico" type="image/x-icon">
-<link rel="shortcut icon" type="image/vnd.microsoft.icon" href="//www.eia.gov/favicon.ico" />
-
-
-
-	
 <script type="text/javascript" src="/global/survey/engine/js/survey_engine.js"></script>
 <link href="/global/survey/engine/css/layout.css" rel="stylesheet" type="text/css" media="screen" />
-<title>U.S. Energy Information Administration - EIA - Independent Statistics and Analysis</title>
-  <link rel="stylesheet" href="petroleum/supply/weekly/includes/greyicons.css" type="text/css" media="screen, projection">
-  <title>U.S. Energy Information Administration (EIA)</title>
-    </head>
-<style>
-  /* .grey_side, .grey_side i, .grey_side em {
-font-size:14px; 
-} */
-</style>
+</head>
 
 <body>
-    <div id="outerX">
-    <div class="page-wrapper">
+	<div class="l-body-wrapper " id="top" name="top">
 	<div id="sticker">
     <ul>
         <li><a href="http://x.com/eiagov/" target="_blank" class="ico-sticker twitter"></a></li>
@@ -158,624 +126,295 @@ font-size:14px;
 							</div>
 		</div>
 	</nav>
-</header>	<section>
-		<div class="l-outer-wrapper">
-			<div class="l-inner-wrapper" id="innerX">
-				
+</header>	<div class="l-outer-wrapper">
+		<div class="l-inner-wrapper">
+			
 
 
 
-				
-<script>
-$(document).ready(function(){
-    $('.dropdown').dd();
-    $("div.dat_block a").click(function(){
-		 $("table.contable").children("tbody").hide();
-		$("table.contable th").removeClass("active");
-		var sID = this.href.substring(this.href.indexOf("#") + 1);
-		$("[name$='" + sID + "']").click();
-  });
-});	
-</script>
-<div class="title bg_petroleum">
-  <h1>Petroleum & Other Liquids</h1>
-</div>
 
-<div class="subnav">  <span class="right"><div hidden>petroleum </div> <a href="/tools/glossary/?id=petroleum">Glossary &rsaquo;</a> <div hidden>petroleum </div> <a href="/tools/faqs/#crudeoil">FAQS &rsaquo;</a></span>
-  <ul>
-    <li ><a href="/petroleum/">Overview</a></li>
-    <li class="dropdown "><a href="/petroleum/data.php">Data</a></li>
-        <div class="dat_block dat_links">
-        <ul>
-          <li><a href="/petroleum/data.php#summary">Summary</a></li>
-          <li><a href="/petroleum/data.php#prices">Prices</a><div hidden="">of petroleum </div></li>
-          <li><a href="/petroleum/data.php#crude">Crude reserves and production</a></li>
-          <li><a href="/petroleum/data.php#refining">Refining and processing</a></li>
-          <li><a href="/petroleum/data.php#imports">Imports/exports</a></li>
-		  <li><a href="/petroleum/data.php#movements">Movements</a></li>
-          <li><a href="/petroleum/data.php#stocks" target="_parent">Stocks</a><div hidden="">of petroleum </div></li>
-          <li><a href="/petroleum/data.php#consumption">Consumption/sales</a></li>
-          <li><a href="/petroleum/data.php">All petroleum & other liquids data reports</a></li>
-        </ul>
-    </div>
-    
-    <li class="dropdown "><a href="/petroleum/reports.php">Analysis & Projections</a></li>
-
-        <div id="analysis-projections" class="dat_block dat_links" style="width:600px;">
-
-            <div style="float:left; width:400px;">
-        <h4 style="margin: 12px 20px 6px 20px;border-bottom:1px solid #CCC;padding-bottom:2px;">Major Topics</h4>
-        <ul class="split_2columns" style="margin-bottom:16px;">
-                        <li><a href="/petroleum/reports.php#/T1288,T214">Most popular</a></li>
+<div class="l-row header l-full-width-col">
+	<div class="title-banner bg-petroleum">
+		<h1>
+			Petroleum & Other Liquids		</h1>
+	</div>
+	<a href="#page-content" class="eia-accessibility">Skip to page content</a>
+	<div class="sub-navigation" id="page-sub-nav">
+		<div class="left">
+			<ul class="left-nav">
+				<li class=""><a href="/petroleum/">Overview</a></li>
+				<li class="dropdown-data ">
+					<a href="/petroleum/data.php" class="dropbtn">
+						Browse Data<span class="ico sort-up"></span>
+					</a>
+					<div class="dropdown-data-content dropdown-content">
+						<ul>
+							<li>
+								<a href="/petroleum/data.php#summary">
+									Summary								</a>
+							</li>
+							<li>
+								<a href="/petroleum/data.php#prices">
+									Prices								</a>
+							</li>
+							<li>
+								<a href="/petroleum/data.php#crude">
+									Crude reserves and production								</a>
+							</li>
+							<li>
+								<a href="/petroleum/data.php#refining">
+									Refining and processing								</a>
+							</li>
+							<li>
+								<a href="/petroleum/data.php#imports">
+									Imports/exports								</a>
+							</li>
+							<li>
+								<a href="/petroleum/data.php#movements">
+									Movements								</a>
+							</li>
+							<li>
+								<a href="/petroleum/data.php#stocks">
+									Stocks								</a>
+							</li>
+							<li>
+								<a href="/petroleum/data.php#consumption">
+									Consumption/sales								</a>
+							</li>
+						</ul>
+					</div>
+				</li>
+				<li class="dropdown-analysis-projections  ">
+					<a href="/petroleum/reports.php" class="dropbtn">
+						Search by Tag<span class="ico sort-up"></span>
+					</a>
+					<div class="dropdown-analysis-projections-content dropdown-content">
+						<!-- 66.666% / 33.333% -->
+						<div class="l-row l-two-col-right">
+							<div class="l-col">
+								<h4>
+									Major Topics								</h4>
+							</div>
+							<div class="l-col">
+								<h4>
+									Find by								</h4>
+							</div>
+						</div>
+						<!-- 66.666% / 33.333% -->
+						<div class="l-row l-two-col-right">
+							<div class="l-col">
+								<!-- 50% | 50% -->
+								<div class="l-row l-two-col-even">
+									<ul class="l-col">
+    <li><a href="/petroleum/reports.php#/T1288,T214">Most popular</a></li>
     <li><a href="/petroleum/reports.php#/T1288,T100">Consumption/demand</a></li>
     <li><a href="/petroleum/reports.php#/T1288,T1167">Exports/imports</a></li>
     <li><a href="/petroleum/reports.php#/T1288,T186">Forecasts/projections </a></li>
     <li><a href="/petroleum/reports.php#/T1288,T1302">Inventories/stocks</a></li>
+</ul>
+<ul class="l-col">
     <li><a href="/petroleum/reports.php#/T1288,T66">Prices</a></li>
     <li><a href="/petroleum/reports.php#/T1288,T80">Production/supply</a></li>
-        <li><a href="/petroleum/reports.php#/T1288,T70">Refining</a></li>
+    <li><a href="/petroleum/reports.php#/T1288,T70">Refining</a></li>
     <li><a href="/petroleum/reports.php#/T1288,T82">Reserves</a></li>
-    <li class="no-border" style="padding-bottom:0px;"><a href="/petroleum/reports.php#/T1288">All reports</a></li>
-        </ul>
-      </div>
+    <li><a href="/petroleum/reports.php#/T1288">All reports</a></li>
+</ul>
+								</div>
+							</div>
+							<ul class="l-col">
+								<li>
+									<a href="/petroleum/browsebytag.php">
+										Alphabetical									</a>
+								</li>
+								<li>
+									<a href="/petroleum/reports.php#/T1288,T214,T182,T198,T1564,T1568">
+										Recurring									</a>
+								</li>
+								<li>
+									<a href="/petroleum/browsebytag.php?tagcloud">
+										Tag Cloud									</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+		<div class="right">
+			<span><a href="/glossary/?id=petroleum">
+					Glossary				</a><a href="/tools/faqs/#crudeoil">
+					FAQS				</a></span>
+		</div>
+	</div>
 
-            <div class="listContainer2" style="width:200px; float:right">
-        <h4 style="margin: 12px 20px 6px 20px; border-bottom:1px solid #ccc; padding-bottom:2px;">Find by</h4>
-        <ul>
-          <li><a href="/petroleum/browsebytag.php">Alphabetical</a></li>
-         <li><a href="/petroleum/reports.php#/T1288,T214,T182,T198,T1564,T1568">Recurring</a></li>
-                      <li><a href="/petroleum/browsebytag.php?tagcloud">Tag Cloud</a></li>
-        </ul>
-      </div>
-    </div>
-      </ul>
 </div>
+<div id="page-content"></div>	<div class="l-row l-report-header">
+		<div class="l-col">
+			<div class="see-all"><a href="/petroleum/supply/weekly/">WEEKLY PETROLEUM STATUS REPORT</a></div>
+			<h1>Weekly Petroleum Status Report Schedule</h1>
+			<div class="release-dates"></div>
+		</div>
+	</div>
+	<div class="l-row l-full-width-col">
+		<div class="l-col">
+			<div class="article">
+				<h3>Release Schedule</h3>
+				<p>The standard release time and day of the week will be at 10:30 a.m. eastern time on Wednesday with the following exceptions. All times are eastern.</p>
+
+				<div class="basic-table">
+					<table class="basic-table schedule full-width align-left-col-2 align-left-col-3 align-left-col-4 align-left-col-5">
+						<thead>
+							<tr>
+								<th width="121" scope="col">Data for the week ending</th>
+								<th width="114" scope="col">Alternate release date</th>
+								<th width="71" scope="col">Release day</th>
+								<th width="100" scope="col">Release time</th>
+								<th width="155" scope="col">Holiday</th>
+							</tr>
+						</thead>
+						<tbody>
+							
+								
+													
+								
+								<tr class="past-holiday">
+								<th scope="row">December 27, 2024</th>
+								<td>January 2, 2025</td>
+								<td>Thursday</td>
+								<td>11:00 a.m.</td>
+								<td>New Year's Day</td>
+							    </tr>
+								
+								
+								
+				                <tr class="past-holiday">
+								<th scope="row">January 17, 2025</th>
+								<td>January 23, 2025</td>
+								<td>Thursday</td>
+								<td>12:00 p.m.</td>
+								<td>Martin Luther King Jr. Day / Inauguration</td>
+							    </tr>			
+												
 
 
-    <div class="report_header">
+				                <tr class="past-holiday">
+								<th scope="row">February 14, 2025</th>
+								<td>February 20, 2025</td>
+								<td>Thursday</td>
+								<td>12:00 p.m.</td>
+								<td>President's Day</td>
+							    </tr>
+							
+				                <tr class="past-holiday">
+								<th scope="row">May 23, 2025</th>
+								<td>May 29, 2025</td>
+								<td>Thursday</td>
+								<td>12:00 p.m.</td>
+								<td>Memorial Day</td>
+							    </tr>
+							
+													
+				                <tr class="past-holiday">
+								<th scope="row">August 29, 2025</th>
+								<td>September 4, 2025</td>
+								<td>Thursday</td>
+								<td>12:00 p.m.</td>
+								<td>Labor Day</td>
+							    </tr>
 
-      <span class="left rtitle">
-        <a href="/petroleum/supply/weekly/">&lsaquo; Weekly Petroleum Status Report</a>
+				                <tr class="past-holiday">
+								<th scope="row">October 10, 2025</th>
+								<td>October 16, 2025</td>
+								<td>Thursday</td>
+								<td>12:00 p.m.</td>
+								<td>Columbus Day</td>
+							    </tr>		
 
-        <h2>
-          Weekly Petroleum Status Report Archives
-        </h2>
+				                <tr class="past-holiday">
+								<th scope="row">November 7, 2025</th>
+								<td>November 13, 2025</td>
+								<td>Thursday</td>
+								<td>12:00 p.m.</td>
+								<td>Veterans Day</td>
+							    </tr>								
+								
+				                <tr class="past-holiday">
+								<th scope="row">December 19, 2025</th>
+								<td class="message-updated">December 29, 2025</td>
+								<td>Monday</td>
+								<td>5:00 p.m.</td>
+								<td>Christmas</td>
+							    </tr>		
+							
+									
+				                <tr class="past-holiday">
+								<th scope="row">January 16, 2026</th>
+								<td>January 22, 2026</td>
+								<td>Thursday</td>
+								<td>12:00 p.m.</td>
+								<td>Martin Luther King Jr. Day</td>
+							    </tr>			
+												
 
-        <p>
-          Data for week ending December 19, 2025&nbsp;&nbsp;
-          |&nbsp;&nbsp;<strong>Release Date:</strong>&nbsp; December 29, 2025 &nbsp;&nbsp;
-          |&nbsp;&nbsp;<a href="pdf/wpsrall.pdf" class="pdf">full report</a>
-          <br />
-        </p>
-      </span>
 
+				                <tr class="past-holiday">
+								<th scope="row">February 13, 2026</th>
+								<td>February 19, 2026</td>
+								<td>Thursday</td>
+								<td>12:00 p.m.</td>
+								<td>President's Day</td>
+							    </tr>
+							
+				                <tr class="past-holiday">
+								<th scope="row">May 22, 2026</th>
+								<td>May 28, 2026</td>
+								<td>Thursday</td>
+								<td>12:00 p.m.</td>
+								<td>Memorial Day</td>
+							    </tr>
+							
+													
+				                <tr class="past-holiday">
+								<th scope="row">September 4, 2026</th>
+								<td>September 10, 2026</td>
+								<td>Thursday</td>
+								<td>12:00 p.m.</td>
+								<td>Labor Day</td>
+							    </tr>
+
+				                <tr class="past-holiday">
+								<th scope="row">October 9, 2026</th>
+								<td>October 15, 2026</td>
+								<td>Thursday</td>
+								<td>12:00 p.m.</td>
+								<td>Columbus Day</td>
+							    </tr>		
+
+								<tr>
+								<th scope="row">November 6, 2026</th>
+								<td>November 12, 2026</td>
+								<td>Thursday</td>
+								<td>12:00 p.m.</td>
+								<td>Veterans Day</td>
+							    </tr>								
+								
+								
+								
+								
+								
+							
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<div class="top-container">
+				<a href="#top" class="top">Top</a>
+			</div>
+		</div>
+	</div>
+	        </div>
     </div>
-
-
-
-    
-        <div class="pagecontent mr_temp4">
-            <div class="main_col">
-
-
-
-
-        <!-- REBENCHMARKING NOTICE ------------------------------------------------------ -->
-
-        <!--<p class="grey_side">			
-        
-		 <strong>Crude Oil Production Re-benchmarking Notice:</strong>&nbsp;When we release the <em><a href="https://www.eia.gov/outlooks/steo/" title="Short-Term Energy Outlook">Short-Term Energy Outlook</a></em> (STEO) each month, the weekly estimates of domestic crude oil production are reviewed to identify any differences between recent trends in survey-based domestic production reported in the <em><a href="https://www.eia.gov/petroleum/supply/monthly/" title="Petroleum Supply Monthly">Petroleum Supply Monthly</a></em> (PSM) and other current data. If we find a large difference between the two series, we may re-benchmark the weekly production estimate on weeks when we release STEO. This week’s domestic crude oil production estimate incorporates a re-benchmarking that increased estimated volumes by 52,000 barrels per day, which is about 0.38% of this week’s estimated production total.
-		
-        </p>-->
-		
-		
-
-
-
-        <!-- END  -->
-
-
-
-
-
-
-
-        
-
-        
-
-
-
-
-        
-
-
-        
-
-        
-
-
-
-
-
-
-        
-
-        
-
-        
-
-
-
-
-        
-
-
-
-        
-        
-
-
-        
-
-
-        
-
-
-        
-        
-
-        
-        
-        <table class="simpletable" width="100%">
-          <tr>
-            <td colspan="5" style="border-top:2px solid #ccc;">
-              <h4>Highlights</h4>
-            </td>
-          </tr>
-
-          <tr>
-            <td></td>
-            <td style="text-align:left;">Weekly Petroleum Status Report Highlights</td>
-            <td></td>
-            <td></td>
-            <td><a href="pdf/highlights.pdf" class="ico_pdf"><span hidden="Weekly Petroleum Status Report Highlights "></span>PDF</a></td>
-          </tr>
-
-          <tr>
-            <th colspan="2"><strong>Tables</strong></th>
-            <th colspan="2"></th>
-            <th colspan="1"></th>
-          </tr>
-
-          <tr>
-            <td><strong>1</strong></td>
-            <td style="text-align:left;">U.S. Petroleum Balance Sheet</td>
-            <td></td>
-            <td><a href="csv/table1.csv" class="ico_csv"><span hidden="U.S. Petroleum Balance Sheet "></span>CSV</a></td>
-            <td><a href="pdf/table1.pdf" class="ico_pdf"><span hidden="U.S. Petroleum Balance Sheet "></span>PDF</a></td>
-          </tr>
-
-
-
-          <tr>
-            <td><strong>2</strong></td>
-            <td style="text-align:left;">U.S. Inputs and Production by PAD District</td>
-
-            <td></td>
-
-            <td><a href="csv/table2.csv" class="ico_csv"><span hidden="U.S. Inputs and Production by PAD District "></span>CSV</a></td>
-
-            <td><a href="pdf/table2.pdf" class="ico_pdf"><span hidden="U.S. Inputs and Production by PAD District "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>3</strong></td>
-            <td style="text-align:left;">Refiner and Blender Net Production</td>
-
-            <td></td>
-
-            <td><a href="csv/table3.csv" class="ico_csv"><span hidden="Refiner and Blender Net Production "></span>CSV</a></td>
-
-
-            <td><a href="pdf/table3.pdf" class="ico_pdf"><span hidden="Refiner and Blender Net Production "></span>PDF</a></td>
-
-
-          </tr>
-
-
-
-          <tr>
-            <td><strong>4</strong></td>
-            <td style="text-align:left;">Stocks of Crude Oil by PAD District, and Stocks of Petroleum Products, U.S. Totals</td>
-            <td></td>
-            <td><a href="csv/table4.csv" class="ico_csv"><span hidden="Stocks of Crude Oil by PAD District, and Stocks of Petroleum Products, U.S. Totals "></span>CSV</a></td>
-
-
-            <td><a href="pdf/table4.pdf" class="ico_pdf"><span hidden="Stocks of Crude Oil by PAD District, and Stocks of Petroleum Products, U.S. Totals "></span>PDF</a></td>
-
-
-          </tr>
-
-
-          <tr>
-            <td><strong>5</strong></td>
-            <td style="text-align:left;">Stocks of Total Motor Gasoline and Fuel Ethanol by PAD District</td>
-            <td></td>
-            <td><a href="csv/table5.csv" class="ico_csv"><span hidden="Stocks of Total Motor Gasoline and Fuel Ethanol by PAD District "></span>CSV</a></td>
-
-
-            <td><a href="pdf/table5.pdf" class="ico_pdf"><span hidden="Stocks of Total Motor Gasoline and Fuel Ethanol by PAD District "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>5A</strong></td>
-            <td style="text-align:left;">Stocks of Total Motor Gasoline and Fuel Ethanol by PAD District with Total Gasoline by Sub-PADD</td>
-            <td></td>
-            <td><a href="csv/table5a.csv" class="ico_csv"><span hidden="Stocks of Total Motor Gasoline and Fuel Ethanol by PAD District with Total Gasoline by Sub-PADD "></span>CSV</a></td>
-
-
-            <td></td>
-
-          </tr>
-
-
-          <tr>
-            <td><strong>6</strong></td>
-            <td style="text-align:left;">Stocks of Distillate, Kerosene-Type Jet Fuel, Residual Fuel Oil, and Propane/Propylene by PAD District</td>
-            <td></td>
-            <td><a href="csv/table6.csv" class="ico_csv"><span hidden="Stocks of Distillate, Kerosene-Type Jet Fuel, Residual Fuel Oil, and Propane/Propylene by PAD District "></span>CSV</a></td>
-
-
-            <td><a href="pdf/table6.pdf" class="ico_pdf"><span hidden="Stocks of Distillate, Kerosene-Type Jet Fuel, Residual Fuel Oil, and Propane/Propylene by PAD District "></span>PDF</a></td>
-
-          </tr>
-
-
-          <tr>
-            <td><strong>7</strong></td>
-            <td style="text-align:left;">Imports of Crude Oil and Total Products by PAD District</td>
-            <td></td>
-            <td><a href="csv/table7.csv" class="ico_csv"><span hidden="Imports of Crude Oil and Total Products by PAD District "></span>CSV</a></td>
-
-
-            <td><a href="pdf/table7.pdf" class="ico_pdf"><span hidden="Imports of Crude Oil and Total Products by PAD District "></span>PDF</a></td>
-
-          </tr>
-
-
-          <tr>
-            <td><strong>8</strong></td>
-            <td style="text-align:left;">Preliminary Crude Imports by Country of Origin</td>
-            <td></td>
-            <td><a href="csv/table8.csv" class="ico_csv"><span hidden="Preliminary Crude Imports by Country of Origin "></span>CSV</a></td>
-
-
-            <td><a href="pdf/table8.pdf" class="ico_pdf"><span hidden="Preliminary Crude Imports by Country of Origin "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>9</strong></td>
-            <td style="text-align:left;">U.S. and PAD District Weekly Estimates</td>
-            <td></td>
-            <td><a href="csv/table9.csv" class="ico_csv"><span hidden="U.S. and PAD District Weekly Estimates "></span>CSV</a></td>
-
-
-            <td><a href="pdf/table9.pdf" class="ico_pdf"><span hidden="U.S. and PAD District Weekly Estimates "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>10</strong></td>
-            <td style="text-align:left;"><span style="text-decoration: line-through; color:#a2a2a2;">U.S. World Crude Oil Prices</span>
-              <font color="#C0C0C0"> - Discontinued</font></a>
-            </td>
-
-            <td></td>
-            <td><a href="csv/table10.csv" class="ico_csv">
-                <font color="#C0C0C0"><span hidden="Discontinued table  "></span>CSV</font>
-              </a></td>
-
-
-            <td><a href="pdf/table10.pdf" class="ico_pdf">
-                <font color="#C0C0C0"><span hidden="Discontinued table  "></span>PDF</font>
-              </a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>11</strong></td>
-            <td style="text-align:left;">Spot Prices of Crude Oil, Motor Gasoline, and Heating Oil</td>
-            <td></td>
-            <td><a href="csv/table11.csv" class="ico_csv"><span hidden="Spot Prices of Crude Oil, Motor Gasoline, and Heating Oil  "></span>CSV</a></td>
-
-
-            <td><a href="pdf/table11.pdf" class="ico_pdf"><span hidden="Spot Prices of Crude Oil, Motor Gasoline, and Heating Oil  "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>12</strong></td>
-            <td style="text-align:left;">Spot Prices of Ultra-Low Sulfur Diesel Fuel, Kerosene-Type Jet Fuel, and Propane</td>
-            <td></td>
-            <td><a href="csv/table12.csv" class="ico_csv"><span hidden="Spot Prices of Ultra-Low Sulfur Diesel Fuel, Kerosene-Type Jet Fuel, and Propane  "></span>CSV</a></td>
-
-
-            <td><a href="pdf/table12.pdf" class="ico_pdf"><span hidden="Spot Prices of Ultra-Low Sulfur Diesel Fuel, Kerosene-Type Jet Fuel, and Propane  "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>13</strong></td>
-            <td style="text-align:left;"><span style="text-decoration: line-through; color:#a2a2a2;">NYMEX Futures Prices of Crude Oil, Motor Gasoline, and No. 2 Heating Oil</span> <font color="#C0C0C0"> - Discontinued</font></td>
-            <td></td>
-            <td><a href="csv/table13.csv" class="ico_csv"><span hidden="NYMEX Futures Prices of Crude Oil, Motor Gasoline, and No. 2 Heating Oil  "></span> <font color="#C0C0C0">CSV</font></a></td>
-
-
-            <td><a href="pdf/table13.pdf" class="ico_pdf"><span hidden="NYMEX Futures Prices of Crude Oil, Motor Gasoline, and No. 2 Heating Oil  "></span> <font color="#C0C0C0">PDF</font></a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>14</strong></td>
-            <td style="text-align:left;">U.S. Retail Motor Gasoline and On-Highway Diesel Fuel Prices</td>
-            <td></td>
-            <td><a href="csv/table14.csv" class="ico_csv"><span hidden="U.S. Retail Motor Gasoline and On-Highway Diesel Fuel Prices  "></span>CSV</a></td>
-
-
-            <td><a href="pdf/table14.pdf" class="ico_pdf"><span hidden="U.S. Retail Motor Gasoline and On-Highway Diesel Fuel Prices  "></span>PDF</a></td>
-
-          </tr>
-
-
-
-
-          <tr>
-            <th colspan="2"><strong>Figures</strong></th>
-            <th colspan="2"></th>
-            <th colspan="1"></th>
-
-          </tr>
-
-          <tr>
-            <td><strong>1</strong></td>
-            <td style="text-align:left;">Stocks of Crude Oil by PAD District</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/figure1.pdf" class="ico_pdf"><span hidden="Stocks of Crude Oil by PAD District figure  "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>2</strong></td>
-            <td style="text-align:left;">Stocks of Total Motor Gasoline by PAD District</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/figure2.pdf" class="ico_pdf"><span hidden="Stocks of Total Motor Gasoline by PAD District figure  "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>3</strong></td>
-            <td style="text-align:left;">Stocks of Distillate Fuel Oil by PAD District</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/figure3.pdf" class="ico_pdf"><span hidden="Stocks of Distillate Fuel Oil by PAD District figure  "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>4</strong></td>
-            <td style="text-align:left;">Stocks of Kerosene-Type Jet Fuel by PAD District</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/figure4.pdf" class="ico_pdf"><span hidden="Stocks of Kerosene-Type Jet Fuel by PAD District figure  "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>5</strong></td>
-            <td style="text-align:left;">Stocks of Residual Fuel Oil by PAD District</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/figure5.pdf" class="ico_pdf"><span hidden="Stocks of Residual Fuel by PAD District figure  "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>6</strong></td>
-            <td style="text-align:left;">Stocks of Propane/Propylene by PAD District</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/figure6.pdf" class="ico_pdf"><span hidden="Stocks of Propane/Propylene by PAD District figure  "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>7</strong></td>
-            <td style="text-align:left;">Daily Crude Oil and Petroleum Product Spot Prices</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/figure7_8.pdf" class="ico_pdf"><span hidden="Daily Crude Oil and Petroleum Product Spot Prices figure  "></span>PDF</a></td>
-
-          </tr>
-
-
-          <tr>
-            <td><strong>8</strong></td>
-            <td style="text-align:left;"><span style="text-decoration: line-through; color:#a2a2a2;">Daily Trans-Atlantic Spot Product Price Differentials: New York Harbor less Rotterdam (ARA)</span>
-              <font color="#C0C0C0"> - Discontinued</font></a>
-            </td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/figure7_8.pdf" class="ico_pdf">
-                <font color="#C0C0C0"><span hidden="Discontinued "></span>PDF</font>
-              </a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>9</strong></td>
-            <td style="text-align:left;">Daily Futures Price Differentials: First Delivery Month Less Second Delivery Month</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/table13.pdf" class="ico_pdf"><span hidden="Daily Futures Price Differentials: First Delivery Month Less Second Delivery Month figure "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>10</strong></td>
-            <td style="text-align:left;">U.S. Average Retail Regular Motor Gasoline and On-Highway Diesel Fuel Prices</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/figure10.pdf" class="ico_pdf"><span hidden="U.S. Average Retail Regular Motor Gasoline and On-Highway Diesel Fuel Prices figure "></span>PDF</a></td>
-
-          </tr>
-
-
-
-
-          <tr>
-            <th colspan="5">Appendices</th>
-          </tr>
-
-          <tr>
-            <td><strong>A</strong></td>
-            <td style="text-align:left;">Petroleum Supply Summary</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/appendixa.pdf" class="ico_pdf"><span hidden="Petroleum Supply Summary "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>B</strong></td>
-            <td style="text-align:left;">Explanatory Notes</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/appendixb.pdf" class="ico_pdf"><span hidden="Explanatory Notes "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>C</strong></td>
-            <td style="text-align:left;">Northeast Reserves</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/appendixc.pdf" class="ico_pdf"><span hidden="Northeast Reserves "></span>PDF</a></td>
-
-          </tr>
-
-          <tr>
-            <td><strong>D</strong></td>
-            <td style="text-align:left;">Statistical Methodology of Estimating Petroleum Exports Using Data from U.S. Customs and Border Protection</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/appendixd.pdf" class="ico_pdf"><span hidden="Statistical Methodology of Estimating Petroleum Exports Using Data from U.S. Customs and Border Protection "></span>PDF</a></td>
-
-          </tr>
-
-
-
-          
-          <tr>
-            <td><strong>E</strong></td>
-            <td style="text-align:left;">Errata as of December 22, 2023</td>
-
-            <td></td>
-            <td><a href="WPSR_ErrataSheet.xlsx" class="ico_xls" title="Errata for Weekly Petroleum Status Report ">XLS</a></td>
-            <td><a href="pdf/appendix_e.pdf" class="ico_pdf" title="Errata for Weekly Petroleum Status Report ">PDF</a>
-
-            </td>
-
-          </tr>
-
-
-
-
-
-          <tr>
-            <th colspan="5">Sources and Glossary</th>
-          </tr>
-
-
-          <tr>
-            <td></td>
-            <td style="text-align:left;">Weekly Petroleum Status Report Sources</td>
-
-            <td></td>
-            <td></td>
-
-            <td><a href="pdf/sources.pdf" class="ico_pdf"><span hidden="Weekly Petroleum Status Report Sources "></span>PDF</a></td>
-
-          </tr>
-
-          
-          <tr>
-            <td></td>
-            <td style="text-align:left;"><a href="/tools/glossary/">EIA Glossary</a></td>
-
-            <td></td>
-            <td></td>
-            <td></td>
-
-
-          </tr>
-
-
-        </table>
-
-
-      </div>
-
-
-
-
-      
-            <div class="side_col pub_side right">
-
-
-
-      </div>
-
-      
-    </div>
-                    <!-- start footer -->
-            </div>
-        </div>
-    </div>
-</section>
+</div>
 <footer class="footer">
 	<div class="footer-inner">
 		<div class="l-row  l-two-col-right address-bar">
@@ -1408,7 +1047,7 @@ $(document).ready(function(){
 	<span>
 		<h3><a href="/about/new/">What's New?</a></h3>
 		<ul class="header-whats-new">
-			<li><a href="/electricity/monthly/">Electric Power Monthly</a></li><li class="date">Oct 23, 2026</li><li><a href="/electricity/annual/">Electric Power Annual 2025</a></li><li class="date">Oct 21, 2026</li><li><a href="/electricity/wholesale/">Wholesale Electricity Market Data</a></li><li class="date">Oct 15, 2026</li>		</ul>
+			<li><a href="/petroleum/marketing/monthly/">Petroleum Marketing Monthly</a></li><li class="date">Nov 02, 2026</li><li><a href="/naturalgas/monthly/">Natural Gas Monthly</a></li><li class="date">Oct 30, 2026</li><li><a href="/petroleum/supply/monthly/">Petroleum Supply Monthly</a></li><li class="date">Oct 30, 2026</li>		</ul>
 	</span>
 </div>				</div>
 				<div class="column">
@@ -1439,28 +1078,7 @@ $(document).ready(function(){
 			</div>
 		</div>
 	</div>
-</div>
-<script>
-	$('#outerX').removeAttr('id');
-	$('.l-outer-wrapper').attr('id', 'outerX');
-</script>
-<script defer>
-	Fancybox.bind("a.lightbox", {
-		type: "iframe",
-		preload: false,
-		width: 940,
-	});
-</script>
-<script src='/global/scripts/eia-scripts.min.js?v=10.14.26'></script>
-<script>
-function MM_jumpMenuGo(objId, targ, restore) { 
-	var selObj = null; with (document) {
-		if (getElementById) selObj = getElementById(objId);
-		if (selObj) eval(targ + ".location='" + selObj.options[selObj.selectedIndex].value + "'");
-		if (restore) selObj.selectedIndex = 0;
-	}
-}
-</script>  </div>
-  </body>
+</div><script src="/global/scripts/global.min.js?v=09.02.26"></script>
+</body>
 
 </html>
