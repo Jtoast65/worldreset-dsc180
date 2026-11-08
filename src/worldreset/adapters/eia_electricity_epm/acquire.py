@@ -21,6 +21,7 @@ from worldreset.adapters.eia_electricity_epm.adapter import (
     PAGE_URL,
     REVISED,
     SCOPE,
+    last_modified_file,
     page_release,
     parse_issue,
     shift,
@@ -61,6 +62,7 @@ def _filtered_zip(body: bytes, members: list[str]) -> bytes:
 
 
 def _capture_zip(raw_root: Path, name: str, url: str, tables: list[str] | None) -> None:
+    _capture_last_modified(raw_root, name, url)
     filename = zip_file(name)
     if not tables:
         capture_url(raw_root, filename, url, max_bytes=64 * 1024 * 1024, timeout=120.0)
@@ -75,6 +77,17 @@ def _capture_zip(raw_root: Path, name: str, url: str, tables: list[str] | None) 
     record_capture(raw_root, filename, url, _filtered_zip(response.content, tables),
                    captured_at=datetime.now(UTC), content_type=response.headers.get("content-type"),
                    final_url=f"{url}#filtered=members={','.join(tables)}")
+
+
+def _capture_last_modified(raw_root: Path, name: str, url: str) -> None:
+    """Save the ZIP's ``Last-Modified`` header, when the archive copy went up: the evidence that
+    a table EIA rewrote after release was public (a member's date is only when it was written).
+    A later rerun that sees another value refuses to overwrite it (``record_capture``)."""
+    response = httpx.head(url, follow_redirects=True, timeout=60.0,
+                          headers={"User-Agent": "WorldReset-research/0.1 (source archive capture)"})
+    response.raise_for_status()
+    record_capture(raw_root, last_modified_file(name), url, response.headers["last-modified"].encode("ascii"),
+                   captured_at=datetime.now(UTC), content_type="text/plain")
 
 
 def dating_copies(raw_root: Path, months: list[str], *, tries: int = 10) -> list[str]:

@@ -119,7 +119,8 @@ sections give the exact requests.
   the members `Table_5_03.xlsx`, `Table_5_06_A.xlsx`, `Table_6_01.xlsx` and `Table_6_06.xlsx` byte
   for byte with their dates (sidecar `url`: the ZIP URL plus `#filtered=members=...`), today's EPM
   page and the Wayback copies of it of 2026-09-30 and 2026-10-30 that date the two issues,
-  captured 2026-11-08T02:02Z by `acquire.py`.
+  captured 2026-11-08T02:02Z by `acquire.py`, and each ZIP's `Last-Modified` header
+  (`<name>.zip.last-modified`), captured 2026-11-08.
 
 ## Licenses and attribution
 

@@ -9,6 +9,7 @@ import json
 import shutil
 import zipfile
 from datetime import UTC, date, datetime
+from email.utils import format_datetime
 from pathlib import Path
 from typing import Any
 
@@ -109,9 +110,18 @@ def _capture(raw_root: Path, filename: str, body: bytes | str, url: str) -> str:
     return filename
 
 
-def _issue(raw_root: Path, name: str, members: dict[str, tuple[tuple[list[list[Any]], list[str]], tuple[int, ...]]]) -> None:
+def _issue(raw_root: Path, name: str, members: dict[str, tuple[tuple[list[list[Any]], list[str]], tuple[int, ...]]],
+           uploaded: str | None = "") -> None:
+    """An issue's ZIP and its ``Last-Modified`` capture: ``uploaded`` (an HTTP date), by default
+    noon UTC of the day its last member was written, or none at all."""
+    url = f"{PAGE_URL}archive/{name}.zip"
     _capture(raw_root, f"{name}.zip", _zip({member: (_book(*table), written) for member, (table, written) in members.items()}),
-             f"{PAGE_URL}archive/{name}.zip")
+             url)
+    if uploaded == "":
+        uploaded = format_datetime(datetime(*max(written for _, written in members.values())[:3], 12, tzinfo=UTC),
+                                   usegmt=True)
+    if uploaded is not None:
+        _capture(raw_root, f"{name}.zip.last-modified", uploaded, url)
 
 
 def _page(raw_root: Path, stamp: str, html: str) -> str:
@@ -210,23 +220,33 @@ def test_an_issue_is_dated_by_the_copy_naming_its_data_month(tmp_path: Path, pag
     assert {record.payload["data_month"] for record in run.records} == {"2022-04"}
 
 
-@pytest.mark.parametrize(("name", "page", "members", "expect", "gaps"), [
-    # may2026: released 2026-05-21; EIA rewrote 5.6.A on 2026-06-02 and posted its notice on
-    # 2026-06-03. 5.6.A opens at the notice and its first print is a Gap; 6.4 was not re-issued.
+@pytest.mark.parametrize(("name", "page", "members", "uploaded", "expect", "gaps"), [
+    # may2026: released 2026-05-21; EIA rewrote 5.6.A on 2026-06-02, the ZIP went up on 06-03
+    # 13:54 GMT and the notice is dated 06-03. 5.6.A opens at the notice and its first print is a
+    # Gap; 6.4 was not re-issued.
     ("may2026", PAGE_2026,
      {"Table_5_06_A.xlsx": (MAY2026_5_6_A, (2026, 6, 2, 13, 8, 34)), "Table_6_04.xlsx": (MAY2026_6_4, (2026, 5, 19, 12, 4, 14))},
+     "Wed, 03 Jun 2026 13:54:00 GMT",
      {"5.6.A:Maryland:Residential / March 2026": ("2026-06-03", "reissued_after_release", "#notice_date=2026-06-03"),
       "6.4:2026-01:1998:2": ("2026-05-21", None, "#release_date=2026-05-21")},
      [("may2026.zip#Table_5_06_A.xlsx", "first_print_before_revision_not_captured")]),
-    # august2024: released 2024-08-23; EIA rewrote 6.5 on 2024-08-27 with no notice: it opens
-    # then, and nothing says its first print differed.
+    # august2024: released 2024-08-23; EIA rewrote 6.5 on 2024-08-27 and the ZIP went up that day
+    # (13:49 GMT), with no notice: it opens then, and the first print it replaced is a Gap.
     ("august2024", PAGE_2024, {"Table_6_05.xlsx": (AUGUST2024_6_5, (2024, 8, 27, 7, 19, 28))},
-     {"6.5:64239:7V1": ("2024-08-27", "reissued_after_release", "#member=Table_6_05.xlsx&written=2024-08-27")}, []),
-], ids=["may2026-noticed", "august2024-unnoticed"])
+     "Tue, 27 Aug 2024 13:49:00 GMT",
+     {"6.5:64239:7V1": ("2024-08-27", "reissued_after_release", "#last_modified=Tue,%2027%20Aug%202024%2013:49:00%20GMT")},
+     [("august2024.zip#Table_6_05.xlsx", "first_print_before_revision_not_captured")]),
+    # september2022's shape: a member written one day and the ZIP up the next (6.5 written
+    # 2022-09-28, Last-Modified 09-29 17:56:53 GMT). The member's date is not when it was public.
+    ("august2024", PAGE_2024, {"Table_6_05.xlsx": (AUGUST2024_6_5, (2024, 8, 27, 7, 19, 28))},
+     "Thu, 29 Aug 2024 17:56:53 GMT",
+     {"6.5:64239:7V1": ("2024-08-29", "reissued_after_release", "#last_modified=Thu,%2029%20Aug%202024%2017:56:53%20GMT")},
+     [("august2024.zip#Table_6_05.xlsx", "first_print_before_revision_not_captured")]),
+], ids=["may2026-noticed", "august2024-unnoticed", "uploaded-after-written"])
 def test_a_table_eia_rewrote_after_release_opens_when_it_was_rewritten(
-        tmp_path: Path, name: str, page: str, members: dict[str, Any],
+        tmp_path: Path, name: str, page: str, members: dict[str, Any], uploaded: str,
         expect: dict[str, tuple[str, str | None, str]], gaps: list[tuple[str, str]]) -> None:
-    _issue(tmp_path, name, members)
+    _issue(tmp_path, name, members, uploaded)
     selection = {"issues": [name], "pages": [_page(tmp_path, "20260531021439", page)],
                  "notice": _capture(tmp_path, "page/revision-notice-20261106.html", NOTICE,
                                     f"{PAGE_URL}includes/revision-notice.php")}
@@ -297,6 +317,11 @@ def test_layout_problems_are_gaps_and_other_errors_raise(tmp_path: Path) -> None
     _capture(tmp_path / "broken", "june2022.zip", _zip({"Table_5_03.xlsx": (b"not a workbook", (2022, 7, 1, 0, 0, 0))}),
              f"{PAGE_URL}archive/june2022.zip")
     _page(tmp_path / "broken", "20220708220543", PAGE_2022_JULY)
+    # Without the ZIP's Last-Modified capture a re-issue could not be dated: the issue is a Gap.
+    missing = EiaElectricityEpmAdapter(tmp_path / "broken", selection).run(run_id="t")
+    assert not missing.records and [gap.reason for gap in missing.gaps] == ["capture_unavailable:FileNotFoundError"]
+    _capture(tmp_path / "broken", "june2022.zip.last-modified", "Fri, 01 Jul 2022 15:47:42 GMT",
+             f"{PAGE_URL}archive/june2022.zip")
     with pytest.raises(zipfile.BadZipFile):
         EiaElectricityEpmAdapter(tmp_path / "broken", selection).run(run_id="t")
 

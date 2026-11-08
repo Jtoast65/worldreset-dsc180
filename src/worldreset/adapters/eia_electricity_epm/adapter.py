@@ -13,10 +13,12 @@ Under the raw root each issue is ``<name>.zip`` holding ``Table_<n>_<nn>[_<X>].x
 issue is visible at the end of its release day in New York, the day a page copy states for the
 issue's data month (two months before its name: "Data for August 2026 Release Date: October 23,
 2026" dates october2026). An issue no copy dates is a Gap and has no Records. A table EIA wrote
-after the release day (a re-issue: the ZIP member's own date is later) opens at the end of that
-day, or of the day of EIA's revision notice when that is later; where the notice says the tables
-changed (``REVISED``), the first print they replaced is a Gap. The notice page is the selection's
-``notice`` capture.
+after the release day (a re-issue: the ZIP member's own date is later) replaced the first print,
+which is a Gap; it opens at the end of the latest of three days: the day EIA wrote it, the day the
+archive ZIP went up (its ``Last-Modified``, saved beside the ZIP as ``<name>.zip.last-modified``)
+and the day of EIA's revision notice for the issue (``REVISED``; the notice page is the
+selection's ``notice`` capture). A member's date is only when EIA wrote the file: september2022's
+6.5 was written on 2022-09-28 but went up on 09-29 and was announced on 09-30.
 """
 
 from __future__ import annotations
@@ -26,8 +28,10 @@ import re
 import zipfile
 from dataclasses import dataclass
 from datetime import date, datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import openpyxl
 
@@ -42,7 +46,7 @@ from worldreset.core.time_rules import end_of_day
 
 SOURCE_ID = "eia-electricity-epm"
 ARCHETYPE = "numeric_releases"
-ADAPTER_VERSION = "eia-electricity-epm-v2"      # raise it whenever a parsing or time rule changes
+ADAPTER_VERSION = "eia-electricity-epm-v3"      # raise it whenever a parsing or time rule changes
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
           "october", "november", "december"]
 # EPM prints September as "Sept" in its period rows.
@@ -61,12 +65,16 @@ WINDOWS = {"Current Month": (0, 0), "Year to Date": (None, 0), "Past 12 Months":
            "Next Month": (1, 1), "Next 12 Months": (1, 12), "At End of Next Month": (1, 1),
            "At End of Next 12 Months": (12, 12)}
 # EIA's revision notices (https://www.eia.gov/electricity/monthly/includes/revision-notice.php)
-# that name a scoped table, by issue: the day the corrected tables went up. june2017's notice
-# (April 2017 small scale solar, Tables 1.1, 6.1, 6.1.A/B, 6.2.B) carries no date; the EPM page
-# then printed "Re-release date: June 29, 2017". july2017: 1.1, 6.1, 6.1.A/B, 6.2.A-C, 6.3,
-# 6.5-6.7.B; march2020: 6.7.A-C; may2026: 5.6.A/B (dated June 3, members written June 2).
+# for issues whose scoped tables were rewritten after release, by issue: the notice's day.
+# june2017's notice (April 2017 small scale solar, Tables 1.1, 6.1, 6.1.A/B, 6.2.B) carries no
+# date; the EPM page then printed "Re-release date: June 29, 2017". july2017: 1.1, 6.1, 6.1.A/B,
+# 6.2.A-C, 6.3, 6.5-6.7.B; march2020: 6.7.A-C; may2026: 5.6.A/B (dated June 3, members written
+# June 2). october2017 (coal tables; every member rewritten 10-27, the ZIP up 10-30) and
+# september2022 (coal tables; 6.5 rewritten with them on 09-28, the ZIP up 09-29) name no scoped
+# table, but their scoped tables were rewritten and went up with the notice.
 REVISED = {"june2017": date(2017, 6, 29), "july2017": date(2017, 7, 31),
-           "march2020": date(2020, 4, 2), "may2026": date(2026, 6, 3)}
+           "october2017": date(2017, 10, 30), "march2020": date(2020, 4, 2),
+           "september2022": date(2022, 9, 30), "may2026": date(2026, 6, 3)}
 _NAME = re.compile(r"([a-z]+)(\d{4})")
 _DATA_FOR = re.compile(rf"Data for ({_MONTH_NAME}) (\d{{4}})", re.IGNORECASE)
 # "Release Date:" (2017-2018, 2020-) or "Release date:" (2019-2020); never "Next Release Date:"
@@ -349,6 +357,7 @@ class EiaElectricityEpmAdapter:
             try:
                 capture = recorder.load(zip_file(issue.name))
                 archive = zipfile.ZipFile(capture.path)
+                uploaded = uploaded_day(recorder.load(last_modified_file(issue.name)))
             except (OSError, ValueError, zipfile.BadZipFile) as error:
                 recorder.gap(zip_file(issue.name), f"capture_unavailable:{type(error).__name__}",
                              vintage_range=(issue.month, issue.month))
@@ -368,9 +377,10 @@ class EiaElectricityEpmAdapter:
                         recorder.gap(f"{capture.locator}#{member.filename}", f"layout_unrecognised:{error}",
                                      vintage_range=(issue.month, issue.month))
                         continue
-                    timing = _opening(issue, released[issue.data_month], member, capture.url, notice_url)
+                    timing = _opening(issue, released[issue.data_month], member, capture.url, uploaded,
+                                      notice_url)
                     available, evidence, reissued = timing
-                    if reissued and issue.name in REVISED:
+                    if reissued:
                         recorder.gap(f"{capture.locator}#{member.filename}", "first_print_before_revision_not_captured",
                                      vintage_range=(issue.month, issue.month))
                     provenance = capture.as_provenance() | {"member": member.filename}
@@ -423,22 +433,35 @@ class EiaElectricityEpmAdapter:
         return released
 
 
+def last_modified_file(name: str) -> str:
+    """The capture of the archive ZIP's ``Last-Modified`` header, saved beside the ZIP."""
+    return f"{zip_file(name)}.last-modified"
+
+
+def uploaded_day(capture: Any) -> tuple[date, str]:
+    """(New York day, reference) of the ZIP's ``Last-Modified``: when the archive copy went up."""
+    header = capture.path.read_text(encoding="ascii").strip()
+    day = parsedate_to_datetime(header).astimezone(ZoneInfo(ZONE)).date()
+    return day, f"{capture.url}#last_modified={header.replace(' ', '%20')}"
+
+
 def _opening(issue: Issue, release: tuple[date, str], member: zipfile.ZipInfo, zip_url: str,
-             notice_url: str | None) -> tuple[datetime, AvailabilityEvidence, str | None]:
+             uploaded: tuple[date, str], notice_url: str | None) -> tuple[datetime, AvailabilityEvidence, str | None]:
     """(available_at, evidence, flag) of one table of an issue: the end of the issue's release
-    day in New York; for a table EIA wrote on a later day (a re-issue), the end of that day, or
-    of the day of EIA's revision notice for the issue when that is later still."""
+    day in New York; for a table EIA wrote on a later day (a re-issue), the end of the latest of
+    the day it was written, the day the ZIP went up and the day of EIA's revision notice."""
     day, page_url = release
     # The ZIP member's date is EIA's local date; read as a New York day it is never early.
     written = date(*member.date_time[:3])
     if written <= day:
         return end_of_day(day, ZONE), AvailabilityEvidence(
             "day", "source_declared_time", f"{page_url}#release_date={day.isoformat()}", ZONE), None
+    # On a tie the stated notice wins as the reference, then the upload, then the member date.
+    candidates = [uploaded, (written, f"{zip_url}#member={member.filename}&written={written.isoformat()}")]
     noticed = REVISED.get(issue.name)
-    if noticed is not None and noticed > written:
-        opened, reference = noticed, f"{notice_url}#notice_date={noticed.isoformat()}"
-    else:
-        opened, reference = written, f"{zip_url}#member={member.filename}&written={written.isoformat()}"
+    if noticed is not None:
+        candidates.insert(0, (noticed, f"{notice_url}#notice_date={noticed.isoformat()}"))
+    opened, reference = max(candidates, key=lambda candidate: candidate[0])
     return end_of_day(opened, ZONE), AvailabilityEvidence(
         "day", "source_declared_time", reference, ZONE), "reissued_after_release"
 
