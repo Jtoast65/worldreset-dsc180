@@ -8,7 +8,7 @@ between tags removed.
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, time
 from pathlib import Path
 from typing import Any
 
@@ -328,6 +328,16 @@ def test_a_wayback_copy_the_archive_will_not_serve_is_a_gap(tmp_path: Path, monk
     assert [(gap.locator, gap.reason) for gap in run.gaps] == [
         ("wayback/20260118223951/schedule.php", "schedule_unavailable:FileNotFoundError")]
     assert len(run.records) == 1
+
+
+@pytest.mark.parametrize("row", [
+    "<tr><td>January 17, 2025</td><td>January 23, 2025</td><td>Thursday</td><td>12:00 p.m.</td></tr>",
+    "<tr><td>Jan. 17, 2025</td><td>Jan 23, 2025</td><td>Thursday</td><td>12:00 p.m.</td></tr>",
+    "<tr><td>Sept. 12, 2025</td><td>Sept. 18, 2025</td><td>Thursday</td><td>12:00 p.m.</td></tr>",
+])
+def test_a_schedule_row_reads_written_out_and_abbreviated_months(row: str) -> None:
+    from worldreset.adapters._eia.wpsr import schedule_exceptions
+    assert list(schedule_exceptions(f"<table>{row}</table>").values()) == [time(12, 0)]
 
 
 def test_without_a_schedule_copy_a_release_is_gated_at_the_end_of_its_day(tmp_path: Path) -> None:

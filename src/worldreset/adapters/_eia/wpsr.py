@@ -33,7 +33,15 @@ def text_of(markup: str) -> str:
 
 
 def _long_date(text: str) -> date:
-    return datetime.strptime(text.replace(".", ""), "%B %d, %Y").date()   # noqa: DTZ007 (a day)
+    """A day written out ("January 8, 2019") or abbreviated ("Jan. 8, 2019", "Sept. 8, 2019"):
+    EIA's pages print both, and a schedule row is read with whatever it holds."""
+    text = text.replace(".", "").replace("Sept ", "Sep ")
+    for form in ("%B %d, %Y", "%b %d, %Y"):
+        try:
+            return datetime.strptime(text, form).date()   # noqa: DTZ007 (a day)
+        except ValueError:
+            continue
+    raise ValueError(f"not a date: {text!r}")
 
 
 def issue_url(folder: str) -> str:
