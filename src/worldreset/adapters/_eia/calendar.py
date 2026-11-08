@@ -1,14 +1,16 @@
 """U.S. federal holidays and business days, as the EIA weekly release rules use them.
 
 Holidays are the eleven federal holidays (Juneteenth from 2021), moved to the Friday before or
-the Monday after when they fall on a weekend, plus the whole-day closures of federal offices by
-executive order inside the replay window.
+the Monday after when they fall on a weekend, Inauguration Day (EIA works in the Washington, DC
+area), and the whole-day closures of federal offices by executive order inside the replay window.
 """
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import date, timedelta
 from functools import cache
+from typing import Any
 
 # Federal offices closed for the whole day by executive order (or a national day of mourning).
 EXECUTIVE_CLOSURES = frozenset({
@@ -41,6 +43,12 @@ def federal_holidays(year: int) -> frozenset[date]:
             _observed(date(year, 12, 25))}
     if year >= 2021:
         days.add(_observed(date(year, 6, 19)))
+    if year % 4 == 1:
+        # Inauguration Day is a holiday for federal employees in the Washington, DC area, EIA
+        # included (5 U.S.C. 6103(c)); on a Sunday it moves to Monday the 21st, on a Saturday it
+        # is not moved. EIA shifted its releases for it: the WPSR of 2021-01-22 came out a Friday.
+        inauguration = date(year, 1, 20)
+        days.add(inauguration + timedelta(1) if inauguration.weekday() == 6 else inauguration)
     days.add(_observed(date(year + 1, 1, 1)))
     return frozenset(day for day in days | EXECUTIVE_CLOSURES if day.year == year)
 
@@ -59,3 +67,11 @@ def nth_business_day_from(day: date, n: int) -> date:
             if not n:
                 return day
         day += timedelta(1)
+
+
+def selected_days(selection: Mapping[str, Any]) -> tuple[date, date]:
+    """The inclusive ``start_day`` .. ``end_day`` a selection names."""
+    start, end = date.fromisoformat(selection["start_day"]), date.fromisoformat(selection["end_day"])
+    if end < start:
+        raise ValueError("end_day is before start_day")
+    return start, end

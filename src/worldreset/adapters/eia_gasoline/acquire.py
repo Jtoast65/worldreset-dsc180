@@ -7,9 +7,9 @@ from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
-from worldreset.adapters._eia.wayback import capture_copies
+from worldreset.adapters._eia.calendar import selected_days
+from worldreset.adapters._eia.wayback import capture_copies, capture_listing
 from worldreset.adapters.capture import capture_url, write_selection
-from worldreset.adapters.eia_gasoline.adapter import selected_days
 
 ALL_SERIES = "pswrgvwall.xls"
 
@@ -31,16 +31,19 @@ SAMPLE: dict[str, Any] = {"file": "EMM_EPMR_PTE_NUS_DPGw.xls", "start_day": "202
 
 def acquire(raw_root: Path, selection: Mapping[str, Any], *,
             contact_email: str | None = None) -> dict[str, Any]:
-    """Capture today's workbook named by ``file``; with ``"wayback": true``, also every distinct
-    archived copy of it from the selection's start to a week after its end, listed in the
-    written selection as ``copies``. ``contact_email`` is unused (EIA asks for none)."""
+    """Capture today's workbook named by ``file``; with ``"wayback": true``, also the Archive's
+    listing of every capture of it (revisits included) and every distinct archived copy, from
+    the selection's start to a week after its end, written into the selection as ``listing``
+    and ``copies``. ``contact_email`` is unused (EIA asks for none)."""
     del contact_email
     chosen = dict(selection)
     start, end = selected_days(chosen)
-    capture_url(raw_root, chosen["file"], file_url(chosen["file"]), max_bytes=64 * 1024 * 1024)
+    url = file_url(chosen["file"])
+    capture_url(raw_root, chosen["file"], url, max_bytes=64 * 1024 * 1024)
     if chosen.pop("wayback", False):
-        chosen["copies"] = capture_copies(raw_root, file_url(chosen["file"]), chosen["file"],
-                                          start=start.strftime("%Y%m%d"),
-                                          end=(end + timedelta(7)).strftime("%Y%m%d"))
+        first, last = start.strftime("%Y%m%d"), (end + timedelta(7)).strftime("%Y%m%d")
+        chosen["listing"] = capture_listing(raw_root, url, f"wayback/cdx-{first}-{last}.json",
+                                            start=first, end=last)
+        chosen["copies"] = capture_copies(raw_root, url, chosen["file"], start=first, end=last)
     write_selection(raw_root, chosen)
     return chosen
