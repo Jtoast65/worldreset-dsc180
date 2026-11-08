@@ -10,7 +10,7 @@ def title(record: Record) -> str | None:
     """"STEO 2025-01: WTIPUUS West Texas Intermediate Spot Average, 2025-06 (forecast)"; a repost
     says so ("STEO 2024-06 repost: ...")."""
     p = record.payload
-    if not {"series", "observed_month", "issue_month"} <= p.keys():     # the registry checks sparse payloads
+    if not {"series", "name", "observed_month", "issue_month", "kind", "post"} <= p.keys():   # sparse payloads
         return None
     repost = " repost" if p["post"] == "repost" else ""
     return f"STEO {p['issue_month']}{repost}: {p['series']} {p['name']}, {p['observed_month']} ({p['kind']})"
@@ -39,10 +39,11 @@ SPEC = SourceSpec(
         "time_semantics": "Each issue is visible on its release day at 12:15 New York; a repost "
                           "from the time its correction notice states.",
         "versions": "replace", "version_fields": ["issue_month"], "form": "table",
-        "table": {"columns": [("month", "observed_month"), ("series", "series"), ("value", "value"),
-                              ("kind", "kind"), ("issue", "issue_month"), ("post", "post"),
-                              ("unit", "unit")],
-                  "constants": ["name"], "order": ["series", "observed_month"]},
+        # The series name is a column, not a constant: a search over several series shows each.
+        "table": {"columns": [("month", "observed_month"), ("series", "series"), ("name", "name"),
+                              ("value", "value"), ("kind", "kind"), ("issue", "issue_month"),
+                              ("post", "post"), ("unit", "unit")],
+                  "constants": [], "order": ["series", "observed_month"]},
     },
     title=title,
     shape=PayloadShape("values", url_fields=("provenance.url",)),

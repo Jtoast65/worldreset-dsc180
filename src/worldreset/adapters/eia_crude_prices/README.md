@@ -5,7 +5,7 @@ Daily crude oil prices from the U.S. Energy Information Administration's data br
 ## Records
 
 - `payload_kind` is `daily_price`. The payload holds `series`, `name` (EIA's series name), `trade_date` (`YYYY-MM-DD`), `value` (the printed number as text, e.g. `"83.71"`), `unit` (`dollars per barrel`), `release_day` (the WPSR release day that gates it, `YYYY-MM-DD`) and `flag` (`first_print_unverified` on every CL contract value, else null).
-- An empty cell (no trading, e.g. Good Friday) gives no Record.
+- An empty cell (no trading, e.g. Good Friday) gives no Record. EIA's CL files print the previous settlement on nine exchange holidays (2018-01-01, 01-15, 02-19, 05-28, 07-04, 09-03, 11-22, 12-25 and 2019-11-28); those cells are Records as printed: they were public with the release and repeat a real settlement.
 - `license_tag` depends on the series (License and use below): RWTC carries the LSEG tag, RCLC1–RCLC4 the CME tag.
 - No vintages (`versions: None`): 0 of 9,085 WTI days of today's file differ from Wayback copies (Xinyue's check, 2026-10-28). The CL values were not checked that way when the Source was built, hence their flag (Gaps and limits). `logical_key` is `<series>:<trade_date>`, `vintage_key` is `published`; `record_id` is `eia-crude-prices:<series>:<trade_date>`. `observed_at` is 14:30 New York on the trading day (NYMEX settlement time).
 - Filters: `series` (upper-cased) and `trade_date` (a date). `form: "table"`, `SPEC.shape` is `values`. CL settlements after 2024-04-05 come from another Source (the FirstRate bundle), not this one.
@@ -14,7 +14,7 @@ Daily crude oil prices from the U.S. Energy Information Administration's data br
 
 - Rule (precision `day`, basis `source_declared_time`, zone America/New_York): the end of the first Weekly Petroleum Status Report release day on or after the trading day plus two days. EIA posts these daily series with its weekly petroleum data, so a day's price stays hidden until that release; the two days keep a price out of a release that went out before the trading day ended. Reference: `<WPSR archive URL>#wpsr_release=<day>;trade_date=<day>`.
 - The release days are the regular issues the WPSR archive page lists (`archive/<YYYY>/<YYYY_MM_DD>/`, the folder named after its release day; `_eia/wpsr.py`). An off-schedule issue (`2022_06_17_data`, `2023_11_03_data`, named by its week ending) came out together with a regular one and adds no release day.
-- The rule is late, never early: in October 2026 EIA's `RWTCd.xls` already carried the previous day's price (Release Date 10/28/2026, latest data 10/27/2026). Whether it did so throughout 2017–2026 is not checked, so the weekly rule of the Sources sheet stands.
+- The rule is late, never early: all 39 readable Wayback copies of `RWTCd.xls` 2017–2026 carry prices through two days before their Release Date, a listed WPSR day. From August 2026 EIA's Wednesday release already carries Tuesday's price (copies of 2026-08-19, 09-02 and 10-07), so under the d+2 rule Tuesday's price opens a week late.
 - Never the gate: the workbook's Release Date (today's file only names today), its saved time, `Last-Modified`, or our capture time.
 
 ## Selection and Raw captures
