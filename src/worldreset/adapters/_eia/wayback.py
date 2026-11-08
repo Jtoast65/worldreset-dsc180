@@ -12,8 +12,10 @@ served at that moment, which the copies alone (one per run of equal content) can
 The Archive also refuses connections for a while from a client that asks too fast (about 15
 requests a minute), so every request waits ``PAUSE_SECONDS`` and a refused or failed one is retried
 with growing waits. A copy the Archive keeps cutting off midway is skipped after a few tries, like
-a copy it no longer serves. A copy already saved is reused unfetched, so a run that stops can be
-rerun, and a rerun tries the skipped copies again.
+a copy it no longer serves (a 4xx). A copy still refused once every wait is spent (429 or 5xx)
+stops the run instead: skipping it would quietly drop evidence a release day rests on. A copy
+already saved is reused unfetched, so a run that stops can be rerun, and a rerun tries the skipped
+copies again.
 """
 
 from __future__ import annotations
@@ -82,13 +84,18 @@ def list_copies(url: str, *, start: str, end: str, headers: Mapping[str, str] | 
 def capture_copy(raw_root: Path, url: str, timestamp: str, name: str,
                  headers: Mapping[str, str] | None = None) -> str | None:
     """Save one copy as ``wayback/<timestamp>/<name>`` (reused when already saved); None when the
-    Archive lists it but no longer serves it, or keeps cutting it off."""
+    Archive lists it but no longer serves it (a 4xx other than 429), or keeps cutting it off. A
+    429 or 5xx that outlasts every retry raises."""
     filename = f"wayback/{timestamp}/{name}"
     if not (Path(raw_root) / filename).exists():
         try:
             _politely(lambda: capture_url(raw_root, filename, copy_url(timestamp, url), headers=headers,
                                           timeout=120.0))
-        except (httpx.HTTPStatusError, httpx.RemoteProtocolError):
+        except httpx.RemoteProtocolError:
+            return None
+        except httpx.HTTPStatusError as error:
+            if error.response.status_code == 429 or error.response.status_code >= 500:
+                raise
             return None
     return filename
 

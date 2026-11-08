@@ -248,6 +248,27 @@ def test_wayback_requests_are_paced_and_retried_when_refused() -> None:
     assert waits == [pause]
 
 
+@pytest.mark.parametrize(("status", "skipped"), [(404, True), (403, True), (429, False), (503, False)])
+def test_a_copy_the_archive_no_longer_serves_is_skipped_but_a_refused_one_stops_the_run(
+        tmp_path: Path, monkeypatch: Any, status: int, skipped: bool) -> None:
+    import httpx
+
+    from worldreset.adapters._eia import wayback
+
+    def refuse(*args: Any, **kwargs: Any) -> None:
+        request = httpx.Request("GET", args[2])
+        raise httpx.HTTPStatusError(str(status), request=request, response=httpx.Response(status, request=request))
+
+    monkeypatch.setattr(wayback, "capture_url", refuse)
+    monkeypatch.setattr(wayback, "PAUSE_SECONDS", 0.0)
+    monkeypatch.setattr(wayback, "RETRY_WAITS", (0.0,) * 5)
+    if skipped:
+        assert wayback.capture_copy(tmp_path, "https://www.eia.gov/x", "20200101000000", "x.html") is None
+    else:
+        with pytest.raises(httpx.HTTPStatusError):
+            wayback.capture_copy(tmp_path, "https://www.eia.gov/x", "20200101000000", "x.html")
+
+
 def test_a_copy_the_archive_keeps_cutting_off_is_skipped(tmp_path: Path, monkeypatch: Any) -> None:
     import httpx
 
