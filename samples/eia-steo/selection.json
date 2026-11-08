@@ -5,5 +5,9 @@
   "tables": [
     "2tab"
   ],
-  "outlook": "steo-outlook.html"
+  "outlook": "steo-outlook.html",
+  "pages": [
+    "wayback/20250131020123/steo.html"
+  ],
+  "copies": []
 }
