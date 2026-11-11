@@ -36,7 +36,8 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `eia-steo` | 1.3 MB | 1,934 | 0 | 2025-01-14T17:15:00Z (all) | an issue opening at 12:15 New York on the release day a Wayback copy of EIA's page states; a correction notice that did not replace the workbook; history and forecast in one issue |
 | `eia-electricity-930-daily` | 343 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT; AVA's life read from EIA's reference tables; the About page the gate cites |
 | `eia-electricity-epm` | 612 KB | 3,917 | 0 | 2026-09-25T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | two issues dated by Wayback copies of the EPM page; July 2026's first print and revision; year-to-date rows and 6.1's windows named by month; a planned retirement that moves and 13 that leave (tombstones) |
-| total | 5.9 MB (3.1 MB gzipped) | 6,918 | 14 | | |
+| `rtdsm` | 848 KB | 23 | 0 | 2025-10-24T12:30:00Z .. 2025-12-18T13:30:00Z | PCPI vintages 2025M10 (newest month 2025:09, released 2025-10-24 08:30 EDT), 2025M11 (adds no month, no Record) and 2025M12 (November's CPI at 08:30 EST, and October 2025 as a `not_published` Record); the diagonal check against `pcpi_first_second_third.xlsx` |
+| total | 6.7 MB | 6,941 | 14 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -115,6 +116,7 @@ sections give the exact requests.
   every kept row is unchanged. Whole: EIA's reference tables (`EIA930_Reference_Tables.xlsx`), its
   six-month file list (`EIA930_File_List_Meta.csv`), the Grid Monitor's About page and its Wayback
   copy of 2021-10-20, captured 2026-11-08T01:54-55Z. All by `acquire.py` with `"filter": true`.
+- `rtdsm`: `pcpiMvMd.xlsx` and `pcpi_first_second_third.xlsx`, unchanged downloads from the Philadelphia Fed's real-time data files folder, captured 2026-11-11 by `acquire.py` with the sample selection; the selection reads three vintages and observations from 2024:01.
 - `eia-electricity-epm`: filtered copies of the September 2026 and October 2026 table ZIPs, keeping
   the members `Table_5_03.xlsx`, `Table_5_06_A.xlsx`, `Table_6_01.xlsx` and `Table_6_06.xlsx` byte
   for byte with their dates (sidecar `url`: the ZIP URL plus `#filtered=members=...`), today's EPM
