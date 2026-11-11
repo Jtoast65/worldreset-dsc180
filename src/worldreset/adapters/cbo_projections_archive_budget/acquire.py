@@ -13,11 +13,10 @@ from typing import Any
 
 from worldreset.adapters._cbo.acquire import acquire_family
 
-# The sample: both copies of 51118-2019-08, the August 2019 file and the one CBO reposted on
-# September 24, 2019 ("On September 24, 2019, CBO reposted the file again"), which changed Table 1-1.
-SAMPLE: dict[str, Any] = {"family": "51118", "files": [{
+# The sample: both copies of 51118-2019-08, the August 2019 file and the one after CBO reposted it
+# on September 24, 2019, which changed Table 1-1; its URL comes from the data page copy of October 2019.
+SAMPLE: dict[str, Any] = {"family": "51118", "data_page": "20191001", "files": [{
     "vintage": "2019-08",
-    "url": "https://www.cbo.gov/system/files/2019-08/51118-2019-08-budgetprojections.xlsx",
     "report": {"title": "An Update to the Budget and Economic Outlook: 2019 to 2029", "day": "2019-08-21"},
     "timestamps": ["20190903135617", "20190930185047"]}]}
 
