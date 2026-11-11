@@ -29,6 +29,7 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `reddit-submissions` | 684 KB | 73 | 0 | 2026-08-01T00:40:50Z .. 2026-08-02T23:03:10Z | link and self posts opening at their creation; a page chain with an overlap copy; submissions removed at capture or restored later give no Record and no Gap; a day with no submissions |
 | `reddit-comment-bundles` | 505 KB | 24 | 0 | 2019-06-15T23:59:59.999999Z .. 2026-08-02T23:59:59.999999Z | 194 comments bundled under the hourly 16k rule: 5 bundles close at an hour end, 19 at the end of their UTC day; a day archived 108 days late, whose two edited comments are bundled at their edit times |
 | `treasury-rates` | 18 KB | 254 | 0 | 2018-10-01T22:00:00Z .. 2018-10-31T22:00:00Z | par yields open at 18:00 New York; the `2 Mo` tenor gives Records only from its first day, 2018-10-16 |
+| `spf` | 3.4 MB | 193 | 31 | 2025-02-15T04:59:59.999999Z .. 2025-05-17T03:59:59.999999Z | survey 2025Q1: every workbook value matches the release PDF except RGDP 2028, which the 2025-05-16 erratum changed (printed 25291, then 25297.09); the 31 Gaps are workbook sheets with no label yet (`unknown_variable`) |
 | `ecb-fx` | 642 KB | 224 | 0 | 2022-02-24T15:00:00Z .. 2022-03-04T15:00:00Z | reference rates open at 16:00 Frankfurt; RUB, last quoted 2022-03-01, then a `missing` Record per day |
 | `eia-gasoline` | 128 KB | 12 | 0 | 2025-03-17T21:00:00Z .. 2025-06-03T14:00:00Z | the switch from Monday 17:00 to Tuesday 10:00 (week of 2025-04-07) and a holiday week |
 | `eia-crude-prices` | 1.1 MB | 18 | 0 | 2024-03-28T03:59:59.999999Z .. 2024-04-11T03:59:59.999999Z | each day's WTI spot and CL1 price opens with the first weekly report two or more days later; Good Friday 2024 has no price and no Record; CL's last days at EIA |
@@ -88,6 +89,8 @@ sections give the exact requests.
     and 23:00 and 2026-08-02 20:00 and 23:00 UTC, every other bundle at the end of its day. The
     texts hold 234 to 20,105 characters, so none is cut into pieces.
 
+- `spf`: `spf-release-dates.txt`, `medianLevel.xlsx`, `medianGrowth.xlsx` and `pdf/spfq125.pdf` from
+  `www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/survey-of-professional-forecasters/`, captured 2026-11-11 by `acquire.py`.
 - `treasury-rates`: `2018.csv`, the 2018 daily par yield curve CSV of
   `home.treasury.gov/resource-center/data-chart-center/interest-rates/` (the exact request is in its
   sidecar), captured 2026-10-29T00:00Z; the selection reads October 2018.
@@ -149,6 +152,7 @@ of `samples/`.
   `eia-electricity-930-daily`, `eia-electricity-epm`): U.S. government publications in the public
   domain. Acknowledge the U.S. Energy Information Administration with the publication date where
   values are shown.
+- `spf`: Federal Reserve Bank of Philadelphia; cite the Philadelphia Fed as the source.
 - `treasury-rates`: a U.S. government work in the public domain; no obligations.
 - `ecb-fx`: the ECB's reference rates, free to reuse with the source cited ("Source: ECB
   statistics"), reproduced accurately, and saying when they were changed.
