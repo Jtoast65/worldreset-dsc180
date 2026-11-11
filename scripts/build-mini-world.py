@@ -89,6 +89,9 @@ EXAMPLES = (
     # ECB reference rates open at 16:00 Frankfurt; a minute before, only the previous day's.
     Example("ecb-fx", "ECB reference rate USD per EUR 2022-03-04", _at("2022-03-04T15:01:00Z"),
             "ecb-fx:USD:2022-03-04", _at("2022-03-04T15:00:00Z")),
+    # A scheduled ECB decision opens at 14:15 Frankfurt from 2022-07-21 (13:45 before).
+    Example("ecb-decisions", "ECB deposit facility rate decision September 2024",
+            _at("2024-09-12T12:16:00Z"), "ecb-decisions:mp240912", _at("2024-09-12T12:15:00Z")),
     # Retail gasoline in the Tuesday 10:00 era, after the Memorial Day week.
     Example("eia-gasoline", "Weekly U.S. Regular Retail Gasoline Prices week of 2025-06-02",
             _at("2025-06-03T14:01:00Z"), "eia-gasoline:EMM_EPMR_PTE_NUS_DPG:2025-06-02",
