@@ -62,6 +62,7 @@ class Example:
     expect: str
     opens: datetime              # the expected Record's Available-at, stated, not read back
     sort: str | None = None      # None: by relevance
+    filters: dict[str, Any] | None = None   # e.g. a table kind of a documents-form Source
 
 
 def _at(text: str) -> datetime:
@@ -70,6 +71,17 @@ def _at(text: str) -> datetime:
 
 # One search per Source, at an As-of time shortly after the Record it expects became visible.
 EXAMPLES = (
+    # The December 2025 final printed 1.9%; Eurostat's correction to 2.0 opens at the end of
+    # 2026-02-06 Luxembourg, so before it the printed value is the latest.
+    Example("eurostat-releases", "HICP All-items euro area 2025-12 FIN", _at("2026-02-07T00:00:00Z"),
+            "eurostat-releases:hicp:CP00:EA:2025-12:FIN-corrected-2026-02-06",
+            _at("2026-02-06T22:59:59.999999Z"), filters={"payload_kind": "hicp", "geo": "EA", "coicop": "CP00",
+                                                          "month": "2025-12"}),
+    # The database update of 2025-10-20 revised euro area GDP 2025-Q1; it opens at the end of
+    # that day in Luxembourg, after the t+65 vintage of 2025-09-05.
+    Example("eurostat-gdp", "euro area real GDP 2025:Q1", _at("2025-10-21T00:00:00Z"),
+            "eurostat-gdp:EA:SCA:CLV05_MEUR:B1GQ:2025:Q1:2025-10-20",
+            _at("2025-10-20T21:59:59.999999Z")),
     # An article captured on 2 August opens at the end of that UTC day, after those of 1 August.
     Example("forecast-news", "wildfires evacuations", _at("2026-08-03T00:00:00Z"),
             "forecast-news:3394a25f73270de1de24eb9b48816e6b38251a1e17bea71bb44371b68a9a7335",
@@ -182,7 +194,8 @@ def run_example(service: ResearchService, example: Example, as_of: datetime | No
                 limit: int = TOP) -> dict[str, Any]:
     """The example's search at ``as_of`` (default: its own As-of time)."""
     return service.search(SearchRequest(context={"as_of": as_of or example.as_of}, query=example.query,
-                                         source=example.source, sort=example.sort, limit=limit))
+                                         source=example.source, sort=example.sort, limit=limit,
+                                         **({"filters": example.filters} if example.filters else {})))
 
 
 def _when(instant: datetime) -> str:
