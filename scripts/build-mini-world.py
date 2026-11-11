@@ -113,6 +113,10 @@ EXAMPLES = (
             _at("2026-09-25T04:01:00Z"),
             "eia-electricity-epm:5.6.A:California:Residential / July 2026:2026-09",
             _at("2026-09-25T03:59:59.999999Z")),
+    # The 2025Q1 survey's 2028 real GDP median as the erratum of 2025-05-16 changed it (printed
+    # 25291, then 25297.09), open from the end of that day in New York.
+    Example("spf", "SPF 2025:Q1 Real GDP (RGDP) 2028", _at("2025-05-17T04:00:00Z"),
+            "spf:2025Q1|RGDP|2028:2025-05-16", _at("2025-05-17T03:59:59.999999Z")),
 )
 
 
