@@ -113,6 +113,10 @@ EXAMPLES = (
             _at("2026-09-25T04:01:00Z"),
             "eia-electricity-epm:5.6.A:California:Residential / July 2026:2026-09",
             _at("2026-09-25T03:59:59.999999Z")),
+    # October 2025 CPI was never collected: the first vintage that shows the hole, PCPI25M12,
+    # opens at the BLS release of November's CPI, 2025-12-18 08:30 New York.
+    Example("rtdsm", "RTDSM PCPI 2025:10 vintage PCPI25M12", _at("2025-12-18T13:31:00Z"),
+            "rtdsm:PCPI:2025:10:PCPI25M12", _at("2025-12-18T13:30:00Z")),
 )
 
 
