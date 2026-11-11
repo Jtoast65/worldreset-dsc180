@@ -36,7 +36,9 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `eia-steo` | 1.3 MB | 1,934 | 0 | 2025-01-14T17:15:00Z (all) | an issue opening at 12:15 New York on the release day a Wayback copy of EIA's page states; a correction notice that did not replace the workbook; history and forecast in one issue |
 | `eia-electricity-930-daily` | 343 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT; AVA's life read from EIA's reference tables; the About page the gate cites |
 | `eia-electricity-epm` | 612 KB | 3,917 | 0 | 2026-09-25T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | two issues dated by Wayback copies of the EPM page; July 2026's first print and revision; year-to-date rows and 6.1's windows named by month; a planned retirement that moves and 13 that leave (tombstones) |
-| total | 5.9 MB (3.1 MB gzipped) | 6,918 | 14 | | |
+| `eurostat-releases` | 1.3 MB | 1,174 | 6: `first_print_not_captured` | 2020-12-08T10:00:00Z .. 2026-03-03T22:59:59.999999Z | five releases from the euro-indicators feed (pages 1-2) at 11:00 Luxembourg; HICP 2025-12 (prc_hicp_fp) and 2026-01 (prc_hicp_fpd, ECOICOP 2) rows as flash then final; 2025-12 FIN printed 1.9 and corrected to 2.0 at the end of 2026-02-06; the 2026-02-05 corrigendum and the 2026-03-03 update; the PDF of 2-08122020-ap re-uploaded 2020-12-17 |
+| `eurostat-gdp` | 412 KB | 2 | 0 | 2025-09-05T09:00:00Z .. 2025-10-20T21:59:59.999999Z | euro area real GDP 2025-Q1 at a GDP release REVDATE (t+65, 11:00 Luxembourg) and a database-update REVDATE (end of day Luxembourg) that revised it; q/q and y/y computed inside each vintage; the feed page that names the release days |
+| total | 7.6 MB | 8,094 | 20 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.

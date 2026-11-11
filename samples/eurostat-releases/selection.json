@@ -1,0 +1,32 @@
+{
+  "feed_pages": [
+    "feed/page-1.xml",
+    "feed/page-2.xml"
+  ],
+  "start_day": "2020-12-01",
+  "end_day": "2026-03-31",
+  "codes": [
+    "2-08122020-ap",
+    "2-07012026-ap",
+    "2-19012026-ap",
+    "2-04022026-ap",
+    "2-25022026-ap"
+  ],
+  "hicp": [
+    {
+      "filename": "hicp/prc_hicp_fp-2025-12.json",
+      "month": "2025-12"
+    },
+    {
+      "filename": "hicp/prc_hicp_fpd-2026-01.json",
+      "month": "2026-01"
+    }
+  ],
+  "pdfs": [
+    {
+      "code": "2-08122020-ap",
+      "filename": "pdf/2-08122020-AP-EN.pdf",
+      "url": "https://ec.europa.eu/eurostat/documents/2995521/10662330/2-08122020-AP-EN.pdf/1795cf84-4c30-9bae-33b0-b8a1755925c4?t=1608192223941"
+    }
+  ]
+}
