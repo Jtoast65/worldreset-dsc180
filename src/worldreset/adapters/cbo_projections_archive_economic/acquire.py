@@ -13,10 +13,9 @@ from typing import Any
 
 from worldreset.adapters._cbo.acquire import acquire_family
 
-# The sample: the first copy of 51135-2017-01, the January 2017 Budget and Economic Outlook's file.
-SAMPLE: dict[str, Any] = {"family": "51135", "files": [{
+# The sample (its URL from the data page copy of February 2017): the first copy of 51135-2017-01, the January 2017 Budget and Economic Outlook's file.
+SAMPLE: dict[str, Any] = {"family": "51135", "data_page": "20170201", "files": [{
     "vintage": "2017-01",
-    "url": "https://www.cbo.gov/sites/default/files/recurringdata/51135-2017-01-economicprojections.xlsx",
     "report": {"title": "The Budget and Economic Outlook: 2017 to 2027", "day": "2017-01-24"},
     "first_only": True}]}
 
