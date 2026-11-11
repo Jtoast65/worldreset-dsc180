@@ -30,6 +30,7 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `reddit-comment-bundles` | 505 KB | 24 | 0 | 2019-06-15T23:59:59.999999Z .. 2026-08-02T23:59:59.999999Z | 194 comments bundled under the hourly 16k rule: 5 bundles close at an hour end, 19 at the end of their UTC day; a day archived 108 days late, whose two edited comments are bundled at their edit times |
 | `treasury-rates` | 18 KB | 254 | 0 | 2018-10-01T22:00:00Z .. 2018-10-31T22:00:00Z | par yields open at 18:00 New York; the `2 Mo` tenor gives Records only from its first day, 2018-10-16 |
 | `ecb-fx` | 642 KB | 224 | 0 | 2022-02-24T15:00:00Z .. 2022-03-04T15:00:00Z | reference rates open at 16:00 Frankfurt; RUB, last quoted 2022-03-01, then a `missing` Record per day |
+| `ecb-spf` | 1.8 MB | 48 | 0 | 2024-07-19T21:59:59.999999Z .. 2024-10-18T21:59:59.999999Z | one consensus Record per round, variable and target, opening at the end of the results day in Frankfurt; the HICP and core HICP bin sets change between 2024Q3 and 2024Q4 |
 | `eia-gasoline` | 128 KB | 12 | 0 | 2025-03-17T21:00:00Z .. 2025-06-03T14:00:00Z | the switch from Monday 17:00 to Tuesday 10:00 (week of 2025-04-07) and a holiday week |
 | `eia-crude-prices` | 1.1 MB | 18 | 0 | 2024-03-28T03:59:59.999999Z .. 2024-04-11T03:59:59.999999Z | each day's WTI spot and CL1 price opens with the first weekly report two or more days later; Good Friday 2024 has no price and no Record; CL's last days at EIA |
 | `eia-wpsr` | 69 KB | 164 | 0 | 2025-12-29T22:00:00Z .. 2025-12-31T15:30:00Z | a Monday 17:00 exception and a Wednesday 10:30 issue; week 12-19 in both issues (837.8 in the one-decimal table 1 of 12-29, 837.793 in the next issue's prior-week column: precision, not a revision); a CSV with two blocks; region rows under the row they break down (table 4's PADDs and Cushing under `Commercial (Excluding SPR)`) |
@@ -94,6 +95,10 @@ sections give the exact requests.
 - `ecb-fx`: `eurofxref-hist.zip`, the ECB's full history of euro reference rates
   (`https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip`), captured 2026-10-29T00:03Z; the
   selection reads 2022-02-24 to 2022-03-04.
+- `ecb-spf`: `SPF_individual_forecasts.zip` (every round's anonymous replies since 1999Q1) and
+  `SPF_rounds_dates.pdf` (the round calendar), both from
+  `https://www.ecb.europa.eu/stats/prices/indic/forecast/shared/files/`, captured 2026-11-11T01:47Z;
+  the selection reads rounds 2024Q3 and 2024Q4.
 - `eia-gasoline`: `EMM_EPMR_PTE_NUS_DPGw.xls`, the U.S. regular gasoline series workbook of EIA's
   data browser, captured 2026-10-29T00:07Z; weeks 2025-03-17 to 2025-06-02.
 - `eia-crude-prices`: `RWTCd.xls` (daily WTI Cushing spot price) and the WPSR archive page
@@ -152,3 +157,5 @@ of `samples/`.
 - `treasury-rates`: a U.S. government work in the public domain; no obligations.
 - `ecb-fx`: the ECB's reference rates, free to reuse with the source cited ("Source: ECB
   statistics"), reproduced accurately, and saying when they were changed.
+- `ecb-spf`: the ECB's survey data, free to reuse with the ECB cited as the source; the
+  consensus values are our averages of its anonymous replies, which we say.

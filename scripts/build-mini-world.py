@@ -89,6 +89,10 @@ EXAMPLES = (
     # ECB reference rates open at 16:00 Frankfurt; a minute before, only the previous day's.
     Example("ecb-fx", "ECB reference rate USD per EUR 2022-03-04", _at("2022-03-04T15:01:00Z"),
             "ecb-fx:USD:2022-03-04", _at("2022-03-04T15:00:00Z")),
+    # The later of two SPF rounds: 2024Q4's consensus opens at the end of its results day in
+    # Frankfurt (18 October 2024, CEST), so at 22:00 UTC; before it only 2024Q3's view of 2025.
+    Example("ecb-spf", "ECB SPF 2024Q4 HICP inflation forecast for 2025", _at("2024-10-18T22:00:00Z"),
+            "ecb-spf:2024Q4:HICP:2025", _at("2024-10-18T21:59:59.999999Z")),
     # Retail gasoline in the Tuesday 10:00 era, after the Memorial Day week.
     Example("eia-gasoline", "Weekly U.S. Regular Retail Gasoline Prices week of 2025-06-02",
             _at("2025-06-03T14:01:00Z"), "eia-gasoline:EMM_EPMR_PTE_NUS_DPG:2025-06-02",
