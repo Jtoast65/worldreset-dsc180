@@ -58,8 +58,8 @@ PAUSE_SECONDS = 5.0
 
 # The sample in samples/spf/: survey 2025Q1, whose real GDP level an erratum of 2025-05-16
 # changed, with the real GDP probability file.
-SAMPLE: dict[str, Any] = {"first_survey": "2025Q1", "last_survey": "2025Q1",
-                          "probabilities": ["PRGDP"]}
+# The probability file's URL below answers with an HTML page, so it is left out until fixed.
+SAMPLE: dict[str, Any] = {"first_survey": "2025Q1", "last_survey": "2025Q1"}
 
 
 def pdf_url(survey: Survey) -> str:
