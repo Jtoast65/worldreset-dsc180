@@ -1,0 +1,18 @@
+{
+  "family": "51135",
+  "data_page": "wayback/20200320020731/budget-economic-data.html",
+  "files": [
+    {
+      "vintage": "2017-01",
+      "report": {
+        "title": "The Budget and Economic Outlook: 2017 to 2027",
+        "day": "2017-01-24"
+      },
+      "first_only": true,
+      "url": "https://www.cbo.gov/sites/default/files/recurringdata/51135-2017-01-economicprojections.xlsx",
+      "copies": [
+        "wayback/20170302095136/51135-2017-01.xlsx"
+      ]
+    }
+  ]
+}
