@@ -1,0 +1,16 @@
+{
+ "accept-ranges": "bytes",
+ "cache-control": "max-age=60",
+ "connection": "keep-alive",
+ "content-length": "776219",
+ "content-type": "application/octet-stream",
+ "date": "Tue, 17 Nov 2026 05:41:48 GMT",
+ "expires": "Tue, 17 Nov 2026 05:42:48 GMT",
+ "last-modified": "Sat, 19 Dec 2020 09:30:15 GMT",
+ "server": "nginx",
+ "strict-transport-security": "max-age=31536000 ; includeSubDomains ; preload",
+ "x-age": "0",
+ "x-ah-environment": "prod",
+ "x-content-type-options": "nosniff",
+ "x-request-id": "v-ee643242-0338-11f1-85dc-2733b328efac"
+}
