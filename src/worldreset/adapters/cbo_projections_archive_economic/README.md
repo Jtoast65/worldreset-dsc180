@@ -38,7 +38,7 @@ cached cell values are read (openpyxl `data_only`); every sheet must fit its tem
   time of the first copy, Last-Modified, or US-CBO/cbo-data (today's files, a cross-check only).
   US-CBO/eval-projections `baselines.csv` is validation only, never served.
 
-Sample (pending a laptop run): the first copy of 51135-2017-01, the file of The Budget and Economic Outlook: 2017 to 2027 (2017-01-24).
+Sample: the first copy (Wayback 20170302095136) of 51135-2017-01, the file of The Budget and Economic Outlook: 2017 to 2027 (2017-01-24).
 
 ## Selection and Raw captures
 
@@ -77,7 +77,8 @@ environment.
 Gap reasons: `missing_copy`, `truncated_copy`, `no_complete_copy`, `missing_data_page_copy`,
 `contents_names_other_report`, `template_mismatch`, `values_before_correction_not_archived`,
 `changed_value_without_note`. All 37 files have a complete first copy, so none should be a Gap
-once captured. Not yet verified: the templates were written against synthetic workbooks; the real
-sample and the full backfill must be run on a laptop (web.archive.org refuses the cloud), and any
-`template_mismatch` they report must be fixed in `_cbo/workbook.py` before publishing. The real
-sample and its mini-world `Example` are not in this change yet.
+once captured. Limits: the templates are checked against the real sample only (51118-2019-08 and
+51135-2017-01); the full backfill may report `template_mismatch` for other years' layouts, to be
+fixed in `_cbo/workbook.py` before publishing. Hidden sheets (tables left over from an earlier
+report) are not read. Values are rounded to nine decimals, so float noise between two copies is
+not a change. The backfill selection still needs each file's report title and day.

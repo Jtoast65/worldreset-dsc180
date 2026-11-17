@@ -36,7 +36,9 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `eia-steo` | 1.3 MB | 1,934 | 0 | 2025-01-14T17:15:00Z (all) | an issue opening at 12:15 New York on the release day a Wayback copy of EIA's page states; a correction notice that did not replace the workbook; history and forecast in one issue |
 | `eia-electricity-930-daily` | 343 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT; AVA's life read from EIA's reference tables; the About page the gate cites |
 | `eia-electricity-epm` | 612 KB | 3,917 | 0 | 2026-09-25T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | two issues dated by Wayback copies of the EPM page; July 2026's first print and revision; year-to-date rows and 6.1's windows named by month; a planned retirement that moves and 13 that leave (tombstones) |
-| total | 5.9 MB (3.1 MB gzipped) | 6,918 | 14 | | |
+| `cbo-projections-archive-budget` | 325 KB | 3,217 | 1: `values_before_correction_not_archived` (Supplement to Table 1-4, corrected 2019-08-23) | 2019-08-22T03:59:59.999999Z .. 2019-09-25T03:59:59.999999Z | the August 2019 file opening at the end of its report day; a repost note in the first copy that moves one table; the 2019-09-24 repost, found by comparing values, as a second version of 84 values in Table 1-1 |
+| `cbo-projections-archive-economic` | 87 KB | 4,836 | 0 | 2017-01-25T04:59:59.999999Z (all) | the January 2017 file opening at the end of its report day; levels and the printed rates of each variable, by quarter, calendar year and fiscal year |
+| total | 6.4 MB (3.4 MB gzipped) | 14,971 | 15 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -106,6 +108,13 @@ sections give the exact requests.
   its correction notice (`notice_data_01_15_2025.php`) and the Wayback copy of EIA's STEO page of
   2025-01-31 that states its release day (`wayback/20250131020123/steo.html`), captured 2026-11-08;
   table 2 is read.
+- `cbo-projections-archive-budget`: the Wayback copies of 20190903135617 and 20190930185047 of
+  `51118-2019-08-budgetprojections_3.xlsx` (CBO's August 2019 budget projections, before and after
+  the 2019-09-24 repost), each with its response headers, and the Wayback copy of 2020-03-20 of
+  CBO's budget-economic-data page; captured 2026-11-17.
+- `cbo-projections-archive-economic`: the Wayback copy of 20170302095136 of
+  `51135-2017-01-economicprojections.xlsx` (CBO's January 2017 economic projections) with its
+  response headers, and the same data page copy; captured 2026-11-17.
 - `eia-electricity-930-daily`: filtered copies of the Grid Monitor workbooks `Region_US48.xlsx` and
   `AVA.xlsx` (37 MB and 67 MB whole), keeping only the `Published Hourly Data` and `Published Daily
   Data` sheets, the daily rows of local dates 2025-03-07 to 2025-03-11 and the hourly rows of
@@ -149,6 +158,9 @@ of `samples/`.
   `eia-electricity-930-daily`, `eia-electricity-epm`): U.S. government publications in the public
   domain. Acknowledge the U.S. Energy Information Administration with the publication date where
   values are shown.
+- The CBO Sources (`cbo-projections-archive-budget`, `cbo-projections-archive-economic`): U.S.
+  government works in the public domain, served from the Internet Archive's copies. Cite the
+  Congressional Budget Office where values are shown.
 - `treasury-rates`: a U.S. government work in the public domain; no obligations.
 - `ecb-fx`: the ECB's reference rates, free to reuse with the source cited ("Source: ECB
   statistics"), reproduced accurately, and saying when they were changed.

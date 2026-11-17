@@ -3,6 +3,7 @@ synthetic Wayback copies (tests/adapters/cbo_workbooks.py)."""
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -113,6 +114,31 @@ def test_truncated_copy_and_other_report_are_gaps(tmp_path: Path) -> None:
 def test_missing_copy_is_a_gap(tmp_path: Path) -> None:
     run = _run(tmp_path, {"files": [entry(["wayback/20190903135617/51118-2019-08.xlsx"])]})
     assert [g.reason for g in run.gaps] == ["missing_copy:2019-08", "no_complete_copy:2019-08"]
+
+
+def test_real_sample_2019_08_repost() -> None:
+    """The real copies in samples/: the Table 1-1 values CBO corrected on 2019-09-24."""
+    root = Path(__file__).resolve().parents[2] / "samples" / "cbo-projections-archive-budget"
+    run = _run(root, json.loads((root / "selection.json").read_text()))
+    match = {"table": "1-1", "section": "Deficit (-) or Surplus", "line": "On-budget",
+             "unit": "billions of dollars", "period": "2021"}
+    assert [r.payload["value"] for r in _visible(run.records, datetime(2019, 9, 1, tzinfo=UTC), **match)] == [-983.201]
+    assert [r.payload["value"] for r in _visible(run.records, datetime(2019, 9, 25, 4, 0, tzinfo=UTC), **match)] == [-983.301]
+    reposted = [r for r in run.records if r.payload["posted"] == "2019-09-24"]
+    assert len(reposted) == 84 and {r.payload["table"] for r in reposted} == {"1-1"}
+    assert {r.available_at for r in reposted} == {REPOSTED}
+    # The first copy already says the Supplement to Table 1-4 was corrected on August 23.
+    supplement = {r.available_at for r in run.records if r.payload["table"] == "1-4 Supplement"}
+    assert supplement == {datetime(2019, 8, 24, 3, 59, 59, 999999, tzinfo=UTC)}
+    assert [g.reason for g in run.gaps] == ["values_before_correction_not_archived:2019-08:1-4 Supplement"]
+    # The total deficit did not change ("because the changes were offsetting").
+    total = {"table": "1-1", "section": "", "line": "Deficit (-) or Surplus", "unit": "billions of dollars", "period": "2021"}
+    assert [(r.payload["value"], r.available_at) for r in run.records
+            if all(r.payload.get(k) == v for k, v in total.items())] == [(-1033.852, AUGUST)]
+    debt = [r.payload for r in run.records if r.payload["table"] == "1-3" and r.payload["period"] == "2019"
+            and r.payload["section"].startswith("Debt Held by the Public at the End")]
+    assert {(p["line"], p["unit"]) for p in debt} == {("In billions of dollars", "billions of dollars"),
+                                                       ("As a percentage of GDP", "percent of GDP")}
 
 
 def sample_records(tmp_path: Path) -> list[Record]:
