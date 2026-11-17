@@ -113,6 +113,10 @@ EXAMPLES = (
             _at("2026-09-25T04:01:00Z"),
             "eia-electricity-epm:5.6.A:California:Residential / July 2026:2026-09",
             _at("2026-09-25T03:59:59.999999Z")),
+    # A file SEC re-stamped 2020-12-19 opens at the original Last-Modified its Wayback copy kept:
+    # 2019-11-05T02:25:54Z, the evening of 2019-11-04 in New York.
+    Example("sec-ftd-closes", "EURN EURONAV close 2019-09-30 CUSIP B38564108", _at("2019-11-05T02:26:00Z"),
+            "sec-ftd-closes:B38564108:2019-10-01", _at("2019-11-05T02:25:54Z")),
 )
 
 

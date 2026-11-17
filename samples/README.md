@@ -36,7 +36,8 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `eia-steo` | 1.3 MB | 1,934 | 0 | 2025-01-14T17:15:00Z (all) | an issue opening at 12:15 New York on the release day a Wayback copy of EIA's page states; a correction notice that did not replace the workbook; history and forecast in one issue |
 | `eia-electricity-930-daily` | 343 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT; AVA's life read from EIA's reference tables; the About page the gate cites |
 | `eia-electricity-epm` | 612 KB | 3,917 | 0 | 2026-09-25T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | two issues dated by Wayback copies of the EPM page; July 2026's first print and revision; year-to-date rows and 6.1's windows named by month; a planned retirement that moves and 13 that leave (tombstones) |
-| total | 5.9 MB (3.1 MB gzipped) | 6,918 | 14 | | |
+| `sec-ftd-closes` | 2.3 MB | 34,127 | 0 | 2019-11-05T02:25:54Z (all) | a file SEC re-stamped 2020-12-19, opening at the original Last-Modified of a Wayback copy with the same data; linked as `cnsfails201910a_0.zip`; prices of the session before settlement (Columbus Day 2019-10-14 is a session); '.' prices as `missing` |
+| total | 8.2 MB | 41,045 | 14 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -121,6 +122,11 @@ sections give the exact requests.
   page and the Wayback copies of it of 2026-09-30 and 2026-10-30 that date the two issues,
   captured 2026-11-08T02:02Z by `acquire.py`, and each ZIP's `Last-Modified` header
   (`<name>.zip.last-modified`), captured 2026-11-08.
+- `sec-ftd-closes`: SEC's half-month file `cnsfails201910a_0.zip` as sec.gov serves it today and
+  its Wayback copy of 2020-10-20 (`20201020001112`, whose `x-archive-orig-last-modified` is
+  2019-11-05T02:25:54Z), today's fails-to-deliver listing and its Wayback copy of 2019-12-22,
+  each with its response headers (`<name>.headers.json`), captured 2026-11-17T05:41-05:42Z by
+  `acquire.py` (`SAMPLE`: one listing copy, one copy per file). Unfiltered.
 
 ## Licenses and attribution
 
@@ -150,5 +156,7 @@ of `samples/`.
   domain. Acknowledge the U.S. Energy Information Administration with the publication date where
   values are shown.
 - `treasury-rates`: a U.S. government work in the public domain; no obligations.
+- `sec-ftd-closes`: SEC's fails-to-deliver files, a U.S. government work in the public domain;
+  no obligations. The Wayback copies are the Internet Archive's replays of the same public files.
 - `ecb-fx`: the ECB's reference rates, free to reuse with the source cited ("Source: ECB
   statistics"), reproduced accurately, and saying when they were changed.
