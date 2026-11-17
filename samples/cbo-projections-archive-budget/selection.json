@@ -1,0 +1,22 @@
+{
+  "family": "51118",
+  "data_page": "wayback/20200320020731/budget-economic-data.html",
+  "files": [
+    {
+      "vintage": "2019-08",
+      "report": {
+        "title": "An Update to the Budget and Economic Outlook: 2019 to 2029",
+        "day": "2019-08-21"
+      },
+      "timestamps": [
+        "20190903135617",
+        "20190930185047"
+      ],
+      "url": "https://www.cbo.gov/system/files/2019-08/51118-2019-08-budgetprojections_3.xlsx",
+      "copies": [
+        "wayback/20190903135617/51118-2019-08.xlsx",
+        "wayback/20190930185047/51118-2019-08.xlsx"
+      ]
+    }
+  ]
+}
