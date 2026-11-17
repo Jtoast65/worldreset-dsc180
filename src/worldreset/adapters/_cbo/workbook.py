@@ -3,16 +3,20 @@
 Only cached values are read (``data_only=True``); a formula without one is not a value. A sheet
 that does not fit its template raises ``TemplateError`` and becomes a Gap; nothing is guessed.
 
-Budget (51118): every sheet whose name or first cells name a table ("Table 1-1", "1-1"). Above a
-header row of fiscal years (four or more years in one row) sit the title and the unit line ("In
-billions of dollars"); below it each line is a label and its values. A line with a label and no
-values heads a section (the section path follows the label's indent); a line such as "As a
-percentage of gross domestic product" switches the unit. "Total, 2020-2024" columns are periods
-of their own.
+Budget (51118): every visible sheet named "Table 1-1" or "Table 1-4, Supplement" (table ``1-4
+Supplement``). The header row holds the fiscal years ("Actual, 2018", 2019 ...) and the totals
+("2020-2024"); the unit line ("Billions of Dollars", "In Billions of Dollars") sits above or just
+below it, and a later line such as "As a Percentage of Gross Domestic Product" switches the unit.
+Each line is a label and its values; its depth is the label's column, then its cell indent. The
+section path is the headings above it (labels without values, and banners centred over the
+columns such as "Legislative Changes") and the shallower lines it sits under ("Total" over
+"On-budget"). A line may name its own unit ("As a percentage of GDP", "... (Percent)").
+Superscript footnote marks are dropped from labels. Two lines with one key fail the table.
 
 Economic (51135): the sheets named Quarterly, Calendar Year and Fiscal Year. Their header row holds
-the periods (2017Q1 or "2017" over "Q1"; years) and a "Units" column; each line is a variable label
-with its unit; a label without values heads a section.
+the periods (2017Q1; years) and a "Units" column; each line is a variable label with its unit, and
+an unlabelled line below it is the same variable in another unit (its printed rate, "Percentage
+change, annual rate"); a label without values heads a section.
 """
 
 from __future__ import annotations
@@ -23,6 +27,7 @@ from dataclasses import dataclass, replace
 from typing import Any
 
 import openpyxl
+from openpyxl.cell.rich_text import CellRichText
 
 from worldreset.adapters._cbo.notes import TABLE_ID
 
@@ -48,24 +53,32 @@ class Row:
 
 
 _YEAR = re.compile(r"^(?:FY\s*|Actual,?\s*)?((?:19|20)\d{2})$", re.IGNORECASE)
-_TOTAL = re.compile(r"^Total,?\s*((?:19|20)\d{2})\s*[-–]\s*((?:19|20)\d{2})$", re.IGNORECASE)
+_TOTAL = re.compile(r"^(?:Total,?\s*)?((?:19|20)\d{2})\s*[-–]\s*((?:19|20)\d{2})$", re.IGNORECASE)
 _QUARTER = re.compile(r"^((?:19|20)\d{2})\s*Q([1-4])$|^Q([1-4])$", re.IGNORECASE)
-_TABLE_NAME = re.compile(r"^(?:Table\s+)?(" + TABLE_ID + r")\b")
+_TABLE_NAME = re.compile(r"^(?:Table\s+)?(" + TABLE_ID + r")(,?\s*Supplement)?\b")
 _UNIT_LINE = re.compile(r"^(?:In\s+)?(billions of dollars|millions of dollars|percent(?:age)?s? of (?:gross domestic "
                         r"product|GDP)|percent|as a percentage of (?:gross domestic product|GDP))\b", re.IGNORECASE)
+_OWN_UNIT = re.compile(r"\((percent|(?:thousands|millions|billions|trillions) of dollars)\)$", re.IGNORECASE)
 _STOP = re.compile(r"^(?:Source|Sources|Notes?|Data source|\*|[a-z]\.)\b[:.]?", re.IGNORECASE)
 
 
 def open_book(data: bytes) -> Any:
-    return openpyxl.load_workbook(io.BytesIO(data), data_only=True, read_only=False)
+    return openpyxl.load_workbook(io.BytesIO(data), data_only=True, read_only=False, rich_text=True)
 
 
 def _text(value: Any) -> str:
-    return " ".join(str(value).split()) if isinstance(value, str) else ""
+    """A cell's text with whitespace collapsed and superscript footnote marks dropped
+    ("Off-budget" + superscript "a")."""
+    if isinstance(value, CellRichText):
+        value = "".join(part if isinstance(part, str) else
+                        "" if part.font is not None and part.font.vertAlign == "superscript" else part.text
+                        for part in value)
+    return " ".join(value.split()) if isinstance(value, str) else ""
 
 
 def _number(value: Any) -> float | None:
-    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+    # Nine decimals: a recalculated total differs from the same total by float noise (120.86800000000001).
+    return round(float(value), 9) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
 
 
 def _unit(text: str) -> str | None:
@@ -102,54 +115,83 @@ def _budget_period(value: Any) -> str | None:
     return None
 
 
-def _indent(cell: Any, text: str) -> int:
-    level = int(getattr(cell.alignment, "indent", 0) or 0) if cell.has_style else 0
-    return level + (len(str(cell.value)) - len(str(cell.value).lstrip(" "))) // 2
+def _level(cell: Any, column: int) -> int:
+    """How deep a label sits: its column first, then its cell indent."""
+    return column * 10 + int((cell.alignment.indent if cell.has_style else 0) or 0)
 
 
-def _lines(sheet: Any, header: int, periods: dict[int, str], unit: str, table: str, title: str,
+def _lines(sheet: Any, header: int, periods: dict[int, str], unit: str | None, table: str, title: str,
            label_columns: range, unit_column: int | None = None) -> list[Row]:
+    """The value lines under a header row. A line's level is the column of its label. ``stack``
+    holds what a line sits under: headings (labels without values) and, until the next rule row
+    ("_____"), the value lines above it at a shallower level ("Total" over "On-budget")."""
     rows: list[Row] = []
-    stack: list[tuple[int, str]] = []
+    stack: list[tuple[int, str, bool, int]] = []          # level, text, is a heading, row number
+    previous: tuple[str, str] | None = None
     for number, cells in enumerate(sheet.iter_rows(min_row=header + 1), start=header + 1):
-        labelled = [(cells[c], _text(cells[c].value)) for c in label_columns if c < len(cells) and _text(cells[c].value)]
+        labelled = [(_level(cells[c], c), _text(cells[c].value)) for c in label_columns
+                    if c < len(cells) and _text(cells[c].value)]
         values = {periods[c]: _number(cells[c].value) for c in periods if c < len(cells)}
         values = {period: value for period, value in values.items() if value is not None}
-        if not labelled:
-            continue
-        cell, label = labelled[-1]
         if not values:
-            if _STOP.match(label) and rows:
-                break
-            if (switched := _unit(label)) is not None:
+            words = [_text(cell.value) for cell in cells if _text(cell.value)]
+            if not words:                   # a blank row ends the parents too
+                stack = [entry for entry in stack if entry[2]]
+                continue
+            if words and all(set(word) <= {"_", "-", "–", "—", " "} for word in words):
+                stack = [entry for entry in stack if entry[2]]        # a rule row ends the parents
+                continue
+            if (switched := next((u for u in map(_unit, words) if u), None)) is not None:
                 unit, stack = switched, []
                 continue
-            level = _indent(cell, label)
-            stack = [entry for entry in stack if entry[0] < level] + [(level, label)]
+            if not labelled:              # a centred banner over the columns ("Legislative Changes")
+                stack = [(-1, " ".join(words), True, number)] if words else stack
+                continue
+            level, label = labelled[-1]
+            if _STOP.match(label) and rows:
+                break
+            stack = [entry for entry in stack if entry[0] < level] + [(level, label, True, number)]
             continue
         row_unit = unit
         if unit_column is not None and unit_column < len(cells) and _text(cells[unit_column].value):
             row_unit = _text(cells[unit_column].value)
-        level = _indent(cell, label)
-        section = " / ".join(text for depth, text in stack if depth <= level and text != label)
+        if not labelled:
+            # The same variable in another unit: "Percentage change, annual rate" under "Real GDP".
+            if unit_column is not None and row_unit and previous is not None:
+                rows += [Row(table, title, previous[0], previous[1], row_unit, period, value, number)
+                         for period, value in values.items()]
+            continue
+        level, label = labelled[-1]
+        latest = max((entry[3] for entry in stack if entry[2]), default=0)
+        stack = [entry for entry in stack if entry[0] < level
+                 or (entry[2] and entry[3] == latest == number - 1)]
+        # A line can name its own unit: "As a percentage of GDP", "... (Percent)", "... (Trillions of dollars)".
+        own = _OWN_UNIT.search(label)
+        row_unit = _unit(label) or (own[1].lower() if own else None) or row_unit
+        if not row_unit:
+            raise TemplateError(f"no unit for row {number}")
+        section = " / ".join(entry[1] for entry in stack)
         rows += [Row(table, title, section, label, row_unit, period, value, number)
                  for period, value in values.items()]
+        stack.append((level, label, False, number))
+        previous = (section, label)
+    keys = [row.key() for row in rows]
+    if len(set(keys)) != len(keys):
+        twice = sorted({" | ".join(key) for key in keys if keys.count(key) > 1})[:3]
+        raise TemplateError(f"lines share a key: {twice}")
     return rows
 
 
 def budget_rows(book: Any) -> tuple[dict[str, list[Row]], dict[str, str]]:
-    """Rows per table, and the reason each table sheet that fails its template does."""
+    """Rows per table, and the reason each table sheet that fails its template does. A table is a
+    visible sheet named "Table 1-1" or "Table 1-4, Supplement" (table ``1-4 Supplement``)."""
     tables: dict[str, list[Row]] = {}
     failed: dict[str, str] = {}
     for sheet in book.worksheets:
-        if sheet.title.strip().lower() == "contents":
+        match = _TABLE_NAME.match(sheet.title.strip())
+        if match is None or sheet.sheet_state != "visible":
             continue
-        top = [_text(cell.value) for row in sheet.iter_rows(max_row=3) for cell in row if _text(cell.value)]
-        match = _TABLE_NAME.match(sheet.title.strip()) or next(
-            (m for m in (_TABLE_NAME.match(text) for text in top if text.startswith("Table")) if m), None)
-        if match is None:
-            continue
-        table = match[1]
+        table = match[1] + (" Supplement" if match[2] else "")
         try:
             tables[table] = _budget_sheet(sheet, table)
         except TemplateError as error:
@@ -161,11 +203,9 @@ def _budget_sheet(sheet: Any, table: str) -> list[Row]:
     title, unit = "", None
     for number, cells in enumerate(sheet.iter_rows(max_row=30), start=1):
         periods = {c: p for c, cell in enumerate(cells) if (p := _budget_period(cell.value))}
-        if sum(1 for p in periods.values() if "-" not in p) >= 4:
-            first = min(periods)
-            if unit is None:
-                raise TemplateError("no unit line above the header")
-            rows = _lines(sheet, number, periods, unit, table, title, range(first))
+        years = sum(1 for p in periods.values() if "-" not in p)
+        if len(periods) >= 3 and years >= 2 and not any(_text(cell.value) for cell in cells[:min(periods)]):
+            rows = _lines(sheet, number, periods, unit, table, title, range(min(periods)))
             if not rows:
                 raise TemplateError("no values under the header")
             return rows
@@ -173,10 +213,10 @@ def _budget_sheet(sheet: Any, table: str) -> list[Row]:
             text = _text(cell.value)
             if not text:
                 continue
-            if not title and text.startswith("Table"):
-                title = re.sub(r"^Table\s+" + TABLE_ID + r"\.?\s*", "", text)
-            elif _unit(text) is not None and unit is None:
-                unit = _unit(text)
+            if not title and re.match(r"(?:Supplement to )?Table\b", text):
+                title = re.sub(r"^(?:Supplement to )?Table\s+" + TABLE_ID + r"\.?\s*", "", text) or title
+            elif unit is None and _unit(text.strip("()")) is not None:
+                unit = _unit(text.strip("()"))
     raise TemplateError("no row of fiscal years in the first 30 rows")
 
 
@@ -237,8 +277,7 @@ def _economic_sheet(sheet: Any, frequency: str) -> list[Row]:
             if unit_column is None:
                 raise TemplateError("no Units column")
             labels = range(unit_column)
-            rows = _lines(sheet, number, periods, "", frequency, frequency, labels, unit_column)
-            rows = [r for r in rows if r.unit]
+            rows = _lines(sheet, number, periods, None, frequency, frequency, labels, unit_column)
             if not rows:
                 raise TemplateError("no values under the header")
             return [replace(r, table=frequency, table_title=f"{frequency} projections") for r in rows]

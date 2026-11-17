@@ -21,7 +21,8 @@ _VERB = re.compile(r"\b(correct(?:ed|ion)|revis(?:ed|ion)|updated|repost(?:ed)?)
 _DATE = re.compile(r"\b(" + "|".join(sorted(MONTHS, key=len, reverse=True)) + r")\.?\s+(\d{1,2})(?:st|nd|rd|th)?"
                    r"(?:,?\s+(\d{4}))?\b", re.IGNORECASE)
 TABLE_ID = r"(?:[A-Z]-\d+|\d+-\d+)"
-_TABLES = re.compile(r"\bTables?\s+(" + TABLE_ID + r"(?:\s*(?:,|and|&)\s*(?:and\s+)?" + TABLE_ID + r")*)")
+_TABLES = re.compile(r"\b(Supplements? to )?Tables?\s+(" + TABLE_ID + r"(?:\s*(?:,|and|&)\s*(?:and\s+)?" + TABLE_ID + r")*)")
+_SENTENCE = re.compile(r"(?<=[.!?”\"])\s+(?=[A-Z])")
 
 
 @dataclass(frozen=True)
@@ -34,7 +35,7 @@ class Note:
 def read_notes(texts: list[str], report_day: date) -> list[Note]:
     """Every dated note after ``report_day`` in ``texts``, in date order (duplicates once)."""
     found: dict[tuple[date, frozenset[str] | None], Note] = {}
-    for text in texts:
+    for text in (sentence for cell in texts for sentence in _SENTENCE.split(cell)):
         if not _VERB.search(text):
             continue
         match = _DATE.search(text)
@@ -51,7 +52,8 @@ def read_notes(texts: list[str], report_day: date) -> list[Note]:
         if when <= report_day:
             continue
         named = _TABLES.search(text)
-        tables = frozenset(re.findall(TABLE_ID, named[1])) if named else None
+        tables = (frozenset(name + (" Supplement" if named[1] else "") for name in re.findall(TABLE_ID, named[2]))
+                  if named else None)
         found.setdefault((when, tables), Note(when, tables, " ".join(text.split())))
     return sorted(found.values(), key=lambda note: (note.day, sorted(note.tables or ())))
 

@@ -38,7 +38,7 @@ cached cell values are read (openpyxl `data_only`); every sheet must fit its tem
   time of the first copy, Last-Modified, or US-CBO/cbo-data (today's files, a cross-check only).
   US-CBO/eval-projections `baselines.csv` is validation only, never served.
 
-Sample (pending a laptop run): the two copies of 51118-2019-08, 20190903135617 (the August file) and 20190930185047 (after "On September 24, 2019, CBO reposted the file again"). An As-of of 2019-09-01T00:00:00Z returns the August Table 1-1 values; the Example at 2019-09-25T04:00:00Z returns the reposted ones.
+Sample: the two copies of 51118-2019-08, 20190903135617 (the August file) and 20190930185047 (after "On September 24, 2019, CBO reposted the file again"). An As-of of 2019-09-01T00:00:00Z returns the August Table 1-1 values; the Example at 2019-09-25T04:00:00Z returns the reposted ones (84 on-budget and off-budget values; the totals did not change). The first copy already carries "On August 23, 2019, CBO reposted this file to correct a typographical error in the sheet Supplement to Table 1-4", so that table (`1-4 Supplement`) opens at the end of 2019-08-23 with one Gap for its values before the correction.
 
 ## Selection and Raw captures
 
@@ -77,7 +77,8 @@ environment.
 Gap reasons: `missing_copy`, `truncated_copy`, `no_complete_copy`, `missing_data_page_copy`,
 `contents_names_other_report`, `template_mismatch`, `values_before_correction_not_archived`,
 `changed_value_without_note`. All 37 files have a complete first copy, so none should be a Gap
-once captured. Not yet verified: the templates were written against synthetic workbooks; the real
-sample and the full backfill must be run on a laptop (web.archive.org refuses the cloud), and any
-`template_mismatch` they report must be fixed in `_cbo/workbook.py` before publishing. The real
-sample and its mini-world `Example` are not in this change yet.
+once captured. Limits: the templates are checked against the real sample only (51118-2019-08 and
+51135-2017-01); the full backfill may report `template_mismatch` for other years' layouts, to be
+fixed in `_cbo/workbook.py` before publishing. Hidden sheets (tables left over from an earlier
+report) are not read. Values are rounded to nine decimals, so float noise between two copies is
+not a change. The backfill selection still needs each file's report title and day.

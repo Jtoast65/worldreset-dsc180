@@ -7,11 +7,12 @@ from worldreset.core.models import Record
 
 
 def title(record: Record) -> str | None:
-    """"CBO budget 2019-08, Table 1-1 Deficit, 2020 (billions of dollars)"."""
+    """"CBO budget 2019-08, Table 1-1 Deficit (-) or Surplus / On-budget, 2021 (billions of dollars)"."""
     p = record.payload
     if not {"vintage", "table", "line", "period", "unit"} <= p.keys():
         return None
-    return f"CBO budget {p['vintage']}, Table {p['table']} {p['line']}, {p['period']} ({p['unit']})"
+    line = f"{p['section']} / {p['line']}" if p.get("section") else p["line"]
+    return f"CBO budget {p['vintage']}, Table {p['table']} {line}, {p['period']} ({p['unit']})"
 
 
 SPEC = SourceSpec(

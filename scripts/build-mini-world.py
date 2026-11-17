@@ -113,6 +113,19 @@ EXAMPLES = (
             _at("2026-09-25T04:01:00Z"),
             "eia-electricity-epm:5.6.A:California:Residential / July 2026:2026-09",
             _at("2026-09-25T03:59:59.999999Z")),
+    # CBO reposted the August 2019 budget file on 2019-09-24 to correct the on-/off-budget split
+    # in Table 1-1: the corrected value opens at the end of that day, New York.
+    Example("cbo-projections-archive-budget",
+            "CBO budget 2019-08 Table 1-1 Deficit (-) or Surplus On-budget 2021 billions of dollars",
+            _at("2019-09-25T04:00:00Z"),
+            "cbo-projections-archive-budget:2019-08-1-1-deficit-or-surplus-on-budget-billions-of-dollars-2021-5d55b4b8ad:2019-09-24",
+            _at("2019-09-25T03:59:59.999999Z")),
+    # The January 2017 economic projections open at the end of the report day, 2017-01-24 New York.
+    Example("cbo-projections-archive-economic",
+            "CBO economic 2017-01 Real GDP Percentage change 2018 calendar year",
+            _at("2017-01-25T05:00:00Z"),
+            "cbo-projections-archive-economic:2017-01-calendar-year-output-real-gdp-percentage-change-2018-337b19528e:2017-01-24",
+            _at("2017-01-25T04:59:59.999999Z")),
 )
 
 

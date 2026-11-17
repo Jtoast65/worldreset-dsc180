@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -40,6 +41,20 @@ def test_quarterly_and_annual_values_open_at_the_end_of_the_report_day(tmp_path:
     assert {r.payload["section"] for r in unemployment} == {"Labor"}
     assert len({r.logical_key for r in run.records}) == len(run.records)
     assert not run.gaps
+
+
+def test_real_sample_keeps_the_printed_rates() -> None:
+    root = Path(__file__).resolve().parents[2] / "samples" / "cbo-projections-archive-economic"
+    run = CboProjectionsArchiveEconomicAdapter(root, json.loads((root / "selection.json").read_text())).run(run_id="test")
+    assert not run.gaps and {r.available_at for r in run.records} == {datetime(2017, 1, 25, 4, 59, 59, 999999, tzinfo=UTC)}
+    gdp = {(r.payload["frequency"], r.payload["unit"], r.payload["period"]): r.payload["value"]
+           for r in run.records if r.payload["variable"] == "Real GDP"}
+    assert gdp[("calendar year", "Percentage change", "2018")] == 2.011
+    assert gdp[("quarterly", "Percentage change, annual rate", "2017Q4")] == 2.02
+    assert gdp[("calendar year", "Billions of 2009 dollars", "2018")] == 17382.6
+    unemployment = [r.payload["value"] for r in run.records if r.payload["variable"].startswith("Unemployment Rate")
+                    and r.payload["frequency"] == "calendar year" and r.payload["period"] == "2018"]
+    assert unemployment == [4.437]
 
 
 def sample_records(tmp_path: Path) -> list[Record]:
