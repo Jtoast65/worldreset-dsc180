@@ -37,3 +37,10 @@ def test_repost_notes() -> None:
         (date(2020, 2, 4), frozenset({"1-1", "1-2", "A-1", "1-4"}))]
     later = read_notes(["On September 24, 2019, CBO reposted the file again."], date(2019, 8, 21))
     assert [(n.day, n.tables) for n in later] == [(date(2019, 9, 24), None)]
+
+
+def test_a_gzip_page_and_wayback_relative_links_are_read() -> None:
+    from worldreset.adapters._cbo.wayback import page_text
+    html = '<a href=/web/20191002000000/https://www.cbo.gov/system/files/2019-08/51118-2019-08-budgetprojections.xlsx>'
+    assert data_page_files(page_text(gzip.compress(html.encode()))) == [
+        "https://www.cbo.gov/system/files/2019-08/51118-2019-08-budgetprojections.xlsx"]

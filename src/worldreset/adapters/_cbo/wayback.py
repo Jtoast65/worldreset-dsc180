@@ -30,7 +30,7 @@ from worldreset.adapters.capture import record_capture
 __all__ = ["body", "capture_copy", "complete", "copy_url", "headers_file", "list_copies", "orig_last_modified"]
 
 MAX_BYTES = 64 * 1024 * 1024
-_HREF = re.compile(r"""href=["']([^"']*?(51135|51118)[^"']*?\.xlsx[^"']*)["']""", re.IGNORECASE)
+_HREF = re.compile(r"""href\s*=\s*["']?([^"'\s>]*?(51135|51118)[^"'\s>]*?\.xlsx[^"'\s>]*)""", re.IGNORECASE)
 
 
 def headers_file(filename: str) -> str:
@@ -108,13 +108,38 @@ def orig_last_modified(headers: Mapping[str, str]) -> str | None:
     return lowered.get("x-archive-orig-last-modified")
 
 
+def page_text(data: bytes) -> str:
+    """A saved page as text: gunzipped when the Archive kept a gzip body."""
+    return body(data).decode("utf-8", errors="replace")
+
+
+def find_file(family: str, vintage: str, *, at: str | None = None, start: str = "20170101",
+              end: str = "20261231") -> str | None:
+    """The cbo.gov URL of ``<family>-<vintage>...xlsx`` per the CDX index, for when the data page
+    copy does not link it: the URL captured at ``at`` (a 14-digit timestamp) when given, else the
+    URL with the earliest successful capture."""
+    params = {"url": "cbo.gov", "matchType": "domain", "output": "json", "from": start, "to": end,
+              "filter": ["statuscode:200", rf"original:.*{family}-{vintage}.*\.xlsx.*"],
+              "fl": "timestamp,original", "limit": "2000"}
+
+    def fetch() -> httpx.Response:
+        response = httpx.get("https://web.archive.org/cdx/search/cdx", params=params, timeout=180.0)
+        response.raise_for_status()
+        return response
+
+    rows = sorted(json.loads(_politely(fetch).text or "[]")[1:])
+    if at is not None:
+        rows = [row for row in rows if row[0] == at]
+    return rows[0][1].replace("http://", "https://", 1) if rows else None
+
+
 def data_page_files(html: str) -> list[str]:
     """Every 51135/51118 workbook URL a copy of CBO's budget-economic-data page links, absolute
     and in page order (file names before 2022-05 are irregular, so they are read, never built)."""
     urls: list[str] = []
     for match in _HREF.finditer(html):
         href = match[1].replace("&amp;", "&")
-        href = re.sub(r"^https?://web\.archive\.org/web/\d{14}(?:[a-z_]+)?/", "", href)
+        href = re.sub(r"^(?:https?:)?(?://web\.archive\.org)?/web/\d{14}(?:[a-z_]+)?/", "", href)
         if href.startswith("/"):
             href = "https://www.cbo.gov" + href
         urls.append(href)

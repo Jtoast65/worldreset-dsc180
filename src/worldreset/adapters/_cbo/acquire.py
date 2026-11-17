@@ -28,7 +28,13 @@ from pathlib import Path
 from typing import Any
 
 from worldreset.adapters._cbo import DATA_PAGE_URL
-from worldreset.adapters._cbo.wayback import capture_copy, data_page_files, list_copies
+from worldreset.adapters._cbo.wayback import (
+    capture_copy,
+    data_page_files,
+    find_file,
+    list_copies,
+    page_text,
+)
 from worldreset.adapters.capture import write_selection
 
 DATA_PAGE_FILE = "budget-economic-data.html"
@@ -57,16 +63,21 @@ def acquire_family(raw_root: Path, selection: Mapping[str, Any], family: str, *,
     listed: list[str] = []
     if chosen.get("data_page"):
         chosen["data_page"] = data_page(raw_root, chosen["data_page"])
-        listed = data_page_files((Path(raw_root) / chosen["data_page"]).read_text(errors="replace"))
+        listed = data_page_files(page_text((Path(raw_root) / chosen["data_page"]).read_bytes()))
     files = []
     for entry in chosen["files"]:
         name = file_name(family, entry["vintage"])
         if not entry.get("url"):        # the URL the data page copy links for this file
             matching = [url for url in listed if f"{family}-{entry['vintage']}" in url]
-            if len(matching) != 1:
-                raise SystemExit(f"data page copy links {len(matching)} files for {family}-{entry['vintage']}; "
+            pinned = (entry.get("timestamps") or [None])[0]
+            found = matching[0] if len(matching) == 1 else find_file(
+                family, entry["vintage"], at=pinned, start=start, end=end)
+            if found is None:
+                raise SystemExit(f"neither the data page copy ({len(listed)} workbook links, {len(matching)} "
+                                 f"matching) nor the CDX index names {family}-{entry['vintage']}; "
                                  "name its url in the selection")
-            entry = dict(entry) | {"url": matching[0]}
+            print(f"{family}-{entry['vintage']}: {found}")
+            entry = dict(entry) | {"url": found}
         stamps = entry.get("timestamps") or list_copies(entry["url"], start=start, end=end)
         copies: list[str] = []
         for stamp in stamps:             # one per run of equal digest, oldest first
