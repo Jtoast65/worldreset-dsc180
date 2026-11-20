@@ -54,6 +54,11 @@ SPEC = SourceSpec(
                           "earlier value is not served.",
         "versions": None, "form": "table",
         "vertical": "forecasts",
+        # One card per variable and target: its last row in table order is the latest round's
+        # consensus for that target.
+        "naming": {"key": ["topic", "target_period"],
+                   "label": "Euro area {topic_label}, {target_period}: ECB Survey of Professional "
+                            "Forecasters (SPF) forecast"},
         "table": {"columns": [("round", "round"), ("topic", "topic"),
                               ("target", "target_period"), ("horizon", "horizon"),
                               ("mean", "mean_point"), ("p25", "p25_point"),

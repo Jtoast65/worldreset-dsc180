@@ -52,6 +52,9 @@ SPEC = SourceSpec(
                           "the release of the newest quarter it holds.",
         "versions": "replace", "version_fields": ["revdate"], "form": "table",
         "vertical": "statistics",
+        # One card per area and adjustment: the Source holds one item (B1GQ) in one unit.
+        "naming": {"key": ["geo", "s_adj"],
+                   "label": "Eurostat real GDP and growth, {geo_label}, {s_adj_label}"},
         "table": {"columns": [("quarter", "quarter"), ("geo", "geo"), ("adjustment", "s_adj"),
                               ("vintage", "revdate"), ("level", "value"),
                               ("q/q %", "growth_qoq_pct"), ("y/y %", "growth_yoy_pct"),

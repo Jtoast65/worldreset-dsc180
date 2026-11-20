@@ -53,7 +53,13 @@ SPEC = SourceSpec(
                           "notes (its own save time, else its Last-Modified) at that time. A "
                           "line a repost renames or drops is retracted when the repost opens.",
         "versions": "replace", "version_fields": ["posted"], "form": "table",
-        "vertical": "forecasts",
+        # A file prints history and projections. The projections are CBO's forecasts, so hiding
+        # the forecasts vertical hides them and keeps the history; the payload kind tells the two
+        # apart. No naming: each report numbers its tables its own way (table 5 is discretionary
+        # spending in 2020-03 and the changes since February in 2023-05) and their titles name the
+        # report, so no set of fields picks one line across files. Its rows are found by naming
+        # the Source.
+        "vertical": "statistics", "vertical_of": {"forecast": "forecasts"},
         "table": {"columns": [("vintage", "vintage"), ("table", "table"), ("section", "section"),
                               ("line", "line"), ("unit", "unit"), ("period", "column"),
                               ("value", "value"), ("kind", "kind"), ("posted", "posted")],

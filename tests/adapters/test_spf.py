@@ -191,7 +191,11 @@ def test_annual_and_payroll_growth_are_served(tmp_path: Path) -> None:
 
 
 def test_actuals_and_units_are_the_printed_ones(tmp_path: Path) -> None:
-    records = _versions(_run(tmp_path))
+    run = _run(tmp_path)
+    # A printed actual is history; every other row a forecast, in the forecasts vertical (SPEC).
+    assert {(r.payload["kind"], r.payload_kind) for r in run.records} == {
+        ("actual_as_printed", "history"), ("forecast", "forecast")}
+    records = _versions(run)
     actual = records[("2025Q1|RGDP|2024", "printed")]
     assert (actual["value"], actual["kind"]) == (23302.0, "actual_as_printed")
     assert actual["unit"] == "billions of chained 2017 dollars, SAAR"

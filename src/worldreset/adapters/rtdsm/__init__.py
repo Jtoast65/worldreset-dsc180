@@ -50,6 +50,9 @@ SPEC = SourceSpec(
                           "after it that the vintage was held for.",
         "versions": "replace", "version_fields": ["vintage"], "form": "table",
         "vertical": "statistics",
+        # One card per variable; its last row in table order is the latest vintage's latest value.
+        "naming": {"key": ["variable"],
+                   "label": "{variable_label}, real-time vintages (Philadelphia Fed RTDSM)"},
         # unit is a column: real GDP's base year changes between vintages.
         "table": {"columns": [("observation", "observation"), ("vintage", "vintage"),
                               ("value", "value"), ("unit", "unit"), ("change", "change"),

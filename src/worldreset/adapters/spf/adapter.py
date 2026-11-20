@@ -816,7 +816,9 @@ class _Survey:
             availability=AvailabilityEvidence(
                 "day", "source_declared_time", f"{evidence};variable={code};target={cell.target}",
                 ZONE),
-            payload_kind="median_forecast",
+            # The kind decides the row's vertical (SPEC: forecasts for every row but an actual
+            # the release printed).
+            payload_kind="history" if kind == "actual_as_printed" else "forecast",
             payload={"survey": self.survey.label, "variable": code, "label": variable.label,
                      "target_period": cell.target, "horizon": cell.horizon, "value": cell.value,
                      "unit": unit(code, self.printed), "growth": cell.growth,

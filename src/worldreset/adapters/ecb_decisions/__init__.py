@@ -49,8 +49,14 @@ SPEC = SourceSpec(
                           "time on the meeting day up to 2022-06-09 and at 14:15 from 2022-07-21; "
                           "the other releases at their own publication time.",
         "versions": None, "form": "documents",
-        "vertical": "documents",
+        # A press release is a document; the key rates it announces are measured values.
+        "vertical": "documents", "vertical_of": {"key_rates": "statistics"},
         "table_kinds": ["key_rates"], "table_link": "decision_day",
+        # Every decision's rates are one measure: its rows are one group, named by their kind.
+        "naming": {"key": ["payload_kind"],
+                   "label": "ECB key interest rates: deposit facility rate (DFR), main "
+                            "refinancing operations rate (MRO), marginal lending "
+                            "facility rate (MLF)"},
         "table": {"columns": [("decision day", "decision_day"),
                               ("DFR % (deposit facility rate)", "dfr"),
                               ("MRO % (main refinancing operations rate)", "mro"),

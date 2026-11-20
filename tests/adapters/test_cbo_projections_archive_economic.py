@@ -64,6 +64,9 @@ def test_kind_follows_the_shading() -> None:
     unemployment = "Unemployment rate, civilian, 16 years or older"
     assert [_value("2025-09", "quarterly", unemployment, "Percent", period).payload["kind"]
             for period in ("2025Q2", "2025Q3")] == ["actual", "projected"]
+    # The payload kind follows it, and puts the projections in the forecasts vertical (SPEC).
+    assert {(r.payload["kind"], r.payload_kind) for r in _run().records} == {
+        ("actual", "history"), ("projected", "forecast")}
 
 
 def test_a_note_naming_no_table_opens_the_whole_file_at_its_day() -> None:

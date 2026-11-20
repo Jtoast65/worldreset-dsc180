@@ -39,7 +39,7 @@ def sample_records(tmp_path: Path) -> list[Record]:
 
 def _value_records() -> list[Record]:
     """The sample's value Records (no tombstones)."""
-    return [r for r in _run().records if r.payload_kind == "value"]
+    return [r for r in _run().records if r.payload_kind != "tombstone"]
 
 
 @cache
@@ -143,7 +143,7 @@ def _shown(as_of: datetime) -> dict[str, Record]:
     for r in sorted(_run().records, key=lambda r: r.native_order):
         if r.available_at <= as_of:
             latest[r.logical_key] = r
-    return {key: r for key, r in latest.items() if r.payload_kind == "value"}
+    return {key: r for key, r in latest.items() if r.payload_kind != "tombstone"}
 
 
 def test_a_line_a_repost_renames_is_retracted() -> None:

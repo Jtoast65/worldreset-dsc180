@@ -45,6 +45,9 @@ SPEC = SourceSpec(
         "form": "table",
         # A film's scores as measured at each capture, not a ranking of films: statistics.
         "vertical": "statistics",
+        # One card per film page; its last row in table order is the latest capture.
+        "naming": {"key": ["path"],
+                   "label": "{title} Rotten Tomatoes score (Tomatometer and audience score)"},
         "table": {
             "columns": [("film", "title"), ("path", "path"), ("Tomatometer", "tomatometer"),
                         ("reviews", "review_count"), ("certified", "certified"),

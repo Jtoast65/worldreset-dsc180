@@ -44,6 +44,9 @@ SPEC = SourceSpec(
         # Closing prices SEC republishes weeks later with the fails, not prices as they traded:
         # statistics, as EIA's republished crude prices are.
         "vertical": "statistics",
+        # One card per security, by CUSIP: a ticker can change or be reused.
+        "naming": {"key": ["cusip"],
+                   "label": "{description} ({symbol}) closing price and fails to deliver, SEC"},
         "table": {"columns": [("price_date", "price_date"), ("symbol", "symbol"),
                               ("description", "description"), ("cusip", "cusip"),
                               ("value", "value"), ("quantity_fails", "quantity_fails"),

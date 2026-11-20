@@ -284,7 +284,8 @@ class FileVersions:
             # the earlier in a search from its available_at on.
             logical_key=key, vintage_key=posted.isoformat(), native_order=posted.isoformat(),
             available_at=opening.at, availability=opening.evidence,
-            payload_kind="value", payload=payload,
+            # The kind decides the row's vertical (SPEC: forecasts for a projected value).
+            payload_kind="history" if row.actual else "forecast", payload=payload,
             provenance=copy.capture.as_provenance() | {
                 "source_url": _original(copy.capture.url),
                 "origin_last_modified": copy.last_modified.isoformat() if copy.last_modified else None},

@@ -64,7 +64,13 @@ SPEC = SourceSpec(
                           "a value an erratum changed is a later version at the end of the "
                           "erratum's day.",
         "versions": "replace", "version_fields": ["revision"], "form": "table",
-        "vertical": "forecasts",
+        # A survey prints the actuals it starts from beside its forecasts. Only the forecasts are
+        # other people's forecasts, so hiding the forecasts vertical hides them and keeps the
+        # actuals; the payload kind tells the two apart. One card per variable and target.
+        "vertical": "statistics", "vertical_of": {"forecast": "forecasts"},
+        "naming": {"key": ["payload_kind", "variable", "target_period"],
+                   "label": "{label}, {target_period}: Philadelphia Fed Survey of Professional "
+                            "Forecasters (SPF) {payload_kind}"},
         "table": {"columns": [("survey", "survey"), ("variable", "variable"), ("label", "label"),
                               ("target", "target_period"), ("value", "value"), ("unit", "unit"),
                               ("growth", "growth"), ("avg monthly change", "avg_monthly_change"),

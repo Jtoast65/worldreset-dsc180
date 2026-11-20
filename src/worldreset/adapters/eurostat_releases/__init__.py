@@ -56,8 +56,12 @@ SPEC = SourceSpec(
                           "Eurostat states, in Luxembourg.",
         "versions": "replace", "version_fields": ["release", "release_code"],
         "form": "documents",
-        "vertical": "documents",
+        # A release is a document; the HICP rows it prints are measured values.
+        "vertical": "documents", "vertical_of": {"hicp": "statistics"},
         "table_kinds": ["hicp"], "table_link": "release_code",
+        # One card per area and aggregate, a flash and a final print alike, in Eurostat's words.
+        "naming": {"key": ["payload_kind", "geo", "coicop"],
+                   "label": "Eurostat HICP inflation, {coicop_label}: {geo_label}"},
         "table": {"columns": [("month", "month"), ("release", "release"), ("coicop", "coicop"),
                               ("aggregate", "coicop_label"), ("geo", "geo"), ("area", "geo_label"),
                               ("y/y %", "annual_rate"), ("m/m %", "monthly_rate"),

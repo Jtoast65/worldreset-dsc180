@@ -51,6 +51,8 @@ SPEC = SourceSpec(
         "version_fields": ["since"],
         "form": "table",
         "vertical": "records",
+        # One card per show, its latest weeks on any list: a show is what a question names.
+        "naming": {"key": ["show_title"], "label": "{show_title} on the Netflix weekly Top 10"},
         "table": {
             "columns": [("week", "week"), ("list", "category"), ("rank", "weekly_rank"),
                         ("country", "country"), ("title", "show_title"), ("season", "season_title"),

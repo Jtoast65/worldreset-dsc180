@@ -37,6 +37,10 @@ SPEC = SourceSpec(
         "version_fields": ["since"],
         "form": "table",
         "vertical": "statistics",
+        # Every row is one measure, TSA's count for a day: one card, under the words of TSA's page.
+        "naming": {"key": ["payload_kind"],
+                   "label": "TSA checkpoint travel numbers, travelers screened per day "
+                            "(throughput)"},
         "table": {
             "columns": [("date", "date"), ("travelers", "travelers"),
                         ("first captured", "first_captured"), ("since", "since")],

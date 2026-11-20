@@ -7,7 +7,10 @@ inflation, and the probability of a decline in real GDP. Archetype `numeric_rele
 
 ## Records
 
-One payload kind, `median_forecast`: one Record per survey x variable x target period.
+One Record per survey x variable x target period. Its `payload_kind` is `history` for an actual
+the release printed (`kind` `actual_as_printed`) and `forecast` for every other row; a search
+for other people's forecasts finds the forecasts, and an Environment that hides forecasts hides
+them and keeps the printed actuals.
 
 - `logical_key` = `<survey>|<variable>|<target>`, e.g. `2025Q1|RGDP|2025:Q2`. The survey is in the
   key and a plain filter: a new survey is a new forecast, not a new value for the old one.

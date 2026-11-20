@@ -255,6 +255,20 @@ structure only, and the rules to follow are those of your row. Then:
    documented in `src/worldreset/adapters/spec.py`. Store each filter's values in the type it
    declares (an `integer` as 101, never "101"): any other type matches no filter once served, so
    the registry test checks your `sample_records` for it and publication refuses it.
+   Declare `vertical`, the kind of evidence your Records are: `news`, `reference`,
+   `discussion`, `documents` (filings, statements, decisions), `statistics` (measured values),
+   `records` (event rows: results, approvals, chart weeks), `markets` (asset prices as traded)
+   or `forecasts` (prediction markets, surveys, projections). The scaffold writes the usual one
+   for your archetype; check it against what your Records are. A Source of two kinds declares
+   the vertical of the kind that must stay when the other is hidden (a service that hides a
+   Source's own vertical serves none of it) and moves the other with `vertical_of`,
+   `{"<payload_kind>": "<vertical>"}`: a statement's rate rows in `statistics`
+   (`ecb-decisions`), an outlook's projections or a survey's forecasts in `forecasts`
+   (`eia-steo`, `spf`). A table adds `naming`: `key`, the filter fields whose values pick one
+   measure, event subject or question (`payload_kind` first in a Source of two kinds), and
+   `label`, a template over the row's fields holding the words a person would search for, e.g.
+   `{"key": ["currency"], "label": "ECB euro reference rate, {currency} per EUR"}`. Leave it out
+   when no set of fields picks one measure across your tables (`eia-electricity-epm`).
 6. Write the Source card. Its Available-at section must cite public evidence for the rule; its
    License and use section names the `license_tag`, links the provider's terms and says what we
    may do with the data internally and what binds that use. Add the Source's row to

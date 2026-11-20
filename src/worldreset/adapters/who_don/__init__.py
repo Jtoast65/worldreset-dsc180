@@ -54,6 +54,9 @@ SPEC = SourceSpec(
         # Dated notices and announcements without their text: event rows (records), not
         # documents, whose search reads text.
         "vertical": "records",
+        # One card per heading: WHO repeats a disease and country heading for each update on an
+        # outbreak ("Ebola virus disease – Democratic Republic of the Congo").
+        "naming": {"key": ["title"], "label": "{title} (WHO outbreak news)"},
         "table": {
             "columns": [("date", "display_date"), ("type", "item_type"),
                         ("news type", "news_type"), ("title", "title"), ("UrlName", "url_name"),

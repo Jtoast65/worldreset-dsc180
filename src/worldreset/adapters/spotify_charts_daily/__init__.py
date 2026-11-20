@@ -49,6 +49,8 @@ SPEC = SourceSpec(
         "versions": None,
         "form": "table",
         "vertical": "records",
+        # One card per track, by Spotify's id: titles repeat across artists.
+        "naming": {"key": ["track_id"], "label": "{track} by {artist}, Spotify daily charts"},
         "table": {
             "columns": [("date", "date"), ("region", "region"), ("chart", "chart"),
                         ("rank", "rank"), ("track", "track"), ("artist", "artist"),

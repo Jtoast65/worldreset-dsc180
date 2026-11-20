@@ -50,7 +50,14 @@ SPEC = SourceSpec(
                           "notes (its own save time, else its Last-Modified) at that time. A "
                           "variable a repost renames or drops is retracted when the repost opens.",
         "versions": "replace", "version_fields": ["posted"], "form": "table",
-        "vertical": "forecasts",
+        # A file prints history and projections. The projections are CBO's forecasts, so hiding
+        # the forecasts vertical hides them and keeps the history; the payload kind tells the two
+        # apart. One card per measure of each kind: a variable's label recurs in other sections
+        # ("Federal" in real and in nominal components of GDP), so the section is in the key.
+        "vertical": "statistics", "vertical_of": {"forecast": "forecasts"},
+        "naming": {"key": ["payload_kind", "section", "variable", "unit", "frequency"],
+                   "label": "{variable}, {unit}, {frequency} ({section}): "
+                            "CBO economic {payload_kind}"},
         "table": {"columns": [("vintage", "vintage"), ("variable", "variable"), ("unit", "unit"),
                               ("frequency", "frequency"), ("period", "period"), ("value", "value"),
                               ("kind", "kind"), ("posted", "posted")],
