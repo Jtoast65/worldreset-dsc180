@@ -31,6 +31,7 @@ SPEC = SourceSpec(
                           "later through 2018-02-04 for ten authorities EIA withheld); values are "
                           "today's revised ones, not the first print.",
         "versions": None, "form": "table",
+        "vertical": "statistics",
         "table": {"columns": [("date", "local_date"), ("respondent", "respondent"),
                               ("demand_mwh", "demand_mwh"), ("peak_mw", "peak_mw"),
                               ("peak_hour_utc", "peak_hour_ending_utc"),

@@ -49,6 +49,7 @@ SPEC = SourceSpec(
                           "time on the meeting day up to 2022-06-09 and at 14:15 from 2022-07-21; "
                           "the other releases at their own publication time.",
         "versions": None, "form": "documents",
+        "vertical": "documents",
         "table_kinds": ["key_rates"], "table_link": "decision_day",
         "table": {"columns": [("decision day", "decision_day"),
                               ("DFR % (deposit facility rate)", "dfr"),

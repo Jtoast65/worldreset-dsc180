@@ -50,6 +50,7 @@ SPEC = SourceSpec(
                           "notes (its own save time, else its Last-Modified) at that time. A "
                           "variable a repost renames or drops is retracted when the repost opens.",
         "versions": "replace", "version_fields": ["posted"], "form": "table",
+        "vertical": "forecasts",
         "table": {"columns": [("vintage", "vintage"), ("variable", "variable"), ("unit", "unit"),
                               ("frequency", "frequency"), ("period", "period"), ("value", "value"),
                               ("kind", "kind"), ("posted", "posted")],

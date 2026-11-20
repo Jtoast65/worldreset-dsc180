@@ -39,6 +39,7 @@ SPEC = SourceSpec(
         "time_semantics": "Each issue is visible on its release day at 12:15 New York; a repost "
                           "from the time its correction notice states.",
         "versions": "replace", "version_fields": ["issue_month"], "form": "table",
+        "vertical": "statistics",
         # The series name is a column, not a constant: a search over several series shows each.
         "table": {"columns": [("month", "observed_month"), ("series", "series"), ("name", "name"),
                               ("value", "value"), ("kind", "kind"), ("issue", "issue_month"),

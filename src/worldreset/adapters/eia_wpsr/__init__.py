@@ -40,6 +40,7 @@ SPEC = SourceSpec(
                           "York unless the schedule lists another day and time; off-schedule "
                           "issues at the end of their release day.",
         "versions": "replace", "version_fields": ["issue_date"], "form": "table",
+        "vertical": "statistics",
         "table": {"columns": [("issue_date", "issue_date"), ("week_ending", "week_ending"),
                               ("table", "table"), ("line", "line"), ("current", "current"),
                               ("prior", "prior"), ("header", "header"), ("values", "values")],

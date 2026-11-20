@@ -20,6 +20,7 @@ import importlib
 import importlib.util
 import json
 import re
+import string
 import subprocess
 import sys
 from collections.abc import Iterator
@@ -159,6 +160,40 @@ def test_an_invalid_catalog_fails_with_every_problem_named() -> None:
         assert problem in message
 
 
+DOCUMENTS = {"name": "X", "topics": [], "purpose": "p", "fields": {}, "time_semantics": "t", "versions": None,
+             "form": "documents", "vertical": "documents"}
+
+
+@pytest.mark.parametrize(("change", "problem"), [
+    ({"vertical": None}, "vertical None is not one of: news, reference"),
+    ({"vertical": "prices"}, "vertical 'prices' is not one of"),
+    ({"vertical_of": {"rate_decision": "rates"}}, "vertical_of maps payload kinds to verticals"),
+    ({"vertical_of": {}}, "vertical_of maps payload kinds to verticals"),
+    # A text search splits a Source's documents from its table rows, never one document kind from another.
+    ({"vertical_of": {"minutes": "news"}}, "on a documents-form Source vertical_of names only table_kinds"),
+    ({"naming": "tenor"}, "naming is a mapping of key and label"),
+    ({"naming": {"key": ["meeting"]}}, "naming is a mapping of key and label"),
+    # A group key is read back as filters, so its fields are filters of plain values.
+    ({"naming": {"key": ["payload_kind", "tenor"], "label": "x"}}, "naming key lists distinct text"),
+    ({"naming": {"key": [], "label": "x"}}, "naming key lists distinct text"),
+    # A documents-form Source's rows are grouped by kind first, so each group has one vertical.
+    ({"naming": {"key": ["meeting"], "label": "x"}}, "the naming key starts with payload_kind"),
+    ({"naming": {"key": ["payload_kind"], "label": ""}}, "naming label is a str.format template"),
+    ({"naming": {"key": ["payload_kind"], "label": "x"}, "table_kinds": None, "table_link": None, "table": None,
+      "vertical_of": None}, "only a table-form Source, or one with table_kinds, declares naming"),
+])
+def test_the_vertical_keys_are_checked_at_registration(change: dict, problem: str) -> None:
+    """Every Source says which block its Records join; a bad value stops the registry, not a search."""
+    table = {"table_kinds": ["rate_decision"], "table_link": "meeting",
+             "fields": {"meeting": field("string", "m")},
+             "table": {"columns": [("meeting", "meeting")], "constants": [], "order": ["meeting"]}}
+    shape = PayloadShape("text", body_field="text", url_fields=("url",))
+    SourceSpec("x-source", "XAdapter", {**DOCUMENTS, **table, "vertical_of": {"rate_decision": "statistics"}},
+               lambda _: None, shape)
+    with pytest.raises(ValueError, match=re.escape(problem)):
+        SourceSpec("x-source", "XAdapter", {**DOCUMENTS, **table, **change}, lambda _: None, shape)
+
+
 def test_an_invalid_payload_shape_fails_with_every_problem_named() -> None:
     catalog = dict(specs()["forecast-news"].catalog)
     with pytest.raises(ValueError) as error:
@@ -289,6 +324,24 @@ def test_sample_records_store_each_filter_field_as_the_catalog_declares(source_i
     problem = mistyped_filter_value(specs()[source_id].catalog["fields"], sample_records(source_id, tmp_path))
     assert problem is None, (f"{package_name(source_id)}: {problem}; make the Adapter store the declared "
                              "type, or declare the type it stores in SPEC.catalog['fields']")
+
+
+@pytest.mark.parametrize("source_id", [source_id for source_id in [*SOURCES, *FIXTURE_ADAPTERS]
+                                       if "naming" in specs()[source_id].catalog])
+def test_sample_rows_carry_every_field_their_naming_reads(source_id: str, tmp_path: Path) -> None:
+    """The full service names each group of table rows from the rows themselves (``naming`` in
+    adapters/spec.py): a row without a key or label field stops the Source's publication there,
+    and a label field held as None names the group "None"."""
+    catalog = specs()[source_id].catalog
+    naming, kinds = catalog["naming"], catalog.get("table_kinds")
+    reads = [*naming["key"], *(name for _, name, _, _ in string.Formatter().parse(naming["label"]) if name)]
+    rows = [record for record in sample_records(source_id, tmp_path) if record.payload_kind != TOMBSTONE
+            and (kinds is None or record.payload_kind in kinds)]
+    assert rows, f"{package_name(source_id)}: no sample table row to name"
+    for record in rows:
+        values = {**record.payload, "payload_kind": record.payload_kind}
+        missing = [name for name in reads if values.get(name) is None]
+        assert not missing, f"{package_name(source_id)}: SPEC naming reads {missing}, which {record.record_id} lacks"
 
 
 @pytest.mark.parametrize(("kind", "fmt", "value", "fits"), [

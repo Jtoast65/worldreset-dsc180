@@ -36,6 +36,7 @@ SPEC = SourceSpec(
                           "endpoint that shows it. A later capture of the same week adds nothing.",
         "versions": None,
         "form": "table",
+        "vertical": "records",
         "table": {
             "columns": [("week", "week"), ("chart", "chart"), ("rank", "rank"),
                         ("name", "name"), ("artist", "artist"), ("uri", "uri")],

@@ -39,6 +39,7 @@ SPEC = SourceSpec(
                           "day the EPM page states for it; a table EIA rewrote later opens at the end "
                           "of the day it was rewritten.",
         "versions": "replace", "version_fields": ["issue_month"], "form": "table",
+        "vertical": "statistics",
         "table": {"columns": [("row", "row"), ("column", "column"), ("value", "value"),
                               ("month", "observed_month"), ("issue", "issue_month")],
                   "constants": ["table", "table_title"], "order": ["table", "row", "column"]},

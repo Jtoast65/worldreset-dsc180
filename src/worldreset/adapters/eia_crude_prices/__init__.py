@@ -30,6 +30,7 @@ SPEC = SourceSpec(
         "time_semantics": "A day's price is visible at the end (New York) of the first weekly "
                           "petroleum release day at least two days after it.",
         "versions": None, "form": "table",
+        "vertical": "statistics",
         "table": {"columns": [("trade_date", "trade_date"), ("series", "series"),
                               ("value", "value"), ("release_day", "release_day"), ("flag", "flag")],
                   "constants": ["unit"], "order": ["trade_date", "series"]},

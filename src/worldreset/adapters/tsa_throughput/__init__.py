@@ -36,6 +36,7 @@ SPEC = SourceSpec(
         "versions": "replace",
         "version_fields": ["since"],
         "form": "table",
+        "vertical": "statistics",
         "table": {
             "columns": [("date", "date"), ("travelers", "travelers"),
                         ("first captured", "first_captured"), ("since", "since")],

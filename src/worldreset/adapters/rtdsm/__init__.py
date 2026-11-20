@@ -49,6 +49,7 @@ SPEC = SourceSpec(
                           "the end of the 15th of its month, New York, or at the BEA release "
                           "after it that the vintage was held for.",
         "versions": "replace", "version_fields": ["vintage"], "form": "table",
+        "vertical": "statistics",
         # unit is a column: real GDP's base year changes between vintages.
         "table": {"columns": [("observation", "observation"), ("vintage", "vintage"),
                               ("value", "value"), ("unit", "unit"), ("change", "change"),

@@ -29,6 +29,8 @@ SPEC = SourceSpec(
                    "horizon_years": field("integer", "Target year minus survey year")},
         "time_semantics": "Each survey is visible at the end of its official release day (New York).",
         "versions": "replace", "version_fields": ["survey_release", "horizon_years"], "form": "table",
+        "vertical": "forecasts",
+        "naming": {"key": ["target_year"], "label": "Jobless rate in {target_year}"},
         "table": {"columns": [("survey", "survey_release"), ("target_year", "target_year"),
                               ("probabilities", "buckets"), ("total", "reported_total_percent")],
                   "constants": ["target", "unit", "probability_unit", "aggregate"],

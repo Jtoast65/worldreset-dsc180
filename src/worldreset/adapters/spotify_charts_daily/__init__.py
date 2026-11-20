@@ -48,6 +48,7 @@ SPEC = SourceSpec(
                           "opens at the copy that first shows it. A later capture adds nothing.",
         "versions": None,
         "form": "table",
+        "vertical": "records",
         "table": {
             "columns": [("date", "date"), ("region", "region"), ("chart", "chart"),
                         ("rank", "rank"), ("track", "track"), ("artist", "artist"),

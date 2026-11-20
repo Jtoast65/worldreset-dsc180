@@ -50,6 +50,7 @@ SPEC = SourceSpec(
         "versions": "replace",
         "version_fields": ["since"],
         "form": "table",
+        "vertical": "records",
         "table": {
             "columns": [("week", "week"), ("list", "category"), ("rank", "weekly_rank"),
                         ("country", "country"), ("title", "show_title"), ("season", "season_title"),

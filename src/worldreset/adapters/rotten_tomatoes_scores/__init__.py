@@ -43,6 +43,8 @@ SPEC = SourceSpec(
         "versions": "replace",
         "version_fields": ["since"],
         "form": "table",
+        # A film's scores as measured at each capture, not a ranking of films: statistics.
+        "vertical": "statistics",
         "table": {
             "columns": [("film", "title"), ("path", "path"), ("Tomatometer", "tomatometer"),
                         ("reviews", "review_count"), ("certified", "certified"),

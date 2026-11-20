@@ -29,6 +29,8 @@ SPEC = SourceSpec(
                    "vintage_month": field("string", "Release vintage YYYY-MM", fmt="month")},
         "time_semantics": "Each monthly vintage is visible at the end of the 15th of its month (New York).",
         "versions": "replace", "version_fields": ["vintage_month"], "form": "table",
+        "vertical": "statistics",
+        "naming": {"key": ["series"], "label": "{series}"},
         "table": {"columns": [("period", "observed_period"), ("vintage", "vintage_month"),
                               ("value", "value")],
                   "constants": ["series", "unit"], "order": ["observed_period", "vintage_month"]},

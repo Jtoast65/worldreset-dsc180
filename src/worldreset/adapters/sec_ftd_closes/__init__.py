@@ -41,6 +41,9 @@ SPEC = SourceSpec(
                           "Wayback copy), or from the first archived listing that links the "
                           "file when a listing captured after that still lacked it.",
         "versions": None, "form": "table",
+        # Closing prices SEC republishes weeks later with the fails, not prices as they traded:
+        # statistics, as EIA's republished crude prices are.
+        "vertical": "statistics",
         "table": {"columns": [("price_date", "price_date"), ("symbol", "symbol"),
                               ("description", "description"), ("cusip", "cusip"),
                               ("value", "value"), ("quantity_fails", "quantity_fails"),

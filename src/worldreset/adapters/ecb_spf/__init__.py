@@ -53,6 +53,7 @@ SPEC = SourceSpec(
                           "the first Internet Archive capture of the file that shows it, and its "
                           "earlier value is not served.",
         "versions": None, "form": "table",
+        "vertical": "forecasts",
         "table": {"columns": [("round", "round"), ("topic", "topic"),
                               ("target", "target_period"), ("horizon", "horizon"),
                               ("mean", "mean_point"), ("p25", "p25_point"),

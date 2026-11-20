@@ -51,6 +51,7 @@ SPEC = SourceSpec(
                           "otherwise at the end of its REVDATE in Luxembourg, and never before "
                           "the release of the newest quarter it holds.",
         "versions": "replace", "version_fields": ["revdate"], "form": "table",
+        "vertical": "statistics",
         "table": {"columns": [("quarter", "quarter"), ("geo", "geo"), ("adjustment", "s_adj"),
                               ("vintage", "revdate"), ("level", "value"),
                               ("q/q %", "growth_qoq_pct"), ("y/y %", "growth_yoy_pct"),

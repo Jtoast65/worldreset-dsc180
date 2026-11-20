@@ -51,6 +51,9 @@ SPEC = SourceSpec(
         # "table" when the sheet's "Index & retrieval" names a table or price lookup, else
         # "documents" (README, Adding a Source).
         "form": "table",
+        # Dated notices and announcements without their text: event rows (records), not
+        # documents, whose search reads text.
+        "vertical": "records",
         "table": {
             "columns": [("date", "display_date"), ("type", "item_type"),
                         ("news type", "news_type"), ("title", "title"), ("UrlName", "url_name"),

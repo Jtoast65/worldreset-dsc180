@@ -36,6 +36,33 @@ inferred from Records; counts and visible date ranges are added at request time 
 Records visible at the As-of time only. Its keys:
 
 - ``name``, ``topics``, ``purpose``: how the ``sources`` Tool describes the Source.
+- ``vertical``: the kind of evidence its Records are, one of ``VERTICALS`` (news, reference,
+  discussion, documents, statistics, records, markets, forecasts). The full WorldReset service's
+  plain search answers with one block per vertical and a Source joins its vertical's block;
+  this repository checks the declaration, so every Source arrives there with one.
+- ``vertical_of`` (optional): ``{payload_kind: vertical}`` for a Source whose Records are of more
+  than one kind of evidence (statements in ``documents``, their rate decisions in
+  ``statistics``; an outlook's history in ``statistics``, its projections in ``forecasts``);
+  kinds it does not name are in ``vertical``. On a documents-form Source it may name only
+  ``table_kinds``: a text search separates a Source's documents from its table rows, never one
+  document kind from another.
+- ``naming`` (optional; a table-form Source, or the table rows of one with ``table_kinds``): how
+  one group of its rows is picked and named, so that a plain search can show it as a card and
+  ``read("table:<source>/<key>")`` opens it. ``key`` lists the filter fields (text or whole
+  numbers, or ``payload_kind``) whose values pick one measure (statistics), one event subject
+  (records) or one question (forecasts); ``label`` names it, a ``str.format`` template over the
+  row's payload fields and ``payload_kind``. On a documents-form Source, or one split by
+  ``vertical_of``, the key starts with ``payload_kind``, so each group is in one vertical.
+  A search finds a group by the words of its label, so the label holds the words a person would
+  type (a currency or series name, not only a code), and every row carries the fields the key
+  and the label read (``tests/adapters/test_registry.py`` checks the sample rows). One example
+  per vertical::
+
+      "naming": {"key": ["series_id"], "label": "{series_title}"}          # statistics: BLS CPI
+      "naming": {"key": ["team"], "label": "{team} results"}               # records: match results
+      "naming": {"key": ["question_id"], "label": "{question}"}            # forecasts: a market
+      "naming": {"key": ["payload_kind"], "label": "Fed funds target"}     # statistics rows of FOMC
+
 - ``fields``: filter names, built with :func:`field`. Each names a real payload key with a
   ``type`` (string, integer, boolean, datetime) and an optional input ``format`` used to
   normalise natural spellings ("2024Q3" -> "2024:Q3"). ``match="contains"`` makes a text
@@ -79,14 +106,20 @@ from worldreset.core.models import Record
 
 FIELD_TYPES = frozenset({"string", "integer", "boolean", "datetime"})
 FIELD_FORMATS = frozenset({"quarter", "month", "date", "upper", "lower"})
-REQUIRED_KEYS = ("name", "topics", "purpose", "fields", "time_semantics", "versions", "form")
+REQUIRED_KEYS = ("name", "topics", "purpose", "fields", "time_semantics", "versions", "form",
+                 "vertical")
 # The sections every Source card (the package's README.md) has, in this order.
 CARD_SECTIONS = ("Records", "Available-at", "Selection and Raw captures", "License and use",
                  "Gaps and limits")
 # Sections a card adds when they apply, each placed right before the section named here.
 # "Retrieval": how a Source served by more than exact BM25 is chunked, embedded and evaluated.
 OPTIONAL_CARD_SECTIONS = {"Retrieval": "License and use"}
-OPTIONAL_KEYS = frozenset({"version_fields", "table", "table_kinds", "table_link", "cover_page"})
+OPTIONAL_KEYS = frozenset({"version_fields", "table", "table_kinds", "table_link", "cover_page",
+                           "vertical_of", "naming"})
+# The kinds of evidence a search answers with, in the order a plain search shows their blocks
+# (design v2, section 4). The full service's search groups by them; here they are declared only.
+VERTICALS = ("news", "reference", "discussion", "documents", "statistics", "records", "markets",
+             "forecasts")
 # The shared handlers a payload shape names; research/projection.py implements each of them.
 SHAPE_HANDLERS = {
     "html": "an HTML document; a table row becomes one '| cell | cell' line, headings sections",
@@ -179,6 +212,7 @@ def catalog_problems(catalog: Mapping[str, Any]) -> list[str]:
             problems.append(f"version field {name!r} is not one of the Source's fields")
     if catalog.get("form") not in ("documents", "table"):
         problems.append("form must be 'documents' or 'table'")
+    problems += _vertical_problems(catalog)
     kinds = catalog.get("table_kinds")
     if kinds is not None and (catalog.get("form") != "documents" or not isinstance(kinds, (list, tuple))
                               or not kinds or not all(isinstance(kind, str) and kind for kind in kinds)):
@@ -194,6 +228,52 @@ def catalog_problems(catalog: Mapping[str, Any]) -> list[str]:
                      if key not in table]
     elif "table" in catalog:
         problems.append("only a table-form Source, or one with table_kinds, declares 'table'")
+    return problems
+
+
+def _vertical_problems(catalog: Mapping[str, Any]) -> list[str]:
+    """A vertical outside VERTICALS, a malformed ``vertical_of`` or ``naming``."""
+    problems = []
+    named = ", ".join(VERTICALS)
+    if catalog.get("vertical") not in VERTICALS:
+        problems.append(f"vertical {catalog.get('vertical')!r} is not one of: {named}")
+    split = catalog.get("vertical_of")
+    if split is not None:
+        if not isinstance(split, Mapping) or not split or not all(
+                isinstance(kind, str) and kind and vertical in VERTICALS
+                for kind, vertical in split.items()):
+            problems.append(f"vertical_of maps payload kinds to verticals ({named}), "
+                            "e.g. {\"rate_decision\": \"statistics\"}")
+        elif catalog.get("form") == "documents" and (
+                set(split) - set(catalog.get("table_kinds") or ())):
+            problems.append("on a documents-form Source vertical_of names only table_kinds")
+    if "naming" in catalog:
+        problems += _naming_problems(catalog)
+    return problems
+
+
+def _naming_problems(catalog: Mapping[str, Any]) -> list[str]:
+    """A ``naming`` that cannot pick and name a group of table rows."""
+    naming, form = catalog["naming"], catalog.get("form")
+    example = 'e.g. {"key": ["tenor"], "label": "US Treasury {tenor} yield"}'
+    if not isinstance(naming, Mapping) or set(naming) != {"key", "label"}:
+        return [f"naming is a mapping of key and label, {example}"]
+    if not (form == "table" or (form == "documents" and catalog.get("table_kinds"))):
+        return ["only a table-form Source, or one with table_kinds, declares naming"]
+    fields = dict(catalog.get("fields") or {})
+    key, problems = naming["key"], []
+    # A ref's group key is the values as text, and a read filters on them: plain values only.
+    if not (isinstance(key, list) and key and len(set(key)) == len(key) and all(
+            name == "payload_kind" or (name in fields and fields[name]["type"] in (
+                "string", "integer")) for name in key)):
+        problems.append("naming key lists distinct text or whole-number filter fields (or "
+                        f"payload_kind), {example}")
+    elif (form == "documents" or catalog.get("vertical_of")) and key[0] != "payload_kind":
+        # Each group is then of one kind, so of one vertical (vertical_of).
+        problems.append("on a documents-form Source, or one split by vertical_of, the naming key "
+                        "starts with payload_kind")
+    if not (isinstance(naming["label"], str) and naming["label"].strip()):
+        problems.append(f"naming label is a str.format template over the row's fields, {example}")
     return problems
 
 

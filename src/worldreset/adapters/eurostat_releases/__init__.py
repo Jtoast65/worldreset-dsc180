@@ -56,6 +56,7 @@ SPEC = SourceSpec(
                           "Eurostat states, in Luxembourg.",
         "versions": "replace", "version_fields": ["release", "release_code"],
         "form": "documents",
+        "vertical": "documents",
         "table_kinds": ["hicp"], "table_link": "release_code",
         "table": {"columns": [("month", "month"), ("release", "release"), ("coicop", "coicop"),
                               ("aggregate", "coicop_label"), ("geo", "geo"), ("area", "geo_label"),

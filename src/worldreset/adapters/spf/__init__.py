@@ -64,6 +64,7 @@ SPEC = SourceSpec(
                           "a value an erratum changed is a later version at the end of the "
                           "erratum's day.",
         "versions": "replace", "version_fields": ["revision"], "form": "table",
+        "vertical": "forecasts",
         "table": {"columns": [("survey", "survey"), ("variable", "variable"), ("label", "label"),
                               ("target", "target_period"), ("value", "value"), ("unit", "unit"),
                               ("growth", "growth"), ("avg monthly change", "avg_monthly_change"),

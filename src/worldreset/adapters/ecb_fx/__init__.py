@@ -29,6 +29,7 @@ SPEC = SourceSpec(
         },
         "time_semantics": "Each rate is visible at 16:00 Frankfurt time on its rate date.",
         "versions": None, "form": "table",
+        "vertical": "statistics",
         "table": {"columns": [("rate_date", "rate_date"), ("currency", "currency"),
                               ("value", "value"), ("unit", "unit"), ("kind", "kind")],
                   "constants": ["label"], "order": ["rate_date", "currency"]},
