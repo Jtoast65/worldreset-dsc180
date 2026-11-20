@@ -39,6 +39,8 @@ SPEC = SourceSpec(
                           "day the EPM page states for it; a table EIA rewrote later opens at the end "
                           "of the day it was rewritten.",
         "versions": "replace", "version_fields": ["issue_month"], "form": "table",
+        # No naming: the tables put the period in the row (5.3) or in the column (5.6.A), so no
+        # one set of fields picks a measure across them. Its rows are found by naming the Source.
         "vertical": "statistics",
         "table": {"columns": [("row", "row"), ("column", "column"), ("value", "value"),
                               ("month", "observed_month"), ("issue", "issue_month")],

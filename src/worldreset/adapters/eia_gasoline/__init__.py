@@ -32,7 +32,9 @@ SPEC = SourceSpec(
                           "until March 2025, Tuesday 10:00 from the week of 2025-04-07, a day "
                           "later after a holiday, or on the later day archived copies show.",
         "versions": None, "form": "table",
+        # One card per EIA series; its printed name already says area, grade and unit.
         "vertical": "statistics",
+        "naming": {"key": ["series"], "label": "{name}"},
         "table": {"columns": [("week", "week"), ("series", "series"), ("name", "name"),
                               ("value", "value"), ("release_day", "release_day"), ("flag", "flag")],
                   "constants": ["unit"], "order": ["week", "series"]},

@@ -356,7 +356,9 @@ class EiaSteoAdapter:
             recorder.record(Record(
                 record_id=f"{SOURCE_ID}:{logical}:{vintage}", source_id=SOURCE_ID, archetype=ARCHETYPE,
                 logical_key=logical, vintage_key=vintage, native_order=vintage,
-                available_at=available, availability=evidence, payload_kind="monthly_value",
+                available_at=available, availability=evidence,
+                # The kind decides the row's vertical (SPEC: forecasts for a projection).
+                payload_kind="history" if month <= history_end else "forecast",
                 payload={"series": code, "name": name, "observed_month": month, "issue_month": issue.month,
                          "post": post, "value": value, "unit": unit,
                          "kind": "value" if month <= history_end else "forecast",

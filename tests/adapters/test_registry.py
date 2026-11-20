@@ -194,6 +194,18 @@ def test_the_vertical_keys_are_checked_at_registration(change: dict, problem: st
         SourceSpec("x-source", "XAdapter", {**DOCUMENTS, **table, **change}, lambda _: None, shape)
 
 
+def test_a_split_table_sources_groups_start_with_their_kind() -> None:
+    """A table-form Source split across verticals by vertical_of (history in statistics, projections
+    in forecasts) groups its rows by kind first, so each group has one vertical and hides with it.
+    eia-steo is such a Source."""
+    catalog = dict(specs()["eia-steo"].catalog)
+    shape = PayloadShape("values", url_fields=("provenance.url",))
+    SourceSpec("x-source", "XAdapter", catalog, lambda _: None, shape)
+    with pytest.raises(ValueError, match="split by vertical_of, the naming key starts with payload_kind"):
+        SourceSpec("x-source", "XAdapter", {**catalog, "naming": {"key": ["series"], "label": "{series}"}},
+                   lambda _: None, shape)
+
+
 def test_an_invalid_payload_shape_fails_with_every_problem_named() -> None:
     catalog = dict(specs()["forecast-news"].catalog)
     with pytest.raises(ValueError) as error:

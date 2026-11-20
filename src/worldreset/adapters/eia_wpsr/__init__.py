@@ -40,7 +40,10 @@ SPEC = SourceSpec(
                           "York unless the schedule lists another day and time; off-schedule "
                           "issues at the end of their release day.",
         "versions": "replace", "version_fields": ["issue_date"], "form": "table",
+        # One card per printed row of a table; the same row label recurs across tables
+        # ("Crude Oil" in 1, 4 and 9), so the table is part of the key and of the name.
         "vertical": "statistics",
+        "naming": {"key": ["table", "line"], "label": "{line}, WPSR table {table}"},
         "table": {"columns": [("issue_date", "issue_date"), ("week_ending", "week_ending"),
                               ("table", "table"), ("line", "line"), ("current", "current"),
                               ("prior", "prior"), ("header", "header"), ("values", "values")],
