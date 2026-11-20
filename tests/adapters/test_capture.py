@@ -2,11 +2,13 @@
 
 import hashlib
 from datetime import UTC, datetime
+from pathlib import Path
 
 import httpx
 import pytest
 
 from worldreset.adapters import capture
+from worldreset.adapters.capture import contact_headers
 
 
 def test_capture_redirect_reuses_original_request_and_first_time(tmp_path, monkeypatch) -> None:
@@ -58,3 +60,14 @@ def test_file_listed_in_a_bulk_manifest_is_verified_against_its_digest(tmp_path)
     with pytest.raises(ValueError, match="digest or size mismatch"):
         capture.load_listed_capture(tmp_path, "2026/08/day.parquet", url="https://example.test/day",
                                     sha256=digest, size=10, captured_at=finished)
+
+
+@pytest.mark.parametrize("address", [None, "", "not-an-address"])
+def test_contact_headers_never_take_the_machines_address(tmp_path: Path, monkeypatch, address) -> None:
+    """An address sent to a provider is the caller's choice: git's user.email is never used."""
+    config = tmp_path / "gitconfig"
+    config.write_text("[user]\n\temail = someone@example.edu\n")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
+    with pytest.raises(SystemExit, match="--contact-email"):
+        contact_headers(address)
+    assert contact_headers("team@example.edu") == {"User-Agent": "WorldReset research (team@example.edu)"}

@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import subprocess
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -181,11 +180,10 @@ def write_selection(raw_root: Path, selection: Mapping[str, Any], *, sort_keys: 
 def contact_headers(contact_email: str | None) -> dict[str, str]:
     """A contact-bearing User-Agent, which some providers require.
 
-    Falls back to ``git config user.email``; refuses to send anonymous requests.
+    The address is only ever the one the caller passes (``--contact-email``): an address sent to
+    a provider is a choice, so nothing is taken from the machine (git's user.email, say). Without
+    one it refuses, rather than send an anonymous request.
     """
-    email = contact_email or subprocess.run(
-        ["git", "config", "--get", "user.email"], capture_output=True, text=True, check=False,
-    ).stdout.strip()
-    if "@" not in email:
+    if not contact_email or "@" not in contact_email:
         raise SystemExit("Provide --contact-email for the providers' contact-bearing User-Agent")
-    return {"User-Agent": f"WorldReset research ({email})"}
+    return {"User-Agent": f"WorldReset research ({contact_email})"}
