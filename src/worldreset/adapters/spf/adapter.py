@@ -53,7 +53,7 @@ from worldreset.core.time_rules import at_local, end_of_day
 
 SOURCE_ID = "spf"
 ARCHETYPE = "numeric_releases"
-ADAPTER_VERSION = "spf-v6"      # raise it whenever a parsing or time rule changes
+ADAPTER_VERSION = "spf-v7"      # raise it whenever a parsing or time rule changes
 ZONE = "America/New_York"
 LICENSE_TAG = "frb-philadelphia:public-data-with-attribution:attribution"
 RELEASE_DATES = "spf-release-dates.txt"

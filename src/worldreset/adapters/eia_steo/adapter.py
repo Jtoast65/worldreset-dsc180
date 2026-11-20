@@ -39,7 +39,7 @@ from worldreset.core.time_rules import at_local, end_of_day
 
 SOURCE_ID = "eia-steo"
 ARCHETYPE = "numeric_releases"
-ADAPTER_VERSION = "eia-steo-v2"      # raise it whenever a parsing or time rule changes
+ADAPTER_VERSION = "eia-steo-v3"      # raise it whenever a parsing or time rule changes
 # release_schedule.php: "The STEO is normally released between 12:00 pm (noon) and 12:15 pm".
 RELEASE_TIME = time(12, 15)
 SCHEDULE_URL = "https://www.eia.gov/outlooks/steo/release_schedule.php"

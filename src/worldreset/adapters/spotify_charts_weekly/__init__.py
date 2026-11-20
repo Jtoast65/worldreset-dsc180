@@ -37,9 +37,10 @@ SPEC = SourceSpec(
         "versions": None,
         "form": "table",
         "vertical": "records",
-        # One card per song, album or artist, by Spotify's URI. The artist chart's rows have no
-        # artist of their own, so the label leaves it out.
-        "naming": {"key": ["uri"], "label": "{name}, Spotify weekly Top 50 {chart}"},
+        # One card per song, album or artist, by Spotify's URI, named by its own name (the
+        # artist chart's rows have no artist of their own). The chart tells a title track from
+        # its album ("Happier Than Ever"); "Spotify" in every label would match every group.
+        "naming": {"key": ["uri"], "label": "{name} ({chart})"},
         "table": {
             "columns": [("week", "week"), ("chart", "chart"), ("rank", "rank"),
                         ("name", "name"), ("artist", "artist"), ("uri", "uri")],

@@ -52,7 +52,9 @@ SPEC = SourceSpec(
         "form": "table",
         "vertical": "records",
         # One card per show, its latest weeks on any list: a show is what a question names.
-        "naming": {"key": ["show_title"], "label": "{show_title} on the Netflix weekly Top 10"},
+        # The label is the show's name alone: a search matches query words contained in a
+        # name, so "Netflix" in every label would match every show.
+        "naming": {"key": ["show_title"], "label": "{show_title}"},
         "table": {
             "columns": [("week", "week"), ("list", "category"), ("rank", "weekly_rank"),
                         ("country", "country"), ("title", "show_title"), ("season", "season_title"),

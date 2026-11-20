@@ -16,7 +16,7 @@ ARCHETYPE = "numeric_releases"
 # v2: workbooks read by their real layouts (growth and %-of-GDP rows, report tables), the report
 # day from its page, repost notes per sentence, late and re-uploaded copies opening later. Raise
 # it whenever a parsing or time rule changes.
-ADAPTER_VERSION = "cbo-projections-archive-economic-v2"
+ADAPTER_VERSION = "cbo-projections-archive-economic-v3"
 FAMILY = "51135"
 
 
