@@ -1,0 +1,58 @@
+{
+  "series": [
+    "global",
+    "countries"
+  ],
+  "windows": [
+    [
+      "2021-11-16",
+      "2021-12-15"
+    ],
+    [
+      "2023-06-15",
+      "2023-06-25"
+    ]
+  ],
+  "filter": {
+    "weeks": [
+      "2021-07-04",
+      "2021-10-31",
+      "2021-11-14",
+      "2021-11-21",
+      "2023-06-18"
+    ],
+    "countries": [
+      "AT",
+      "US"
+    ]
+  },
+  "listings": [
+    "wayback/cdx-global-top10-20211116-20230625.json",
+    "wayback/cdx-global-tudum-20211116-20230625.json",
+    "wayback/cdx-countries-top10-20211116-20230625.json",
+    "wayback/cdx-countries-tudum-20211116-20230625.json"
+  ],
+  "copies": {
+    "global": [
+      "filtered/20211116222432/all-weeks-global.tsv",
+      "filtered/20211117043447/all-weeks-global.tsv",
+      "filtered/20211208043357/all-weeks-global.tsv",
+      "filtered/20230621074003/all-weeks-global.tsv"
+    ],
+    "countries": [
+      "filtered/20211116222409/all-weeks-countries.tsv",
+      "filtered/20211117043451/all-weeks-countries.tsv",
+      "filtered/20211130051008/all-weeks-countries.tsv",
+      "filtered/20211214160549/all-weeks-countries.tsv",
+      "filtered/20230620181856/all-weeks-countries.tsv",
+      "filtered/20230621074010/all-weeks-countries.tsv"
+    ]
+  },
+  "incomplete": [
+    {
+      "copy": "https://web.archive.org/web/20211208033056id_/https://top10.netflix.com/data/all-weeks-countries.tsv",
+      "problem": "line 16969 has 3 of 8 fields"
+    }
+  ],
+  "unserved": []
+}

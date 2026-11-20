@@ -48,7 +48,8 @@ download and no embedding server (every Source is served with exact BM25):
 uv run python scripts/build-mini-world.py --data-root /tmp/mini-world
 ```
 
-It prints each Source's Records and Gaps (385 and 14), one example search per Source with its
+It prints each Source's Records and Gaps (the expected counts are in
+[samples/README.md](samples/README.md)), one example search per Source with its
 top results and the same search one microsecond before the found Record became visible, and the
 `export` line that serves the store as shown below. Running it again on that store reuses every
 segment and index.
@@ -127,6 +128,29 @@ a Source: `_reddit` holds the archive capture, page reading and time rules of bo
 | `forecast-news` | dated document stream | [forecast_news](src/worldreset/adapters/forecast_news/README.md) |
 | `reddit-submissions` | text documents | [reddit_submissions](src/worldreset/adapters/reddit_submissions/README.md) |
 | `reddit-comment-bundles` | text documents | [reddit_comment_bundles](src/worldreset/adapters/reddit_comment_bundles/README.md) |
+| `cbo-projections-archive-budget` | numeric releases | [cbo_projections_archive_budget](src/worldreset/adapters/cbo_projections_archive_budget/README.md) |
+| `cbo-projections-archive-economic` | numeric releases | [cbo_projections_archive_economic](src/worldreset/adapters/cbo_projections_archive_economic/README.md) |
+| `ecb-decisions` | text documents | [ecb_decisions](src/worldreset/adapters/ecb_decisions/README.md) |
+| `ecb-fx` | numeric releases | [ecb_fx](src/worldreset/adapters/ecb_fx/README.md) |
+| `ecb-spf` | numeric releases | [ecb_spf](src/worldreset/adapters/ecb_spf/README.md) |
+| `eia-crude-prices` | numeric releases | [eia_crude_prices](src/worldreset/adapters/eia_crude_prices/README.md) |
+| `eia-electricity-930-daily` | numeric releases | [eia_electricity_930_daily](src/worldreset/adapters/eia_electricity_930_daily/README.md) |
+| `eia-electricity-epm` | numeric releases | [eia_electricity_epm](src/worldreset/adapters/eia_electricity_epm/README.md) |
+| `eia-gasoline` | numeric releases | [eia_gasoline](src/worldreset/adapters/eia_gasoline/README.md) |
+| `eia-steo` | numeric releases | [eia_steo](src/worldreset/adapters/eia_steo/README.md) |
+| `eia-wpsr` | numeric releases | [eia_wpsr](src/worldreset/adapters/eia_wpsr/README.md) |
+| `eurostat-gdp` | numeric releases | [eurostat_gdp](src/worldreset/adapters/eurostat_gdp/README.md) |
+| `eurostat-releases` | text documents | [eurostat_releases](src/worldreset/adapters/eurostat_releases/README.md) |
+| `netflix-top10` | event / record tables | [netflix_top10](src/worldreset/adapters/netflix_top10/README.md) |
+| `rotten-tomatoes-scores` | web page snapshots | [rotten_tomatoes_scores](src/worldreset/adapters/rotten_tomatoes_scores/README.md) |
+| `rtdsm` | numeric releases | [rtdsm](src/worldreset/adapters/rtdsm/README.md) |
+| `sec-ftd-closes` | market prices | [sec_ftd_closes](src/worldreset/adapters/sec_ftd_closes/README.md) |
+| `spf` | numeric releases | [spf](src/worldreset/adapters/spf/README.md) |
+| `spotify-charts-daily` | event / record tables | [spotify_charts_daily](src/worldreset/adapters/spotify_charts_daily/README.md) |
+| `spotify-charts-weekly` | event / record tables | [spotify_charts_weekly](src/worldreset/adapters/spotify_charts_weekly/README.md) |
+| `treasury-rates` | numeric releases | [treasury_rates](src/worldreset/adapters/treasury_rates/README.md) |
+| `tsa-throughput` | numeric releases | [tsa_throughput](src/worldreset/adapters/tsa_throughput/README.md) |
+| `who-don` | event / record tables | [who_don](src/worldreset/adapters/who_don/README.md) |
 
 Which Sources to build, who builds each and its Status are in the
 [Sources tab](https://docs.google.com/spreadsheets/d/1zPwYnjgffily-Ia6JLvOyrjvhm0O6R2zX9WHuZZIUy8/edit#gid=1749661697);
@@ -199,6 +223,14 @@ structure only, and the rules to follow are those of your row. Then:
 
    Keep the sample small (the whole of `samples/` is 1.6 MB today), and make it show what your
    rules handle: a revision, a day boundary, a Gap.
+
+   A Source that reads the Wayback Machine's copies uses `src/worldreset/adapters/wayback.py`:
+   save the listing of each URL's captures (`capture_listing`), pick from its rows in code
+   (`first_of_each_content`, `last_of_each_day`), and capture each pick with `capture_copy`,
+   passing the row's digest and a completeness check. Never type a capture time by hand, and
+   never date a copy by the time you asked for: the Archive answers some requests with a later
+   capture, so the Adapter dates a copy by `copy_time` of its capture's `url` and reads it with
+   `read_copy`.
 4. Add the sample to the mini world. `tests/integration/test_mini_world.py` fails for every
    Source until all of these are in place: one `Example` in `EXAMPLES` of
    `scripts/build-mini-world.py` (a query, an As-of time shortly after a Record became visible,

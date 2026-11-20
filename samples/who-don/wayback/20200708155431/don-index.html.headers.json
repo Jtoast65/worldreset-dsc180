@@ -1,0 +1,21 @@
+{
+ "content-encoding": "gzip",
+ "content-type": "text/html",
+ "memento-datetime": "Wed, 08 Jul 2020 15:54:31 GMT",
+ "x-archive-orig-access-control-allow-origin": "*",
+ "x-archive-orig-age": "1144",
+ "x-archive-orig-cache-control": "public, max-age=720, s-maxage=720",
+ "x-archive-orig-connection": "keep-alive",
+ "x-archive-orig-date": "Wed, 08 Jul 2020 15:35:27 GMT",
+ "x-archive-orig-server": "Microsoft-IIS/10.0",
+ "x-archive-orig-transfer-encoding": "chunked",
+ "x-archive-orig-vary": "Accept-Encoding,Host",
+ "x-archive-orig-via": "1.1 e5089b0e0858be18714ab2104dc8c370.cloudfront.net (CloudFront)",
+ "x-archive-orig-x-amz-cf-id": "tJsfp_hyw7zzPI-mGg7uV9yn8AQKzXI5T-OtopqMTJax_GTxwgcZzw==",
+ "x-archive-orig-x-amz-cf-pop": "SFO5-C1",
+ "x-archive-orig-x-aspnet-version": "4.0.30319",
+ "x-archive-orig-x-cache": "Hit from cloudfront",
+ "x-archive-orig-x-powered-by": "ASP.NET",
+ "x-archive-orig-x-sf-processing": "22",
+ "x-archive-src": "spn2-20200708201319/spn2-20200708153039-wwwb-spn20.us.archive.org-8003.warc.gz"
+}

@@ -1,0 +1,21 @@
+{
+  "start_day": "2021-12-18",
+  "end_day": "2021-12-21",
+  "regions": [
+    "global",
+    "us"
+  ],
+  "charts": [
+    "top200",
+    "viral50"
+  ],
+  "kaggle": "kaggle/_manifest.json",
+  "listings": [
+    "wayback/cdx-kworb-global-20211218-20211225.json",
+    "wayback/cdx-kworb-us-20211218-20211225.json"
+  ],
+  "copies": [
+    "wayback/20211219235315/kworb-us.html"
+  ],
+  "unserved": []
+}

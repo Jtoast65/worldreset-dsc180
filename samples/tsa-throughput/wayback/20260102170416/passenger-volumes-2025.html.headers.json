@@ -1,0 +1,23 @@
+{
+ "content-type": "text/html; charset=UTF-8",
+ "memento-datetime": "Fri, 02 Jan 2026 17:04:16 GMT",
+ "x-archive-orig-cache-control": "public, max-age=600",
+ "x-archive-orig-connection": "keep-alive, Transfer-Encoding",
+ "x-archive-orig-content-language": "en",
+ "x-archive-orig-date": "Fri, 02 Jan 2026 17:04:16 GMT",
+ "x-archive-orig-etag": "\"1767359655\"",
+ "x-archive-orig-expires": "Fri, 02 Jan 2026 17:14:16 GMT",
+ "x-archive-orig-last-modified": "Fri, 02 Jan 2026 13:14:15 GMT",
+ "x-archive-orig-server": "Apache",
+ "x-archive-orig-set-cookie": "ak_bmsc=FB75BDBA0CFB472CADB8DCBC9B50CBEC~000000000000000000000000000000~YAAQXBczF70UVHibAQAA/sKqfx7QTd4nRlaUV4mhCvSNpEIaUk6PlXrlaLO5wQM+uOEVcF9ZDeW7NJmafwMmIsyNV7yfTngaj2l9/Z2Y1x7f72NygwGaU1Il0mq/x4xOlL8QK4+9l6gymjSrKGAoRwLnLKAvybpQGDv4Q3MKNFMW7WTj69rq8UaOwHtgHSyLrajFcxN4B9IqwOsUW76uaMQp2cT86/t9SIbvoWSl8Tv/yFlsfhNATXEP+iBLC+XxSQ73h7GAkjzwEjkuHN4zu2+M3VTK2Lkz7PTzQxU98XNRugunJ2rmwSsjJGxIjOiFfl2p9nSSiUNtw0sm5RaQIm8jpOu0xrik4Aft; Domain=.tsa.gov; Path=/; Expires=Fri, 02 Jan 2026 19:04:16 GMT; Max-Age=7200; SameSite=None; Secure; HttpOnly",
+ "x-archive-orig-strict-transport-security": "max-age=31536000 ; includeSubDomains",
+ "x-archive-orig-transfer-encoding": "chunked",
+ "x-archive-orig-vary": "Accept-Encoding",
+ "x-archive-orig-x-content-type-options": "nosniff",
+ "x-archive-orig-x-drupal-cache": "HIT",
+ "x-archive-orig-x-drupal-dynamic-cache": "UNCACHEABLE (poor cacheability)",
+ "x-archive-orig-x-frame-options": "SAMEORIGIN",
+ "x-archive-orig-x-generator": "Drupal 11 (https://www.drupal.org)",
+ "x-archive-orig-x-wcm-h": "WCM-13-188",
+ "x-archive-src": "archiveteam_urls_20260102170732_cab590b5/urls_20260102170732_cab590b5.1762161290.megawarc.warc.zst"
+}

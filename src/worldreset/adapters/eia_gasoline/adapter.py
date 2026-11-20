@@ -36,9 +36,9 @@ from zoneinfo import ZoneInfo
 from worldreset.adapters._eia import LICENSE_TAG, ZONE
 from worldreset.adapters._eia.calendar import nth_business_day_from, selected_days
 from worldreset.adapters._eia.dnav import read_workbook, unit_of
-from worldreset.adapters._eia.wayback import copy_time, read_listing
 from worldreset.adapters.capture import CapturedArtifact
 from worldreset.adapters.run_recorder import RunRecorder
+from worldreset.adapters.wayback import CdxRow, copy_time, read_listing
 from worldreset.core.models import AdapterRun, AvailabilityEvidence, Record
 from worldreset.core.time_rules import at_local
 
@@ -136,10 +136,10 @@ class EiaGasolineAdapter:
                                        "weeks_by_release_day_evidence": dict(sorted(evidence.items()))})
 
 
-def files_served(listing: list[tuple[datetime, str, str]]) -> list[tuple[datetime, datetime]]:
+def files_served(listing: list[CdxRow]) -> list[tuple[datetime, datetime]]:
     """Each time the Archive found the workbook (a capture or a revisit), with the time it first
     found that same file: (capture time, first time of its digest)."""
-    found = [(when, digest) for when, digest, status in listing if status in ("200", "-")]
+    found = [(row.time, row.digest) for row in listing if row.statuscode in ("200", "-")]
     first: dict[str, datetime] = {}
     for when, digest in found:
         first.setdefault(digest, when)

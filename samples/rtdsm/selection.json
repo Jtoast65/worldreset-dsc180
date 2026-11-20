@@ -1,0 +1,14 @@
+{
+  "variables": [
+    "PCPI"
+  ],
+  "first_vintage": "2025-10",
+  "last_vintage": "2025-12",
+  "first_observation": "2024:01",
+  "check_files": {
+    "PCPI": "pcpi_first_second_third.xlsx"
+  },
+  "bls_pages": {
+    "cpi": "wayback/20261101113853/cpi.htm"
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "start_day": "2017-01-26",
+  "end_day": "2026-05-16",
+  "page_size": 100,
+  "don_url_names": [
+    "26-january-2017-mers-saudi-arabia-en",
+    "06-july-2018-ebola-drc-en",
+    "2019-DON169",
+    "2019-DON176",
+    "2020-DON286",
+    "influenza-a(h1n2)-variant-virus-brazil",
+    "human-infection-with-avian-influenza-a(h10n3)-china",
+    "2022-DON352",
+    "2024-DON514",
+    "2026-DON602"
+  ],
+  "news_url_names": [
+    "ebola-outbreak-in-the-democratic-republic-of-the-congo-declared-a-public-health-emergency-of-international-concern",
+    "statement-on-the-meeting-of-the-international-health-regulations-(2005)-emergency-committee-for-ebola-virus-disease-in-the-democratic-republic-of-the-congo",
+    "emergency-committee-press-conference---14-june-2019",
+    "final-statement-on-the-8th-meeting-of-the-international-health-regulations"
+  ],
+  "speech_url_names": [
+    "who-director-general-s-opening-remarks-at-the-media-briefing---5-september-2025"
+  ],
+  "pheic_url_names": [
+    "ebola-outbreak-in-the-democratic-republic-of-the-congo-declared-a-public-health-emergency-of-international-concern",
+    "final-statement-on-the-8th-meeting-of-the-international-health-regulations",
+    "who-director-general-s-opening-remarks-at-the-media-briefing---5-september-2025"
+  ],
+  "captures": [
+    {
+      "route": "don",
+      "filename": "don/names-0-page-0.json"
+    },
+    {
+      "route": "newsitems",
+      "filename": "newsitems/names-0-page-0.json"
+    },
+    {
+      "route": "speeches",
+      "filename": "speeches/names-0-page-0.json"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/2022-DON352/emergencies-disease-outbreak-news-item.20220117-20230124.json",
+      "key": "2022-DON352"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/2024-DON514/emergencies-disease-outbreak-news-item.20240419-20241210.json",
+      "key": "2024-DON514"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/2026-DON602/emergencies-disease-outbreak-news-item.20260516-20260517.json",
+      "key": "2026-DON602"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/17-07-2019-ebola-outbreak-in-the-democratic-republic-of-the-congo-declared-a-public-health-emergency-of-international-concern/news-item.20190717-20190718.json",
+      "key": "17-07-2019-ebola-outbreak-in-the-democratic-republic-of-the-congo-declared-a-public-health-emergency-of-international-concern"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/17-07-2019-ebola-outbreak-in-the-democratic-republic-of-the-congo-declared-a-public-health-emergency-of-international-concern/news-room-detail.20190717-20190718.json",
+      "key": "17-07-2019-ebola-outbreak-in-the-democratic-republic-of-the-congo-declared-a-public-health-emergency-of-international-concern"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/26-06-2020-final-statement-on-the-8th-meeting-of-the-international-health-regulations/news-item.20200626-20200627.json",
+      "key": "26-06-2020-final-statement-on-the-8th-meeting-of-the-international-health-regulations"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/26-06-2020-final-statement-on-the-8th-meeting-of-the-international-health-regulations/news-room-detail.20200626-20200627.json",
+      "key": "26-06-2020-final-statement-on-the-8th-meeting-of-the-international-health-regulations"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/who-director-general-s-opening-remarks-at-the-media-briefing---5-september-2025/news-room-speeches-item.20250905-20250906.json",
+      "key": "who-director-general-s-opening-remarks-at-the-media-briefing---5-september-2025"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/who-director-general-s-opening-remarks-at-the-media-briefing---5-september-2025/director-general-speeches-detail.20250905-20250906.json",
+      "key": "who-director-general-s-opening-remarks-at-the-media-briefing---5-september-2025"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/who-director-general-s-opening-remarks-at-the-media-briefing---5-september-2025/dg-speeches-detail.20250905-20250906.json",
+      "key": "who-director-general-s-opening-remarks-at-the-media-briefing---5-september-2025"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/year-2019/csr-don-archive-year-2019-en.20191201-20200331.json"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/year-2020/csr-don-archive-year-2020-en.20201201-20210331.json"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20210106062323/year-2020.html"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/26-january-2017-mers-saudi-arabia-en/csr-don-26-january-2017-mers-saudi-arabia-en.20170126-20211231.json",
+      "key": "26-january-2017-mers-saudi-arabia-en"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/06-july-2018-ebola-drc-en/csr-don-06-july-2018-ebola-drc-en.20180706-20211231.json",
+      "key": "06-july-2018-ebola-drc-en"
+    },
+    {
+      "route": "page-copy",
+      "filename": "wayback/20180710064056/06-july-2018-ebola-drc-en.html",
+      "key": "06-july-2018-ebola-drc-en"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/year-2018/csr-don-archive-year-2018-en.20180701-20181031.json"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20180706152448/year-2018.html"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/don-index/csr-don-en.20180701-20181031.json"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/ebola-drc-sitreps/ebola-situation-reports-drc-2018-en.20180701-20181031.json"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/year-2019/csr-don-archive-year-2019-en.20190501-20190831.json"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20190701131658/year-2019.html"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20190818011606/year-2019.html"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/don-index/csr-don-en.20190501-20190831.json"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20190514225358/don-index.html"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/ebola-drc-sitreps/ebola-situation-reports-drc-2018-en.20190501-20190831.json"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20190509141557/ebola-drc-sitreps.html"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20190510191429/ebola-drc-sitreps.html"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/2019-DON169/csr-don-09-may-2019-ebola-drc-en.20190509-20211231.json",
+      "key": "2019-DON169"
+    },
+    {
+      "route": "page-copy",
+      "filename": "wayback/20190510235129/2019-DON169.html",
+      "key": "2019-DON169"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/2019-DON176/csr-don-11-july-2019-ebola-drc-en.20190711-20211231.json",
+      "key": "2019-DON176"
+    },
+    {
+      "route": "page-copy",
+      "filename": "wayback/20190714185712/2019-DON176.html",
+      "key": "2019-DON176"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/year-2019/csr-don-archive-year-2019-en.20190701-20191031.json"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/don-index/csr-don-en.20190701-20191031.json"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/ebola-drc-sitreps/ebola-situation-reports-drc-2018-en.20190701-20191031.json"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20190711084945/ebola-drc-sitreps.html"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20190712075120/ebola-drc-sitreps.html"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/influenza-a(h1n2)-variant-virus-brazil/csr-don-09-jul-2020-influenza-a-brazil-en.20200708-20211231.json",
+      "key": "influenza-a(h1n2)-variant-virus-brazil"
+    },
+    {
+      "route": "page-copy",
+      "filename": "wayback/20200713194835/influenza-a(h1n2)-variant-virus-brazil.html",
+      "key": "influenza-a(h1n2)-variant-virus-brazil"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/year-2020/csr-don-archive-year-2020-en.20200701-20201031.json"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20200709120005/year-2020.html"
+    },
+    {
+      "route": "old-site-listing",
+      "filename": "cdx/don-index/csr-don-en.20200701-20201031.json"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20200708155431/don-index.html"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20200709033639/don-index.html"
+    },
+    {
+      "route": "old-site-copy",
+      "filename": "wayback/20200709164951/don-index.html"
+    },
+    {
+      "route": "cdx",
+      "filename": "cdx/2020-DON286/csr-don-09-jul-2020-influenza-a-brazil-en.20200709-20211231.json",
+      "key": "2020-DON286"
+    },
+    {
+      "route": "page-copy",
+      "filename": "wayback/20200713194835/2020-DON286.html",
+      "key": "2020-DON286"
+    }
+  ]
+}

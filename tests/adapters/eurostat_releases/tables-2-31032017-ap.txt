@@ -1,0 +1,18 @@
+# The tables of 2-31032017-ap's EN PDF as pypdf reads its text layer (2-31032017-AP-EN.pdf): the areas table and
+# the euro area aggregates table, cut from the title line to the last row; non-ASCII characters
+# (the per mille sign) dropped. Everything else, the press office's contact box naming staff
+# included, is left out.
+Euro area annual inflation and its components, %
+  Weight
+() 2017 Mar 2016 Oct 2016 Nov 2016 Dec 2016 Jan 2017 Feb 2017 Mar 2017
+All-items HICP 1000.0 0.0 0.5 0.6 1.1 1.8 2.0 1.5e
+All-items excluding:
+> energy 904.7 1.0 0.7 0.8 1.0 1.1 1.2 0.9e
+> energy, unprocessed food 829.5 1.0 0.7 0.8 0.9 0.9 0.9 0.7e
+> energy, food, alcohol & tobacco 708.8 1.0 0.8 0.8 0.9 0.9 0.9 0.7e
+Food, alcohol & tobacco 195.9 0.8 0.4 0.7 1.2 1.8 2.5 1.8e
+> processed food, alcohol & tobacco 120.8 0.4 0.5 0.7 0.7 0.7 0.8 1.0e
+> unprocessed food 75.1 1.4 0.2 0.7 2.1 3.5 5.3 3.0e
+Energy 95.3 -8.7 -0.9 -1.1 2.6 8.1 9.3 7.3e
+Non-energy industrial goods 263.1 0.5 0.3 0.3 0.3 0.5 0.2 0.2e
+Services 445.7 1.4 1.1 1.1 1.3 1.2 1.3 1.0e

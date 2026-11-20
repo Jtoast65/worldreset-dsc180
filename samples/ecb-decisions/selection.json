@@ -1,0 +1,48 @@
+{
+  "start_day": "2020-03-18",
+  "end_day": "2024-09-12",
+  "days": [
+    "2020-03-18",
+    "2022-06-09",
+    "2022-07-21",
+    "2024-09-12"
+  ],
+  "listing": {
+    "url": "https://www.ecb.europa.eu/foedb/dbs/foedb/publications.en/1794329119/8BCuRJV2",
+    "version": "1794329119"
+  },
+  "releases": [
+    {
+      "id": 21899,
+      "pub_timestamp": 1584571500,
+      "type": 92,
+      "title": "ECB announces \u20ac750 billion Pandemic Emergency Purchase Programme (PEPP)",
+      "path": "/press/pr/date/2020/html/ecb.pr200318_1~3949d6f266.en.html",
+      "filename": "pages/ecb.pr200318_1~3949d6f266.en.html"
+    },
+    {
+      "id": 29785,
+      "pub_timestamp": 1654775100,
+      "type": 92,
+      "title": "Monetary policy decisions",
+      "path": "/press/pr/date/2022/html/ecb.mp220609~122666c272.en.html",
+      "filename": "pages/ecb.mp220609~122666c272.en.html"
+    },
+    {
+      "id": 30385,
+      "pub_timestamp": 1658405700,
+      "type": 92,
+      "title": "Monetary policy decisions",
+      "path": "/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html",
+      "filename": "pages/ecb.mp220721~53e5bdd317.en.html"
+    },
+    {
+      "id": 41140,
+      "pub_timestamp": 1726143300,
+      "type": 92,
+      "title": "Monetary policy decisions",
+      "path": "/press/pr/date/2024/html/ecb.mp240912~67cb23badb.en.html",
+      "filename": "pages/ecb.mp240912~67cb23badb.en.html"
+    }
+  ]
+}

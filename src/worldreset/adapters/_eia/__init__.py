@@ -3,7 +3,8 @@
 - ``calendar``: U.S. federal holidays and business days (the release rules of the weekly reports);
 - ``dnav``: the Excel layout of EIA's data browser files (``hist_xls/*.xls``, ``pswrgvwall.xls``);
 - ``wpsr``: the Weekly Petroleum Status Report archive listing and its release days;
-- ``wayback``: the Wayback Machine's copies of an EIA URL (release-day evidence);
+- ``wayback``: EIA's own capture of Wayback copies (decoded bytes, as its samples hold) and the
+  first copy of each day its dating walks read; the rest is ``worldreset.adapters.wayback``;
 - ``grid930``: the EIA-930 hourly and daily layouts.
 
 ``LICENSE_TAG`` is for EIA's own data, works of the U.S. Government. Prices EIA republishes from

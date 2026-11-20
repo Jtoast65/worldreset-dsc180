@@ -1,0 +1,45 @@
+{
+  "vintages": [
+    "2020-01",
+    "2025-09"
+  ],
+  "listed_to": "20261113",
+  "files": [
+    {
+      "vintage": "2020-01",
+      "urls": [
+        "https://www.cbo.gov/system/files/2020-01/51135-2020-01-economicprojections_0.xlsx"
+      ],
+      "listings": [
+        "wayback/cdx/system-files-2020-01-51135-2020-01-20170101-20261113.json"
+      ],
+      "copies": [
+        "wayback/20200405092712/51135-2020-01.xlsx"
+      ],
+      "unread": []
+    },
+    {
+      "vintage": "2025-09",
+      "urls": [
+        "https://www.cbo.gov/system/files/2025-09/51135-2025-09-Economic-Projections.xlsx"
+      ],
+      "listings": [
+        "wayback/cdx/system-files-2025-09-51135-2025-09-20170101-20261113.json"
+      ],
+      "copies": [
+        "wayback/20260211073809/51135-2025-09.xlsx"
+      ],
+      "unread": []
+    }
+  ],
+  "reports": {
+    "56020": {
+      "listing": "wayback/cdx/publication-56020-20170101-20261113.json",
+      "page": "wayback/20200128194430/publication-56020.html"
+    },
+    "61236": {
+      "listing": "wayback/cdx/publication-61236-20170101-20261113.json",
+      "page": "wayback/20250912210224/publication-61236.html"
+    }
+  }
+}

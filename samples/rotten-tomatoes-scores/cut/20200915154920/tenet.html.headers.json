@@ -1,0 +1,17 @@
+{
+ "content-type": "text/html; charset=utf-8",
+ "memento-datetime": "Tue, 15 Sep 2020 15:49:20 GMT",
+ "x-archive-orig-cache-control": "max-age=10",
+ "x-archive-orig-connection": "keep-alive",
+ "x-archive-orig-content-length": "69655",
+ "x-archive-orig-date": "Tue, 15 Sep 2020 15:49:20 GMT",
+ "x-archive-orig-etag": "W/\"6474b-5VVUTTqaUPvXi1AQkUsYi9fB0h0\"",
+ "x-archive-orig-expires": "Tue, 15 Sep 2020 15:49:30 GMT",
+ "x-archive-orig-set-cookie": "akamai_generated_location={\"zip\":\"95050-95056\",\"city\":\"SANTACLARA\",\"state\":\"CA\",\"county\":\"SANTACLARA\",\"areacode\":\"408\",\"lat\":\"37.3519\",\"long\":\"-121.952\",\"countrycode\":\"US\"}; expires=Thu, 15-Oct-2020 15:49:20 GMT; path=/; domain=.rottentomatoes.com; secure, akacd_RTReplatform=2177452799~rv=88~id=c32ab070ed3d3c6433fcd5f301c4ab77; path=/; Expires=Mon, 31 Dec 2038 23:59:59 GMT; Secure; SameSite=None",
+ "x-archive-orig-strict-transport-security": "max-age=31536000 ; includeSubDomains",
+ "x-archive-orig-vary": "Accept-Encoding",
+ "x-archive-orig-x-content-type-options": "nosniff",
+ "x-archive-orig-x-frame-options": "SAMEORIGIN",
+ "x-archive-orig-x-response-time": "387.999ms",
+ "x-archive-src": "spn2-20200915171244/spn2-20200915121302-wwwb-spn08.us.archive.org-8003.warc.gz"
+}

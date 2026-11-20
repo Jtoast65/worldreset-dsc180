@@ -1,0 +1,2707 @@
+{
+ "chartEntryViewResponses": [
+  {
+   "displayChart": {
+    "date": "2021-11-04",
+    "chartMetadata": {
+     "uri": "spotify:chart:7zE64clO2DB2y74QymNWRn",
+     "alias": "REGIONAL_GLOBAL_WEEKLY",
+     "entityType": "TRACK",
+     "readableTitle": "Weekly Top Songs: Global",
+     "backgroundColor": "#773795",
+     "textColor": "#FFFFFF",
+     "dimensions": {
+      "latestDate": "2021-11-04",
+      "earliestDate": "2016-12-29",
+      "country": "GLOBAL",
+      "chartType": "TOP_TRACK",
+      "recurrence": "WEEKLY"
+     }
+    },
+    "description": "Your weekly update of the most played tracks right now."
+   },
+   "entries": [
+    {
+     "chartEntryData": {
+      "currentRank": 1,
+      "previousRank": 1,
+      "entryStatus": "NO_CHANGE"
+     },
+     "trackMetadata": {
+      "trackName": "Easy On Me",
+      "trackUri": "spotify:track:0gplL1WMoJ6iYaPgMCL0gX",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0250dba34377a595e35f81b0e4",
+      "artists": [
+       {
+        "name": "Adele",
+        "spotifyUri": "spotify:artist:4dpARuHxo51G3z768sgnrY"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 2,
+      "previousRank": 2,
+      "entryStatus": "NO_CHANGE"
+     },
+     "trackMetadata": {
+      "trackName": "STAY (with Justin Bieber)",
+      "trackUri": "spotify:track:5PjdY0CKGZdEuoNab3yDmX",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e028e6551a2944764bc8e33a960",
+      "artists": [
+       {
+        "name": "The Kid LAROI",
+        "spotifyUri": "spotify:artist:2tIP7SsRs7vjIcLrU85W8J"
+       },
+       {
+        "name": "Justin Bieber",
+        "spotifyUri": "spotify:artist:1uNFoZAHBGtllmzznpCI3s"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 3,
+      "previousRank": 3,
+      "entryStatus": "NO_CHANGE"
+     },
+     "trackMetadata": {
+      "trackName": "INDUSTRY BABY (feat. Jack Harlow)",
+      "trackUri": "spotify:track:5Z9KJZvQzH6PFmb8SNkxuk",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02be82673b5f79d9658ec0a9fd",
+      "artists": [
+       {
+        "name": "Lil Nas X",
+        "spotifyUri": "spotify:artist:7jVv8c5Fj3E9VhNjxT4snq"
+       },
+       {
+        "name": "Jack Harlow",
+        "spotifyUri": "spotify:artist:2LIk90788K0zvyj2JJVwkJ"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 4,
+      "previousRank": 8,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Shivers",
+      "trackUri": "spotify:track:50nfwKoDiSYg8zOCREWAm5",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02ef24c3fdbf856340d55cfeb2",
+      "artists": [
+       {
+        "name": "Ed Sheeran",
+        "spotifyUri": "spotify:artist:6eUKZXaKkcviH0Ku9w2n3V"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 5,
+      "previousRank": 11,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Bad Habits",
+      "trackUri": "spotify:track:3rmo8F54jFF8OgYsqTxm5d",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02ef24c3fdbf856340d55cfeb2",
+      "artists": [
+       {
+        "name": "Ed Sheeran",
+        "spotifyUri": "spotify:artist:6eUKZXaKkcviH0Ku9w2n3V"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 6,
+      "previousRank": 4,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Heat Waves",
+      "trackUri": "spotify:track:02MWAaffLxlfxAUY7c5dvx",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e029e495fb707973f3390850eea",
+      "artists": [
+       {
+        "name": "Glass Animals",
+        "spotifyUri": "spotify:artist:4yvcSjfu4PC0CYQyLy4wSq"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 7,
+      "previousRank": 6,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Cold Heart - PNAU Remix",
+      "trackUri": "spotify:track:7rglLriMNBPAyuJOMGwi39",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02523458c391fe8180a19a1069",
+      "artists": [
+       {
+        "name": "Elton John",
+        "spotifyUri": "spotify:artist:3PhoLpVuITZKcymswpck5b"
+       },
+       {
+        "name": "Dua Lipa",
+        "spotifyUri": "spotify:artist:6M2wZ9GZgrQXHCFfjv46we"
+       },
+       {
+        "name": "PNAU",
+        "spotifyUri": "spotify:artist:6n28c9qs9hNGriNa72b26u"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 8,
+      "previousRank": 10,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Pepas",
+      "trackUri": "spotify:track:2B4GHvToeLTOBB4QLzW3Ni",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02f1bd89fe6542ac73b8555f73",
+      "artists": [
+       {
+        "name": "Farruko",
+        "spotifyUri": "spotify:artist:329e4yvIujISKGKz1BZZbO"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 9,
+      "previousRank": 5,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "MONEY",
+      "trackUri": "spotify:track:7hU3IHwjX150XLoTVmjD0q",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02330f11fb125bb80b760f9e19",
+      "artists": [
+       {
+        "name": "LISA",
+        "spotifyUri": "spotify:artist:5L1lO4eRHmJ7a0Q6csE5cT"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 10,
+      "previousRank": 9,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "My Universe",
+      "trackUri": "spotify:track:46HNZY1i7O6jwTA7Slo2PI",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02ec10f247b100da1ce0d80b6d",
+      "artists": [
+       {
+        "name": "Coldplay",
+        "spotifyUri": "spotify:artist:4gzpq5DPGxSnKTe4SA8HAU"
+       },
+       {
+        "name": "BTS",
+        "spotifyUri": "spotify:artist:3Nrfpe0tUJi4K4DXYWgMUX"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 11,
+      "previousRank": 12,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Woman",
+      "trackUri": "spotify:track:6Uj1ctrBOjOas8xZXGqKk4",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e024df3245f26298a1579ecc321",
+      "artists": [
+       {
+        "name": "Doja Cat",
+        "spotifyUri": "spotify:artist:5cj0lLjcoR7YOSnhnX0Po5"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 12,
+      "previousRank": 13,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "love nwantiti (ah ah ah)",
+      "trackUri": "spotify:track:2Xr1dTzJee307rmrkt8c0g",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02405fdad252857e01dbced96a",
+      "artists": [
+       {
+        "name": "CKay",
+        "spotifyUri": "spotify:artist:048LktY5zMnakWq7PTtFrz"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 13,
+      "previousRank": 7,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Moth To A Flame (with The Weeknd)",
+      "trackUri": "spotify:track:2gpWyfu7eZ01zzncHpxOtA",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e022751f15ff6c8174e540b6fb4",
+      "artists": [
+       {
+        "name": "Swedish House Mafia",
+        "spotifyUri": "spotify:artist:1h6Cn3P4NGzXbaXidqURXs"
+       },
+       {
+        "name": "The Weeknd",
+        "spotifyUri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 14,
+      "previousRank": -1,
+      "entryStatus": "NEW_ENTRY"
+     },
+     "trackMetadata": {
+      "trackName": "Overpass Graffiti",
+      "trackUri": "spotify:track:4btFHqumCO31GksfuBLLv3",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02ef24c3fdbf856340d55cfeb2",
+      "artists": [
+       {
+        "name": "Ed Sheeran",
+        "spotifyUri": "spotify:artist:6eUKZXaKkcviH0Ku9w2n3V"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 15,
+      "previousRank": 14,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "love nwantiti (feat. Dj Yo! & AX'EL) - Remix",
+      "trackUri": "spotify:track:4gvrJnKCKIPiacNsWVQwEU",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0239bb326b58346f99b8692745",
+      "artists": [
+       {
+        "name": "CKay",
+        "spotifyUri": "spotify:artist:048LktY5zMnakWq7PTtFrz"
+       },
+       {
+        "name": "DJ Yo",
+        "spotifyUri": "spotify:artist:5ciEtvgMKJRylm7Zmr6q3L"
+       },
+       {
+        "name": "AX'EL",
+        "spotifyUri": "spotify:artist:5fUXK5m3BNwoRgTyKq8tnz"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 16,
+      "previousRank": 15,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "THATS WHAT I WANT",
+      "trackUri": "spotify:track:0e8nrvls4Qqv5Rfa2UhqmO",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02be82673b5f79d9658ec0a9fd",
+      "artists": [
+       {
+        "name": "Lil Nas X",
+        "spotifyUri": "spotify:artist:7jVv8c5Fj3E9VhNjxT4snq"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 17,
+      "previousRank": 16,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "good 4 u",
+      "trackUri": "spotify:track:4ZtFanR9U6ndgddUvNcjcG",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+      "artists": [
+       {
+        "name": "Olivia Rodrigo",
+        "spotifyUri": "spotify:artist:1McMsnEElThX1knmY4oliG"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 18,
+      "previousRank": 18,
+      "entryStatus": "NO_CHANGE"
+     },
+     "trackMetadata": {
+      "trackName": "Need to Know",
+      "trackUri": "spotify:track:3Vi5XqYrmQgOYBajMWSvCi",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e024df3245f26298a1579ecc321",
+      "artists": [
+       {
+        "name": "Doja Cat",
+        "spotifyUri": "spotify:artist:5cj0lLjcoR7YOSnhnX0Po5"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 19,
+      "previousRank": 17,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Beggin'",
+      "trackUri": "spotify:track:3Wrjm47oTz2sjIgck11l5e",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02fa0ab3a28b5c52d8a5f97045",
+      "artists": [
+       {
+        "name": "Måneskin",
+        "spotifyUri": "spotify:artist:0lAWpj5szCSwM4rUMHYmrr"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 20,
+      "previousRank": 20,
+      "entryStatus": "NO_CHANGE"
+     },
+     "trackMetadata": {
+      "trackName": "MONTERO (Call Me By Your Name)",
+      "trackUri": "spotify:track:1SC5rEoYDGUK4NfG82494W",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02be82673b5f79d9658ec0a9fd",
+      "artists": [
+       {
+        "name": "Lil Nas X",
+        "spotifyUri": "spotify:artist:7jVv8c5Fj3E9VhNjxT4snq"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 21,
+      "previousRank": 22,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Kiss Me More (feat. SZA)",
+      "trackUri": "spotify:track:3DarAbFujv6eYNliUTyqtz",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e024df3245f26298a1579ecc321",
+      "artists": [
+       {
+        "name": "Doja Cat",
+        "spotifyUri": "spotify:artist:5cj0lLjcoR7YOSnhnX0Po5"
+       },
+       {
+        "name": "SZA",
+        "spotifyUri": "spotify:artist:7tYKF4w9nC0nq9CsPZTHyP"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 22,
+      "previousRank": 19,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Life Goes On",
+      "trackUri": "spotify:track:0eu4C55hL6x29mmeAjytzC",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e021c5a484110522f2b9c7038cc",
+      "artists": [
+       {
+        "name": "Oliver Tree",
+        "spotifyUri": "spotify:artist:6TLwD7HPWuiOzvXEa3oCNe"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 23,
+      "previousRank": 23,
+      "entryStatus": "NO_CHANGE"
+     },
+     "trackMetadata": {
+      "trackName": "Happier Than Ever",
+      "trackUri": "spotify:track:4RVwu0g32PAqgUiJoXsdF8",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e022a038d3bf875d23e4aeaa84e",
+      "artists": [
+       {
+        "name": "Billie Eilish",
+        "spotifyUri": "spotify:artist:6qqNVTkY8uBg9cP3Jd7DAH"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 24,
+      "previousRank": 21,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Lo Siento BB:/ (with Bad Bunny & Julieta Venegas)",
+      "trackUri": "spotify:track:4gzsuuZypVbxs0Af1LSZyB",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02d2dcc68851d00413147d9af6",
+      "artists": [
+       {
+        "name": "Tainy",
+        "spotifyUri": "spotify:artist:0GM7qgcRCORpGnfcN2tCiB"
+       },
+       {
+        "name": "Bad Bunny",
+        "spotifyUri": "spotify:artist:4q3ewBCX7sLwd24euuV69X"
+       },
+       {
+        "name": "Julieta Venegas",
+        "spotifyUri": "spotify:artist:2QWIScpFDNxmS6ZEMIUvgm"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 25,
+      "previousRank": 28,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Blinding Lights",
+      "trackUri": "spotify:track:0VjIjW4GlUZAMYd2vXMi3b",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
+      "artists": [
+       {
+        "name": "The Weeknd",
+        "spotifyUri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 26,
+      "previousRank": 24,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Meet Me At Our Spot",
+      "trackUri": "spotify:track:07MDkzWARZaLEdKxo6yArG",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02024ea7e883a713a3ad552a71",
+      "artists": [
+       {
+        "name": "THE ANXIETY",
+        "spotifyUri": "spotify:artist:64H8UqGLbJFHwKtGxiV8OP"
+       },
+       {
+        "name": "WILLOW",
+        "spotifyUri": "spotify:artist:3rWZHrfrsPBxVy692yAIxF"
+       },
+       {
+        "name": "Tyler Cole",
+        "spotifyUri": "spotify:artist:1xoxekeb8jUVHKJB7m6bfg"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 27,
+      "previousRank": 26,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Yonaguni",
+      "trackUri": "spotify:track:2JPLbjOn0wPCngEot2STUS",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0264afd6879102d03460bd3ad9",
+      "artists": [
+       {
+        "name": "Bad Bunny",
+        "spotifyUri": "spotify:artist:4q3ewBCX7sLwd24euuV69X"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 28,
+      "previousRank": 29,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Where Are You Now",
+      "trackUri": "spotify:track:3uUuGVFu1V7jTQL60S1r8z",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e028d7a7f1855b04104ba59c18b",
+      "artists": [
+       {
+        "name": "Lost Frequencies",
+        "spotifyUri": "spotify:artist:7f5Zgnp2spUuuzKplmRkt7"
+       },
+       {
+        "name": "Calum Scott",
+        "spotifyUri": "spotify:artist:6ydoSd3N2mwgwBHtF6K7eX"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 29,
+      "previousRank": 27,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Levitating (feat. DaBaby)",
+      "trackUri": "spotify:track:5nujrmhLynf4yMoMtj8AQF",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02d4daf28d55fe4197ede848be",
+      "artists": [
+       {
+        "name": "Dua Lipa",
+        "spotifyUri": "spotify:artist:6M2wZ9GZgrQXHCFfjv46we"
+       },
+       {
+        "name": "DaBaby",
+        "spotifyUri": "spotify:artist:4r63FhuTkUYltbVAg5TQnk"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 30,
+      "previousRank": 25,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "traitor",
+      "trackUri": "spotify:track:5CZ40GBx1sQ9agT82CLQCT",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+      "artists": [
+       {
+        "name": "Olivia Rodrigo",
+        "spotifyUri": "spotify:artist:1McMsnEElThX1knmY4oliG"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 31,
+      "previousRank": 34,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Ghost",
+      "trackUri": "spotify:track:6I3mqTwhRpn34SLVafSH7G",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02e6f407c7f3a0ec98845e4431",
+      "artists": [
+       {
+        "name": "Justin Bieber",
+        "spotifyUri": "spotify:artist:1uNFoZAHBGtllmzznpCI3s"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 32,
+      "previousRank": 37,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Better Days (NEIKED x Mae Muller x Polo G)",
+      "trackUri": "spotify:track:6f5ExP43esnvdKPddwKXJH",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e026b742298f7f36717855c4caf",
+      "artists": [
+       {
+        "name": "NEIKED",
+        "spotifyUri": "spotify:artist:5H6xmHXjsq98NLbEjuE29f"
+       },
+       {
+        "name": "Mae Muller",
+        "spotifyUri": "spotify:artist:1BEUkE2CSUgHTLSBMZdnFB"
+       },
+       {
+        "name": "Polo G",
+        "spotifyUri": "spotify:artist:6AgTAQt8XS6jRWi4sX7w49"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 33,
+      "previousRank": 30,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Way 2 Sexy (with Future & Young Thug)",
+      "trackUri": "spotify:track:0k1WUmIRnG3xU6fvvDVfRG",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02cd945b4e3de57edd28481a3f",
+      "artists": [
+       {
+        "name": "Drake",
+        "spotifyUri": "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+       },
+       {
+        "name": "Future",
+        "spotifyUri": "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i"
+       },
+       {
+        "name": "Young Thug",
+        "spotifyUri": "spotify:artist:50co4Is1HCEo8bhOyUWKpn"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 34,
+      "previousRank": 31,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Todo De Ti",
+      "trackUri": "spotify:track:5RwV8BvLfX5injfqYodke9",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02c1449d5655128274517f3733",
+      "artists": [
+       {
+        "name": "Rauw Alejandro",
+        "spotifyUri": "spotify:artist:1mcTU81TzQhprhouKaTkpq"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 35,
+      "previousRank": 32,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Volví",
+      "trackUri": "spotify:track:2vmfvSoZBFAt9hhRoEByLi",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0212bcec4f18ee130369ce170c",
+      "artists": [
+       {
+        "name": "Aventura",
+        "spotifyUri": "spotify:artist:1qto4hHid1P71emI6Fd8xi"
+       },
+       {
+        "name": "Bad Bunny",
+        "spotifyUri": "spotify:artist:4q3ewBCX7sLwd24euuV69X"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 36,
+      "previousRank": 72,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Toxic",
+      "trackUri": "spotify:track:2gQPv5jvVPqU2a9HhMNO1v",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0282a18aa0d3374049c6b78f6a",
+      "artists": [
+       {
+        "name": "BoyWithUke",
+        "spotifyUri": "spotify:artist:1Cd373x8qzC7SNUg5IToqp"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 37,
+      "previousRank": 33,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Peaches (feat. Daniel Caesar & Giveon)",
+      "trackUri": "spotify:track:4iJyoBOLtHqaGxP12qzhQI",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02e6f407c7f3a0ec98845e4431",
+      "artists": [
+       {
+        "name": "Justin Bieber",
+        "spotifyUri": "spotify:artist:1uNFoZAHBGtllmzznpCI3s"
+       },
+       {
+        "name": "Daniel Caesar",
+        "spotifyUri": "spotify:artist:20wkVLutqVOYrc0kxFs7rA"
+       },
+       {
+        "name": "Giveon",
+        "spotifyUri": "spotify:artist:4fxd5Ee7UefO4CUXgwJ7IP"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 38,
+      "previousRank": 38,
+      "entryStatus": "NO_CHANGE"
+     },
+     "trackMetadata": {
+      "trackName": "Don't Be Shy",
+      "trackUri": "spotify:track:0bI7K9Becu2dtXK1Q3cZNB",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02c9bdd95ff143d01664054fc9",
+      "artists": [
+       {
+        "name": "Tiësto",
+        "spotifyUri": "spotify:artist:2o5jDhtHVPhrJdv3cEQ99Z"
+       },
+       {
+        "name": "KAROL G",
+        "spotifyUri": "spotify:artist:790FomKkXshlbRYZFtlgla"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 39,
+      "previousRank": 40,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Sweater Weather",
+      "trackUri": "spotify:track:2QjOHCTQ1Jl3zawyYOpxh6",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0278f71c0d2fe34592a3c18f80",
+      "artists": [
+       {
+        "name": "The Neighbourhood",
+        "spotifyUri": "spotify:artist:77SW9BnxLY8rJ0RciFqkHh"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 40,
+      "previousRank": 44,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Nostálgico",
+      "trackUri": "spotify:track:2BEcap3xJtmiPaHKyfQi4e",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02006cb8a368b174bbef547df1",
+      "artists": [
+       {
+        "name": "Rvssian",
+        "spotifyUri": "spotify:artist:1fctva4kpRbg2k3v7kwRuS"
+       },
+       {
+        "name": "Rauw Alejandro",
+        "spotifyUri": "spotify:artist:1mcTU81TzQhprhouKaTkpq"
+       },
+       {
+        "name": "Chris Brown",
+        "spotifyUri": "spotify:artist:7bXgB6jMjp9ATFy66eO08Z"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 41,
+      "previousRank": 35,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Take My Breath",
+      "trackUri": "spotify:track:6M3PsepEj5gyJoIi7Xvr7u",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02e6c40bd47002f3faffb31ebe",
+      "artists": [
+       {
+        "name": "The Weeknd",
+        "spotifyUri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 42,
+      "previousRank": 36,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "Knife Talk (with 21 Savage ft. Project Pat)",
+      "trackUri": "spotify:track:2BcMwX1MPV6ZHP4tUT9uq6",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02cd945b4e3de57edd28481a3f",
+      "artists": [
+       {
+        "name": "Drake",
+        "spotifyUri": "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+       },
+       {
+        "name": "21 Savage",
+        "spotifyUri": "spotify:artist:1URnnhqYAYcrqrcwql10ft"
+       },
+       {
+        "name": "Project Pat",
+        "spotifyUri": "spotify:artist:08Ld63UgKrJ0nZnCkzHtzc"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 43,
+      "previousRank": 42,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "OUT OUT (feat. Charli XCX & Saweetie)",
+      "trackUri": "spotify:track:6Dy1jexKYriXAVG6evyUTJ",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e020abb7463b44d1be6243642f4",
+      "artists": [
+       {
+        "name": "Joel Corry",
+        "spotifyUri": "spotify:artist:6DgP9otnZw5z6daOntINxp"
+       },
+       {
+        "name": "Jax Jones",
+        "spotifyUri": "spotify:artist:4Q6nIcaBED8qUel8bBx6Cr"
+       },
+       {
+        "name": "Charli XCX",
+        "spotifyUri": "spotify:artist:25uiPmTg16RbhZWAqwLBy5"
+       },
+       {
+        "name": "Saweetie",
+        "spotifyUri": "spotify:artist:6cK3NBO6uP7hh0oyuVELFl"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 44,
+      "previousRank": 47,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "I Love You So",
+      "trackUri": "spotify:track:4SqWKzw0CbA05TGszDgMlc",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e029214ff0109a0e062f8a6cf0f",
+      "artists": [
+       {
+        "name": "The Walters",
+        "spotifyUri": "spotify:artist:027TpXKGwdXP7iwbjUSpV8"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 45,
+      "previousRank": 48,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Save Your Tears (with Ariana Grande) (Remix)",
+      "trackUri": "spotify:track:37BZB0z9T8Xu7U3e65qxFy",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02c6af5ffa661a365b77df6ef6",
+      "artists": [
+       {
+        "name": "The Weeknd",
+        "spotifyUri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ"
+       },
+       {
+        "name": "Ariana Grande",
+        "spotifyUri": "spotify:artist:66CXWjxzNUsdJxJ2JdwvnR"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 46,
+      "previousRank": 43,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "drivers license",
+      "trackUri": "spotify:track:5wANPM4fQCJwkGd4rN57mH",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+      "artists": [
+       {
+        "name": "Olivia Rodrigo",
+        "spotifyUri": "spotify:artist:1McMsnEElThX1knmY4oliG"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 47,
+      "previousRank": 46,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "In Da Getto",
+      "trackUri": "spotify:track:1q0PYXTbDsirp2l74ng6pn",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02922a7339d969b5f0262580f5",
+      "artists": [
+       {
+        "name": "J Balvin",
+        "spotifyUri": "spotify:artist:1vyhD5VmyZ7KMfW5gqLgo5"
+       },
+       {
+        "name": "Skrillex",
+        "spotifyUri": "spotify:artist:5he5w2lnU9x7JFhnwcekXX"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 48,
+      "previousRank": 41,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "trackMetadata": {
+      "trackName": "SG (with Ozuna, Megan Thee Stallion & LISA of BLACKPINK)",
+      "trackUri": "spotify:track:6IPNp9PfaEqrzotY47TIWy",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0254d075797911e02360beb3e7",
+      "artists": [
+       {
+        "name": "DJ Snake",
+        "spotifyUri": "spotify:artist:540vIaP2JwjQb9dm3aArA4"
+       },
+       {
+        "name": "Ozuna",
+        "spotifyUri": "spotify:artist:1i8SpTcr7yvPOmcqrbnVXY"
+       },
+       {
+        "name": "Megan Thee Stallion",
+        "spotifyUri": "spotify:artist:181bsRPaVXVlUKXrxwZfHK"
+       },
+       {
+        "name": "LISA",
+        "spotifyUri": "spotify:artist:5L1lO4eRHmJ7a0Q6csE5cT"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 49,
+      "previousRank": 55,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Watermelon Sugar",
+      "trackUri": "spotify:track:6UelLqGlWMcVH1E5c4H7lY",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0277fdcfda6535601aff081b6a",
+      "artists": [
+       {
+        "name": "Harry Styles",
+        "spotifyUri": "spotify:artist:6KImCVD70vtIoJWnq6nGn3"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 50,
+      "previousRank": 54,
+      "entryStatus": "MOVED_UP"
+     },
+     "trackMetadata": {
+      "trackName": "Butter",
+      "trackUri": "spotify:track:2bgTY4UwhfBYhGT4HUYStN",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e026bb2b8231817c8d205d07fb2",
+      "artists": [
+       {
+        "name": "BTS",
+        "spotifyUri": "spotify:artist:3Nrfpe0tUJi4K4DXYWgMUX"
+       }
+      ]
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "type": "ARTIST_WITH_MOST_ENTRIES",
+     "text": "Ed Sheeran has the most spots on Top Songs Global. \"Shivers\" is the highest at #4.",
+     "displayImageUri": "https://i.scdn.co/image/ab6761610000e5eb12a2ef08d00dd7451a6dbed6",
+     "backgroundColor": "#773795",
+     "chartLabel": "Top Songs Global · October 29 - November 4, 2021",
+     "chartUri": "/charts/view/regional-global-weekly/2021-11-04"
+    },
+    {
+     "type": "GREATEST_GAINER",
+     "text": "\"GHOST TOWN\" by Benson Boone is the biggest gainer on Top Songs Global, up 70 spots at #72.",
+     "displayImageUri": "https://i.scdn.co/image/ab67616d0000b273dc94a17624484c674252385b",
+     "backgroundColor": "#773795",
+     "chartLabel": "Top Songs Global · October 29 - November 4, 2021",
+     "chartUri": "/charts/view/regional-global-weekly/2021-11-04"
+    },
+    {
+     "type": "LONGEST_STREAK",
+     "text": "\"Believer\" by Imagine Dragons has been on Top Songs Global the longest, at 248 weeks straight.",
+     "displayImageUri": "https://i.scdn.co/image/ab67616d0000b2735675e83f707f1d7271e5cf8a",
+     "backgroundColor": "#773795",
+     "chartLabel": "Top Songs Global · October 29 - November 4, 2021",
+     "chartUri": "/charts/view/regional-global-weekly/2021-11-04"
+    },
+    {
+     "type": "HIGHEST_NEW_ENTRY",
+     "text": "\"Overpass Graffiti\" by Ed Sheeran is the highest new entry on Top Songs Global at #14.",
+     "displayImageUri": "https://i.scdn.co/image/ab67616d0000b273ef24c3fdbf856340d55cfeb2",
+     "backgroundColor": "#773795",
+     "chartLabel": "Top Songs Global · October 29 - November 4, 2021",
+     "chartUri": "/charts/view/regional-global-weekly/2021-11-04"
+    }
+   ]
+  },
+  {
+   "displayChart": {
+    "date": "2021-11-04",
+    "chartMetadata": {
+     "uri": "spotify:chart:5FvCm0KrDdyXgoUFHCe4i8",
+     "alias": "ALBUM_GLOBAL_WEEKLY",
+     "entityType": "ALBUM",
+     "readableTitle": "Weekly Top Albums: Global",
+     "backgroundColor": "#006450",
+     "textColor": "#FFFFFF",
+     "dimensions": {
+      "latestDate": "2021-11-04",
+      "earliestDate": "2020-10-15",
+      "country": "GLOBAL",
+      "chartType": "TOP_ALBUM",
+      "recurrence": "WEEKLY"
+     }
+    },
+    "description": "Your weekly update of the most played albums right now."
+   },
+   "entries": [
+    {
+     "chartEntryData": {
+      "currentRank": 1,
+      "previousRank": -1,
+      "entryStatus": "NEW_ENTRY"
+     },
+     "albumMetadata": {
+      "albumName": "=",
+      "albumUri": "spotify:album:32iAEBstCjauDhyKpGjTuq",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02ef24c3fdbf856340d55cfeb2",
+      "artists": [
+       {
+        "name": "Ed Sheeran",
+        "spotifyUri": "spotify:artist:6eUKZXaKkcviH0Ku9w2n3V"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 2,
+      "previousRank": 1,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "albumMetadata": {
+      "albumName": "Planet Her",
+      "albumUri": "spotify:album:1nAQbHeOWTfQzbOoFrvndW",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e024df3245f26298a1579ecc321",
+      "artists": [
+       {
+        "name": "Doja Cat",
+        "spotifyUri": "spotify:artist:5cj0lLjcoR7YOSnhnX0Po5"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 3,
+      "previousRank": 2,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "albumMetadata": {
+      "albumName": "MONTERO",
+      "albumUri": "spotify:album:6pOiDiuDQqrmo5DbG0ZubR",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02be82673b5f79d9658ec0a9fd",
+      "artists": [
+       {
+        "name": "Lil Nas X",
+        "spotifyUri": "spotify:artist:7jVv8c5Fj3E9VhNjxT4snq"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 4,
+      "previousRank": 3,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "albumMetadata": {
+      "albumName": "SOUR",
+      "albumUri": "spotify:album:6s84u2TUpR3wdUv4NgKA2j",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+      "artists": [
+       {
+        "name": "Olivia Rodrigo",
+        "spotifyUri": "spotify:artist:1McMsnEElThX1knmY4oliG"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 5,
+      "previousRank": 4,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "albumMetadata": {
+      "albumName": "Certified Lover Boy",
+      "albumUri": "spotify:album:3SpBlxme9WbeQdI9kx7KAV",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02cd945b4e3de57edd28481a3f",
+      "artists": [
+       {
+        "name": "Drake",
+        "spotifyUri": "spotify:artist:3TVXtAsR1Inumwj472S9r4"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 6,
+      "previousRank": 5,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "albumMetadata": {
+      "albumName": "F*CK LOVE (SAVAGE)",
+      "albumUri": "spotify:album:3YjfdLdpQcVI72uKhooZst",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02df16d539f508603bfb1efe02",
+      "artists": [
+       {
+        "name": "The Kid LAROI",
+        "spotifyUri": "spotify:artist:2tIP7SsRs7vjIcLrU85W8J"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 7,
+      "previousRank": 7,
+      "entryStatus": "NO_CHANGE"
+     },
+     "albumMetadata": {
+      "albumName": "Future Nostalgia",
+      "albumUri": "spotify:album:7fJJK56U9fHixgO0HQkhtI",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02bd26ede1ae69327010d49946",
+      "artists": [
+       {
+        "name": "Dua Lipa",
+        "spotifyUri": "spotify:artist:6M2wZ9GZgrQXHCFfjv46we"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 8,
+      "previousRank": 8,
+      "entryStatus": "NO_CHANGE"
+     },
+     "albumMetadata": {
+      "albumName": "Justice",
+      "albumUri": "spotify:album:5dGWwsZ9iB2Xc3UKR0gif2",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02e6f407c7f3a0ec98845e4431",
+      "artists": [
+       {
+        "name": "Justin Bieber",
+        "spotifyUri": "spotify:artist:1uNFoZAHBGtllmzznpCI3s"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 9,
+      "previousRank": 11,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Happier Than Ever",
+      "albumUri": "spotify:album:0JGOiO34nwfUdDrD612dOp",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e022a038d3bf875d23e4aeaa84e",
+      "artists": [
+       {
+        "name": "Billie Eilish",
+        "spotifyUri": "spotify:artist:6qqNVTkY8uBg9cP3Jd7DAH"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 10,
+      "previousRank": 12,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Donda",
+      "albumUri": "spotify:album:5CnpZV3q5BcESefcB3WJmz",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02cad190f1a73c024e5a40dddd",
+      "artists": [
+       {
+        "name": "Kanye West",
+        "spotifyUri": "spotify:artist:5K4W6rqBFWDnAN6FQUkS6x"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 11,
+      "previousRank": 13,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "JOSE",
+      "albumUri": "spotify:album:11GmvpYnbgK0rSryPaV5BP",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02922a7339d969b5f0262580f5",
+      "artists": [
+       {
+        "name": "J Balvin",
+        "spotifyUri": "spotify:artist:1vyhD5VmyZ7KMfW5gqLgo5"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 12,
+      "previousRank": 14,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "VICE VERSA",
+      "albumUri": "spotify:album:5hKAQ3WuOJtaOW2a8hpIXY",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02c1449d5655128274517f3733",
+      "artists": [
+       {
+        "name": "Rauw Alejandro",
+        "spotifyUri": "spotify:artist:1mcTU81TzQhprhouKaTkpq"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 13,
+      "previousRank": 9,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "albumMetadata": {
+      "albumName": "Music Of The Spheres",
+      "albumUri": "spotify:album:06mXfvDsRZNfnsGZvX2zpb",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02ec10f247b100da1ce0d80b6d",
+      "artists": [
+       {
+        "name": "Coldplay",
+        "spotifyUri": "spotify:artist:4gzpq5DPGxSnKTe4SA8HAU"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 14,
+      "previousRank": 10,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "albumMetadata": {
+      "albumName": "25",
+      "albumUri": "spotify:album:6TVfiWmo8KtflUAmkK9gGF",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02856b7a3e75db11219d0a8a5f",
+      "artists": [
+       {
+        "name": "Adele",
+        "spotifyUri": "spotify:artist:4dpARuHxo51G3z768sgnrY"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 15,
+      "previousRank": 17,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Dreamland (+ Bonus Levels)",
+      "albumUri": "spotify:album:0KTj6k94XZh0c6IEMfxeWV",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e029e495fb707973f3390850eea",
+      "artists": [
+       {
+        "name": "Glass Animals",
+        "spotifyUri": "spotify:artist:4yvcSjfu4PC0CYQyLy4wSq"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 16,
+      "previousRank": 19,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "La 167",
+      "albumUri": "spotify:album:0T6QxdJZwYrXPHd829SnqK",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02f1bd89fe6542ac73b8555f73",
+      "artists": [
+       {
+        "name": "Farruko",
+        "spotifyUri": "spotify:artist:329e4yvIujISKGKz1BZZbO"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 17,
+      "previousRank": 21,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "After Hours",
+      "albumUri": "spotify:album:4yP0hdKOZPNshxUOjY0cZj",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
+      "artists": [
+       {
+        "name": "The Weeknd",
+        "spotifyUri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 18,
+      "previousRank": 16,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "albumMetadata": {
+      "albumName": "The Lockdown Sessions",
+      "albumUri": "spotify:album:7wHczdY0ek3FHnfVhk10om",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02523458c391fe8180a19a1069",
+      "artists": [
+       {
+        "name": "Elton John",
+        "spotifyUri": "spotify:artist:3PhoLpVuITZKcymswpck5b"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 19,
+      "previousRank": 20,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Fine Line",
+      "albumUri": "spotify:album:7xV2TzoaVc0ycW7fwBwAml",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0277fdcfda6535601aff081b6a",
+      "artists": [
+       {
+        "name": "Harry Styles",
+        "spotifyUri": "spotify:artist:6KImCVD70vtIoJWnq6nGn3"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 20,
+      "previousRank": 23,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "YHLQMDLG",
+      "albumUri": "spotify:album:5lJqux7orBlA1QzyiBGti1",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02548f7ec52da7313de0c5e4a0",
+      "artists": [
+       {
+        "name": "Bad Bunny",
+        "spotifyUri": "spotify:artist:4q3ewBCX7sLwd24euuV69X"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 21,
+      "previousRank": 22,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "EL ÚLTIMO TOUR DEL MUNDO",
+      "albumUri": "spotify:album:2d9BCZeAAhiZWPpbX9aPCW",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02005ee342f4eef2cc6e8436ab",
+      "artists": [
+       {
+        "name": "Bad Bunny",
+        "spotifyUri": "spotify:artist:4q3ewBCX7sLwd24euuV69X"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 22,
+      "previousRank": 15,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "albumMetadata": {
+      "albumName": "21",
+      "albumUri": "spotify:album:5duyQokC4FMcWPYTV9Gpf9",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0299c9938ec07bc0d07d91cab6",
+      "artists": [
+       {
+        "name": "Adele",
+        "spotifyUri": "spotify:artist:4dpARuHxo51G3z768sgnrY"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 23,
+      "previousRank": 24,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Shoot For The Stars Aim For The Moon",
+      "albumUri": "spotify:album:7e7t0MCrNDcJZsPwUKjmOc",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0277ada0863603903f57b34369",
+      "artists": [
+       {
+        "name": "Pop Smoke",
+        "spotifyUri": "spotify:artist:0eDvMgVFoNV3TpwtrVCoTj"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 24,
+      "previousRank": 27,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "÷ (Deluxe)",
+      "albumUri": "spotify:album:3T4tUhGYeRNVUGevb0wThu",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02ba5db46f4b838ef6027e6f96",
+      "artists": [
+       {
+        "name": "Ed Sheeran",
+        "spotifyUri": "spotify:artist:6eUKZXaKkcviH0Ku9w2n3V"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 25,
+      "previousRank": 26,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Hollywood's Bleeding",
+      "albumUri": "spotify:album:4g1ZRSobMefqF6nelkgibi",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e029478c87599550dd73bfa7e02",
+      "artists": [
+       {
+        "name": "Post Malone",
+        "spotifyUri": "spotify:artist:246dkjvS1zLTtiykXe5h60"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 26,
+      "previousRank": 28,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "?",
+      "albumUri": "spotify:album:2Ti79nwTsont5ZHfdxIzAm",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02806c160566580d6335d1f16c",
+      "artists": [
+       {
+        "name": "XXXTENTACION",
+        "spotifyUri": "spotify:artist:15UsOTVnJzReFVN1VCnxy4"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 27,
+      "previousRank": 30,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "folklore",
+      "albumUri": "spotify:album:2fenSS68JI1h4Fo296JfGr",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0295f754318336a07e85ec59bc",
+      "artists": [
+       {
+        "name": "Taylor Swift",
+        "spotifyUri": "spotify:artist:06HL4z0CvFAxyc27GXpf02"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 28,
+      "previousRank": 29,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Positions",
+      "albumUri": "spotify:album:3euz4vS7ezKGnNSwgyvKcd",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e025ef878a782c987d38d82b605",
+      "artists": [
+       {
+        "name": "Ariana Grande",
+        "spotifyUri": "spotify:artist:66CXWjxzNUsdJxJ2JdwvnR"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 29,
+      "previousRank": 36,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?",
+      "albumUri": "spotify:album:0S0KGZnfBGSIssfF54WSJh",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0250a3147b4edd7701a876c6ce",
+      "artists": [
+       {
+        "name": "Billie Eilish",
+        "spotifyUri": "spotify:artist:6qqNVTkY8uBg9cP3Jd7DAH"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 30,
+      "previousRank": 32,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Legends Never Die",
+      "albumUri": "spotify:album:6n9DKpOxwifT5hOXtgLZSL",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e023e0698e4ae5ffb82a005aeeb",
+      "artists": [
+       {
+        "name": "Juice WRLD",
+        "spotifyUri": "spotify:artist:4MCBfE4596Uoi2O4DtmEMz"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 31,
+      "previousRank": 35,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Goodbye & Good Riddance",
+      "albumUri": "spotify:album:6tkjU4Umpo79wwkgPMV3nZ",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02f7db43292a6a99b21b51d5b4",
+      "artists": [
+       {
+        "name": "Juice WRLD",
+        "spotifyUri": "spotify:artist:4MCBfE4596Uoi2O4DtmEMz"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 32,
+      "previousRank": 33,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Divinely Uninspired To A Hellish Extent",
+      "albumUri": "spotify:album:5658aM19fA3JVwTK6eQX70",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02fc2101e6889d6ce9025f85f2",
+      "artists": [
+       {
+        "name": "Lewis Capaldi",
+        "spotifyUri": "spotify:artist:4GNC7GD6oZMSxPGyXy4MNB"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 33,
+      "previousRank": 37,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "1989 (Deluxe)",
+      "albumUri": "spotify:album:1yGbNOtRIgdIiGHOEBaZWf",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0252b2a3824413eefe9e33817a",
+      "artists": [
+       {
+        "name": "Taylor Swift",
+        "spotifyUri": "spotify:artist:06HL4z0CvFAxyc27GXpf02"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 34,
+      "previousRank": 31,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "albumMetadata": {
+      "albumName": "Ugly is Beautiful",
+      "albumUri": "spotify:album:1HmWQo43Gt8BR2dylfv3o4",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02bf5af474b6ed745faf53f508",
+      "artists": [
+       {
+        "name": "Oliver Tree",
+        "spotifyUri": "spotify:artist:6TLwD7HPWuiOzvXEa3oCNe"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 35,
+      "previousRank": 38,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Doo-Wops & Hooligans",
+      "albumUri": "spotify:album:1uyf3l2d4XYwiEqAb7t7fX",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0278c6c624a95d1bd02ba1fa02",
+      "artists": [
+       {
+        "name": "Bruno Mars",
+        "spotifyUri": "spotify:artist:0du5cEVh5yTK9QJze8zA0C"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 36,
+      "previousRank": -1,
+      "entryStatus": "NEW_ENTRY"
+     },
+     "albumMetadata": {
+      "albumName": "LIVE.LOVE.A$AP",
+      "albumUri": "spotify:album:4l6EPpP9hjQrLb8qNB9eC5",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02c8ced8a4d6b6b61eb592f3dd",
+      "artists": [
+       {
+        "name": "A$AP Rocky",
+        "spotifyUri": "spotify:artist:13ubrt8QOOCPljQ2FL1Kca"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 37,
+      "previousRank": 42,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Dangerous: The Double Album",
+      "albumUri": "spotify:album:6JlCkqkqobGirPsaleJpFr",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e027d6813fd233f3bc4977cceca",
+      "artists": [
+       {
+        "name": "Morgan Wallen",
+        "spotifyUri": "spotify:artist:4oUHIQIBe0LHzYfvXNW4QM"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 38,
+      "previousRank": 44,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Starboy",
+      "albumUri": "spotify:album:2ODvWsOgouMbaA5xf0RkJe",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e024718e2b124f79258be7bc452",
+      "artists": [
+       {
+        "name": "The Weeknd",
+        "spotifyUri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 39,
+      "previousRank": 39,
+      "entryStatus": "NO_CHANGE"
+     },
+     "albumMetadata": {
+      "albumName": "Chosen",
+      "albumUri": "spotify:album:2qJw6w5XwQO0PQlSWPu7Tw",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02fa0ab3a28b5c52d8a5f97045",
+      "artists": [
+       {
+        "name": "Måneskin",
+        "spotifyUri": "spotify:artist:0lAWpj5szCSwM4rUMHYmrr"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 40,
+      "previousRank": 45,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Hot Pink",
+      "albumUri": "spotify:album:1MmVkhiwTH0BkNOU3nw5d3",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0282b243023b937fd579a35533",
+      "artists": [
+       {
+        "name": "Doja Cat",
+        "spotifyUri": "spotify:artist:5cj0lLjcoR7YOSnhnX0Po5"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 41,
+      "previousRank": 41,
+      "entryStatus": "NO_CHANGE"
+     },
+     "albumMetadata": {
+      "albumName": "In The Lonely Hour",
+      "albumUri": "spotify:album:08jWgM4vSkTose4blKBWov",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02b11bdc91cb9ac6b14f5c1dae",
+      "artists": [
+       {
+        "name": "Sam Smith",
+        "spotifyUri": "spotify:artist:2wY79sveU1sp5g7SokKOiI"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 42,
+      "previousRank": 43,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "MAP OF THE SOUL : 7",
+      "albumUri": "spotify:album:6mJZTV8lCqnwftYZa94bXS",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e028afcb7dd182cffe8d53b781e",
+      "artists": [
+       {
+        "name": "BTS",
+        "spotifyUri": "spotify:artist:3Nrfpe0tUJi4K4DXYWgMUX"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 43,
+      "previousRank": 40,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "albumMetadata": {
+      "albumName": "CKay The First",
+      "albumUri": "spotify:album:6lheAtw3IcJvflIhLbykih",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02405fdad252857e01dbced96a",
+      "artists": [
+       {
+        "name": "CKay",
+        "spotifyUri": "spotify:artist:048LktY5zMnakWq7PTtFrz"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 44,
+      "previousRank": 48,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "ASTROWORLD",
+      "albumUri": "spotify:album:41GuZcammIkupMPKH2OJ6I",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02072e9faef2ef7b6db63834a3",
+      "artists": [
+       {
+        "name": "Travis Scott",
+        "spotifyUri": "spotify:artist:0Y5tJX1MQlPlqiwlOH1tJY"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 45,
+      "previousRank": 46,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Dua Lipa (Deluxe)",
+      "albumUri": "spotify:album:01sfgrNbnnPUEyz6GZYlt9",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e026b915e407b70e121e06fe979",
+      "artists": [
+       {
+        "name": "Dua Lipa",
+        "spotifyUri": "spotify:artist:6M2wZ9GZgrQXHCFfjv46we"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 46,
+      "previousRank": 52,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "17",
+      "albumUri": "spotify:album:5VdyJkLe3yvOs0l4xXbWp0",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02203c89bd4391468eea4cc3f5",
+      "artists": [
+       {
+        "name": "XXXTENTACION",
+        "spotifyUri": "spotify:artist:15UsOTVnJzReFVN1VCnxy4"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 47,
+      "previousRank": 50,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "evermore",
+      "albumUri": "spotify:album:2Xoteh7uEpea4TohMxjtaq",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e0233b8541201f1ef38941024be",
+      "artists": [
+       {
+        "name": "Taylor Swift",
+        "spotifyUri": "spotify:artist:06HL4z0CvFAxyc27GXpf02"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 48,
+      "previousRank": 49,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "The Melodic Blue",
+      "albumUri": "spotify:album:3r46DPIQeBQbjvjjV5mXGg",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e021bfa23b13d0504fb90c37b39",
+      "artists": [
+       {
+        "name": "Baby Keem",
+        "spotifyUri": "spotify:artist:5SXuuuRpukkTvsLuUknva1"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 49,
+      "previousRank": 47,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "albumMetadata": {
+      "albumName": "KG0516",
+      "albumUri": "spotify:album:5CS8E6JVACItYto4OOJoPW",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02ae28c8f2748587cc2a33d6c2",
+      "artists": [
+       {
+        "name": "KAROL G",
+        "spotifyUri": "spotify:artist:790FomKkXshlbRYZFtlgla"
+       }
+      ]
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 50,
+      "previousRank": 86,
+      "entryStatus": "MOVED_UP"
+     },
+     "albumMetadata": {
+      "albumName": "Thriller",
+      "albumUri": "spotify:album:2ANVost0y2y52ema1E9xAZ",
+      "displayImageUri": "https://i.scdn.co/image/ab67616d00001e02de437d960dda1ac0a3586d97",
+      "artists": [
+       {
+        "name": "Michael Jackson",
+        "spotifyUri": "spotify:artist:3fMbdgg4jU18AjLCKBhRSm"
+       }
+      ]
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "type": "ARTIST_WITH_MOST_ENTRIES",
+     "text": "Taylor Swift has the most spots on Top Albums Global. \"folklore\" is the highest at #27.",
+     "displayImageUri": "https://i.scdn.co/image/ab6761610000e5eb9e3acf1eaf3b8846e836f441",
+     "backgroundColor": "#006450",
+     "chartLabel": "Top Albums Global · October 29 - November 4, 2021",
+     "chartUri": "/charts/view/album-global-weekly/2021-11-04"
+    },
+    {
+     "type": "GREATEST_GAINER",
+     "text": "\"Thriller\" by Michael Jackson is the biggest gainer on Top Albums Global, up 36 spots at #50.",
+     "displayImageUri": "https://i.scdn.co/image/ab67616d0000b273de437d960dda1ac0a3586d97",
+     "backgroundColor": "#006450",
+     "chartLabel": "Top Albums Global · October 29 - November 4, 2021",
+     "chartUri": "/charts/view/album-global-weekly/2021-11-04"
+    },
+    {
+     "type": "LONGEST_STREAK",
+     "text": "\"Future Nostalgia\" by Dua Lipa has been on Top Albums Global the longest, at 56 weeks straight.",
+     "displayImageUri": "https://i.scdn.co/image/ab67616d0000b273bd26ede1ae69327010d49946",
+     "backgroundColor": "#006450",
+     "chartLabel": "Top Albums Global · October 29 - November 4, 2021",
+     "chartUri": "/charts/view/album-global-weekly/2021-11-04"
+    },
+    {
+     "type": "HIGHEST_NEW_ENTRY",
+     "text": "\"=\" by Ed Sheeran is the highest new entry on Top Albums Global at #1.",
+     "displayImageUri": "https://i.scdn.co/image/ab67616d0000b273ef24c3fdbf856340d55cfeb2",
+     "backgroundColor": "#006450",
+     "chartLabel": "Top Albums Global · October 29 - November 4, 2021",
+     "chartUri": "/charts/view/album-global-weekly/2021-11-04"
+    }
+   ]
+  },
+  {
+   "displayChart": {
+    "date": "2021-11-04",
+    "chartMetadata": {
+     "uri": "spotify:chart:1dj0ZooeRa2PnNtWMyMCli",
+     "alias": "ARTIST_GLOBAL_WEEKLY",
+     "entityType": "ARTIST",
+     "readableTitle": "Weekly Top Artists: Global",
+     "backgroundColor": "#2D46B9",
+     "textColor": "#FFFFFF",
+     "dimensions": {
+      "latestDate": "2021-11-04",
+      "earliestDate": "2021-10-21",
+      "country": "GLOBAL",
+      "chartType": "TOP_ARTIST",
+      "recurrence": "WEEKLY"
+     }
+    },
+    "description": "Your weekly update of the most played artists."
+   },
+   "entries": [
+    {
+     "chartEntryData": {
+      "currentRank": 1,
+      "previousRank": 9,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Ed Sheeran",
+      "artistUri": "spotify:artist:6eUKZXaKkcviH0Ku9w2n3V",
+      "displayImageUri": "https://i.scdn.co/image/ab6761610000517412a2ef08d00dd7451a6dbed6"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 2,
+      "previousRank": 1,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Bad Bunny",
+      "artistUri": "spotify:artist:4q3ewBCX7sLwd24euuV69X",
+      "displayImageUri": "https://i.scdn.co/image/ab676161000051746ad57a3cb26ae3ffd0f28f22"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 3,
+      "previousRank": 2,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Drake",
+      "artistUri": "spotify:artist:3TVXtAsR1Inumwj472S9r4",
+      "displayImageUri": "https://i.scdn.co/image/ab676161000051749e46a78c5cd2f7a8e7669980"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 4,
+      "previousRank": 6,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Taylor Swift",
+      "artistUri": "spotify:artist:06HL4z0CvFAxyc27GXpf02",
+      "displayImageUri": "https://i.scdn.co/image/ab676161000051749e3acf1eaf3b8846e836f441"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 5,
+      "previousRank": 4,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Justin Bieber",
+      "artistUri": "spotify:artist:1uNFoZAHBGtllmzznpCI3s",
+      "displayImageUri": "https://i.scdn.co/image/ab676161000051748ae7f2aaa9817a704a87ea36"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 6,
+      "previousRank": 3,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "BTS",
+      "artistUri": "spotify:artist:3Nrfpe0tUJi4K4DXYWgMUX",
+      "displayImageUri": "https://i.scdn.co/image/ab6761610000517482a5d58059f81867b871d8b6"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 7,
+      "previousRank": 7,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "The Weeknd",
+      "artistUri": "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ",
+      "displayImageUri": "https://i.scdn.co/image/ab6761610000517494fbdb362091111a47db337d"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 8,
+      "previousRank": 8,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "Doja Cat",
+      "artistUri": "spotify:artist:5cj0lLjcoR7YOSnhnX0Po5",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174727a2ac15afe659be999beba"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 9,
+      "previousRank": 5,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Adele",
+      "artistUri": "spotify:artist:4dpARuHxo51G3z768sgnrY",
+      "displayImageUri": "https://i.scdn.co/image/ab6761610000517468f6e5892075d7f22615bd17"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 10,
+      "previousRank": 10,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "J Balvin",
+      "artistUri": "spotify:artist:1vyhD5VmyZ7KMfW5gqLgo5",
+      "displayImageUri": "https://i.scdn.co/image/ab676161000051745d0fc400392250a750a9403e"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 11,
+      "previousRank": 11,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "Billie Eilish",
+      "artistUri": "spotify:artist:6qqNVTkY8uBg9cP3Jd7DAH",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174d8b9980db67272cb4d2c3daf"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 12,
+      "previousRank": 12,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "Kanye West",
+      "artistUri": "spotify:artist:5K4W6rqBFWDnAN6FQUkS6x",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174867008a971fae0f4d913f63a"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 13,
+      "previousRank": 14,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Rauw Alejandro",
+      "artistUri": "spotify:artist:1mcTU81TzQhprhouKaTkpq",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174ab9fabb222a082d7aa8cc0ce"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 14,
+      "previousRank": 15,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Dua Lipa",
+      "artistUri": "spotify:artist:6M2wZ9GZgrQXHCFfjv46we",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174d42a27db3286b58553da8858"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 15,
+      "previousRank": 17,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Ariana Grande",
+      "artistUri": "spotify:artist:66CXWjxzNUsdJxJ2JdwvnR",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174cdce7620dc940db079bf4952"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 16,
+      "previousRank": 16,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "Lil Nas X",
+      "artistUri": "spotify:artist:7jVv8c5Fj3E9VhNjxT4snq",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174ab6bd6e450cbc7629a9a2381"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 17,
+      "previousRank": 18,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Eminem",
+      "artistUri": "spotify:artist:7dGJo4pcD2V6oG8kP0tJRR",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174a00b11c129b27a88fc72f36b"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 18,
+      "previousRank": 13,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Coldplay",
+      "artistUri": "spotify:artist:4gzpq5DPGxSnKTe4SA8HAU",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174865a3301762a8fce048cb469"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 19,
+      "previousRank": 19,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "Juice WRLD",
+      "artistUri": "spotify:artist:4MCBfE4596Uoi2O4DtmEMz",
+      "displayImageUri": "https://i.scdn.co/image/ab676161000051741908e1a8b79abf71d5598944"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 20,
+      "previousRank": 20,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "Olivia Rodrigo",
+      "artistUri": "spotify:artist:1McMsnEElThX1knmY4oliG",
+      "displayImageUri": "https://i.scdn.co/image/ab676161000051748885ead433869bbbe56dd2da"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 21,
+      "previousRank": 21,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "Travis Scott",
+      "artistUri": "spotify:artist:0Y5tJX1MQlPlqiwlOH1tJY",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174e707b87e3f65997f6c09bfff"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 22,
+      "previousRank": 22,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "The Kid LAROI",
+      "artistUri": "spotify:artist:2tIP7SsRs7vjIcLrU85W8J",
+      "displayImageUri": "https://i.scdn.co/image/ab6761610000517470783ea42c106f3f325f53af"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 23,
+      "previousRank": 24,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "XXXTENTACION",
+      "artistUri": "spotify:artist:15UsOTVnJzReFVN1VCnxy4",
+      "displayImageUri": "https://i.scdn.co/image/85efa6892e724d72ac19e252570d81bb928ace85"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 24,
+      "previousRank": 25,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Farruko",
+      "artistUri": "spotify:artist:329e4yvIujISKGKz1BZZbO",
+      "displayImageUri": "https://i.scdn.co/image/ab676161000051744fd89b40d4798b2ae7348c7d"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 25,
+      "previousRank": 28,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "David Guetta",
+      "artistUri": "spotify:artist:1Cs0zKBU1kc0i8ypK3B9ai",
+      "displayImageUri": "https://i.scdn.co/image/ab6761610000517475348e1aade2645ad9c58829"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 26,
+      "previousRank": 26,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "Polo G",
+      "artistUri": "spotify:artist:6AgTAQt8XS6jRWi4sX7w49",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174dec41838906c58af1c29c9da"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 27,
+      "previousRank": 36,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Imagine Dragons",
+      "artistUri": "spotify:artist:53XhwfbYqKCa1cC15pYq2q",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174920dc1f617550de8388f368e"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 28,
+      "previousRank": 29,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Post Malone",
+      "artistUri": "spotify:artist:246dkjvS1zLTtiykXe5h60",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174e07d6b0f2fcc2f2ba6bdc3ce"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 29,
+      "previousRank": 37,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Myke Towers",
+      "artistUri": "spotify:artist:7iK8PXO48WeuP03g8YR51W",
+      "displayImageUri": "https://i.scdn.co/image/ab676161000051749b7677e5bdee54a0ae0c8262"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 30,
+      "previousRank": 31,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Ozuna",
+      "artistUri": "spotify:artist:1i8SpTcr7yvPOmcqrbnVXY",
+      "displayImageUri": "https://i.scdn.co/image/ab6761610000517464770783ca0eac5b6b23ed5c"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 31,
+      "previousRank": 35,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Rihanna",
+      "artistUri": "spotify:artist:5pKCCKE2ajJHZ9KAiaK11H",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174019d6873a01987cbe35888cd"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 32,
+      "previousRank": 33,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Bruno Mars",
+      "artistUri": "spotify:artist:0du5cEVh5yTK9QJze8zA0C",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174dbbfc76f7c80126138dcd1a1"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 33,
+      "previousRank": 34,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Maroon 5",
+      "artistUri": "spotify:artist:04gDigrS5kc9YWfZHwBETP",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174288ac05481cedc5bddb5b11b"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 34,
+      "previousRank": 30,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Elton John",
+      "artistUri": "spotify:artist:3PhoLpVuITZKcymswpck5b",
+      "displayImageUri": "https://i.scdn.co/image/ab676161000051740a7388b95df960b5c0da8970"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 35,
+      "previousRank": 32,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Jack Harlow",
+      "artistUri": "spotify:artist:2LIk90788K0zvyj2JJVwkJ",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174a49ff61ec684c6c979c316c7"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 36,
+      "previousRank": 41,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Jhay Cortez",
+      "artistUri": "spotify:artist:0EFisYRi20PTADoJrifHrz",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174bbeb7f1f3a9b011b73156dc0"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 37,
+      "previousRank": 39,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Pop Smoke",
+      "artistUri": "spotify:artist:0eDvMgVFoNV3TpwtrVCoTj",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174597f9edd2cd1a892d4412b09"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 38,
+      "previousRank": 51,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Anuel AA",
+      "artistUri": "spotify:artist:2R21vXR83lH98kGeO99Y66",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174e05b38090cd2c792758ccf55"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 39,
+      "previousRank": 27,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Young Thug",
+      "artistUri": "spotify:artist:50co4Is1HCEo8bhOyUWKpn",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174547d2b41c9f2c97318aad0ed"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 40,
+      "previousRank": 40,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "J. Cole",
+      "artistUri": "spotify:artist:6l3HvQ5sa6mXTsMTB19rO5",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174add503b411a712e277895c8a"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 41,
+      "previousRank": 43,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Lil Baby",
+      "artistUri": "spotify:artist:5f7VJjfbwm532GiveGC0ZK",
+      "displayImageUri": "https://i.scdn.co/image/ab676161000051742161ef3bab0e5e922a1c297d"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 42,
+      "previousRank": 42,
+      "entryStatus": "NO_CHANGE"
+     },
+     "artistMetadata": {
+      "artistName": "Maluma",
+      "artistUri": "spotify:artist:1r4hJ1h58CWwUQe3MxPuau",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174d13feefe85ba4626cae3ac9b"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 43,
+      "previousRank": 38,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Khalid",
+      "artistUri": "spotify:artist:6LuN9FCkKOj5PcnpouEgny",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174012b37d6dec8872b18524f78"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 44,
+      "previousRank": 72,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Megan Thee Stallion",
+      "artistUri": "spotify:artist:181bsRPaVXVlUKXrxwZfHK",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174aca34be6442f7c9580a8be82"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 45,
+      "previousRank": 46,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "KAROL G",
+      "artistUri": "spotify:artist:790FomKkXshlbRYZFtlgla",
+      "displayImageUri": "https://i.scdn.co/image/ab676161000051745f2a184720aa12c1f0aef516"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 46,
+      "previousRank": 45,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Future",
+      "artistUri": "spotify:artist:1RyvyyTE3xzB2ZywiAwp0i",
+      "displayImageUri": "https://i.scdn.co/image/ab6761610000517438c1a72909cb7dd8e2a1f30d"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 47,
+      "previousRank": 23,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Lana Del Rey",
+      "artistUri": "spotify:artist:00FQb4jTyendYWaN8pK0wa",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174c5903678d3db18e271e42be0"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 48,
+      "previousRank": 44,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Sech",
+      "artistUri": "spotify:artist:77ziqFxp5gaInVrF2lj4ht",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174a760b68c06ca08e6dce6b45c"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 49,
+      "previousRank": 47,
+      "entryStatus": "MOVED_DOWN"
+     },
+     "artistMetadata": {
+      "artistName": "Daddy Yankee",
+      "artistUri": "spotify:artist:4VMYDCV2IEDYJArk749S6m",
+      "displayImageUri": "https://i.scdn.co/image/ab6761610000517473c1b986fee414fa3a0d58a5"
+     }
+    },
+    {
+     "chartEntryData": {
+      "currentRank": 50,
+      "previousRank": 62,
+      "entryStatus": "MOVED_UP"
+     },
+     "artistMetadata": {
+      "artistName": "Lil Uzi Vert",
+      "artistUri": "spotify:artist:4O15NlyKLIASxsJ0PrXPfz",
+      "displayImageUri": "https://i.scdn.co/image/ab67616100005174879835ea4e3a0f0b8cf1c7b4"
+     }
+    }
+   ],
+   "highlights": [
+    {
+     "type": "GREATEST_GAINER",
+     "text": "A$AP Rocky is the biggest gainer on Top Artists Global, up 79 spots at #53.",
+     "displayImageUri": "https://i.scdn.co/image/ab6761610000e5eb62016ec6f05e26f230d2e45d",
+     "backgroundColor": "#2D46B9",
+     "chartLabel": "Top Artists Global · October 29 - November 4, 2021",
+     "chartUri": "/charts/view/artist-global-weekly/2021-11-04"
+    },
+    {
+     "type": "LONGEST_STREAK",
+     "text": "Ed Sheeran has been on Top Artists Global the longest, at 3 weeks straight.",
+     "displayImageUri": "https://i.scdn.co/image/ab6761610000e5eb12a2ef08d00dd7451a6dbed6",
+     "backgroundColor": "#2D46B9",
+     "chartLabel": "Top Artists Global · October 29 - November 4, 2021",
+     "chartUri": "/charts/view/artist-global-weekly/2021-11-04"
+    },
+    {
+     "type": "HIGHEST_NEW_ENTRY",
+     "text": "Conan Gray is the highest new entry on Top Artists Global at #148.",
+     "displayImageUri": "https://i.scdn.co/image/ab6761610000e5ebbf75259020441cce630cf0fa",
+     "backgroundColor": "#2D46B9",
+     "chartLabel": "Top Artists Global · October 29 - November 4, 2021",
+     "chartUri": "/charts/view/artist-global-weekly/2021-11-04"
+    }
+   ]
+  }
+ ]
+}

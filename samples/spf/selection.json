@@ -1,0 +1,11 @@
+{
+  "first_survey": "2025Q1",
+  "last_survey": "2025Q1",
+  "probabilities": [
+    "PRGDP"
+  ],
+  "pdfs": {
+    "2025Q1": "pdf/spfq125.pdf"
+  },
+  "listings": {}
+}

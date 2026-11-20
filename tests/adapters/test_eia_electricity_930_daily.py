@@ -12,7 +12,6 @@ import httpx
 import openpyxl
 import pytest
 
-from worldreset.adapters._eia import wayback
 from worldreset.adapters.capture import record_capture
 from worldreset.adapters.eia_electricity_930_daily.acquire import (
     FILE_LIST_URL,
@@ -37,6 +36,7 @@ from worldreset.adapters.eia_electricity_930_daily.adapter import (
     REFERENCE_FILE,
     EiaElectricity930DailyAdapter,
 )
+from worldreset.adapters.wayback import copy_url
 from worldreset.core.models import AdapterRun, Record
 
 CAPTURED = datetime(2026, 10, 28, tzinfo=UTC)
@@ -148,10 +148,10 @@ def _write_workbook(raw_root: Path, name: str, body: bytes) -> None:
 def _write_reference_and_evidence(raw_root: Path, *, guide: bool = False) -> None:
     _capture(raw_root, REFERENCE_FILE, REFERENCE_URL, _reference_tables())
     _capture(raw_root, ABOUT_FILE, ABOUT_URL, ABOUT)
-    _capture(raw_root, ABOUT_COPY_FILE, wayback.copy_url(ABOUT_COPY, ABOUT_URL), ABOUT_2021)
+    _capture(raw_root, ABOUT_COPY_FILE, copy_url(ABOUT_COPY, ABOUT_URL), ABOUT_2021)
     if guide:
-        _capture(raw_root, GUIDE_FILE, wayback.copy_url(GUIDE_COPY, GUIDE_URL), GUIDE)
-        _capture(raw_root, NEW_GUIDE_FILE, wayback.copy_url(NEW_GUIDE_COPY, NEW_GUIDE_URL), NEW_GUIDE)
+        _capture(raw_root, GUIDE_FILE, copy_url(GUIDE_COPY, GUIDE_URL), GUIDE)
+        _capture(raw_root, NEW_GUIDE_FILE, copy_url(NEW_GUIDE_COPY, NEW_GUIDE_URL), NEW_GUIDE)
 
 
 def _run(raw_root: Path, selection: dict[str, Any]) -> AdapterRun:
@@ -309,6 +309,7 @@ def test_unusable_captures_are_gaps(tmp_path: Path, filename: str, body: bytes |
     assert reason in [gap.reason for gap in _run(tmp_path, selection).gaps]
 
 
+@pytest.mark.usefixtures("archive_clock")
 def test_acquire_refuses_error_pages_and_takes_six_month_files_from_eias_list(
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """eia.gov answers a workbook it does not have (Region_CAN, listed in EIA's Regions table) with
@@ -319,7 +320,7 @@ def test_acquire_refuses_error_pages_and_takes_six_month_files_from_eias_list(
                                            [date(2018, 7, 1), "Pacific", None, 25242]])
     six_month = {"BALANCE": BALANCE, "INTERCHANGE": INTERCHANGE, "SUBREGION": SUBREGION}
     served = {REFERENCE_URL: (XLSX, _reference_tables()), ABOUT_URL: ("text/html", ABOUT),
-              wayback.copy_url(ABOUT_COPY, ABOUT_URL): ("text/html", ABOUT_2021),
+              copy_url(ABOUT_COPY, ABOUT_URL): ("text/html", ABOUT_2021),
               WORKBOOK_URL.format(name="AVA"): (XLSX, ava),
               WORKBOOK_URL.format(name="Region_CAN"): ("text/html; charset=UTF-8", ERROR_PAGE),
               FILE_LIST_URL: ("application/octet-stream", FILE_LIST.encode())}
@@ -333,7 +334,6 @@ def test_acquire_refuses_error_pages_and_takes_six_month_files_from_eias_list(
 
     client = httpx.Client
     monkeypatch.setattr(httpx, "Client", lambda **options: client(transport=httpx.MockTransport(eia), **options))
-    monkeypatch.setattr(wayback, "PAUSE_SECONDS", 0.0)
     selection = {"respondents": ["AVA"], "start_day": "2018-06-30", "end_day": "2018-07-01", "filter": True}
     with pytest.raises(ValueError, match="Region_CAN.xlsx with an HTML page"):
         acquire(tmp_path / "can", {**selection, "respondents": ["AVA", "Region_CAN"]})

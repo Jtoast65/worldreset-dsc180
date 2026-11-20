@@ -1,0 +1,19 @@
+{
+ "content-length": "61678",
+ "content-type": "text/html",
+ "memento-datetime": "Tue, 10 Jul 2018 06:40:56 GMT",
+ "x-archive-orig-accept-ranges": "bytes",
+ "x-archive-orig-access-control-allow-origin": "*",
+ "x-archive-orig-cache-control": "public, max-age=63, s-maxage=63",
+ "x-archive-orig-connection": "close",
+ "x-archive-orig-content-length": "61678",
+ "x-archive-orig-date": "Tue, 10 Jul 2018 06:40:56 GMT",
+ "x-archive-orig-server": "Microsoft-IIS/10.0",
+ "x-archive-orig-vary": "Accept-Encoding,Host",
+ "x-archive-orig-via": "1.1 5c7c003054650261f3ca84564e715e56.cloudfront.net (CloudFront)",
+ "x-archive-orig-x-amz-cf-id": "pYcCesXu-VwBgCdmdsqq0hQwKQDUGCZ4HvjHY89az7VSb7Ora7KKgg==",
+ "x-archive-orig-x-aspnet-version": "4.0.30319",
+ "x-archive-orig-x-cache": "Miss from cloudfront",
+ "x-archive-orig-x-sf-processing": "50",
+ "x-archive-src": "alexa20180710-57/51_65_20180710064017_crawl300.arc.gz"
+}

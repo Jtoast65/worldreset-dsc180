@@ -9,7 +9,7 @@ from typing import Any
 
 import httpx
 
-from worldreset.adapters._eia.wayback import capture_copy, list_copies
+from worldreset.adapters._eia.wayback import capture_copy
 from worldreset.adapters._eia.wpsr import (
     ARCHIVE_URL,
     SCHEDULE_URL,
@@ -20,6 +20,7 @@ from worldreset.adapters._eia.wpsr import (
 )
 from worldreset.adapters.capture import capture_url, write_selection
 from worldreset.adapters.eia_wpsr.adapter import ALL_TABLES, issue_page, table_file
+from worldreset.adapters.wayback import first_of_each_content, list_captures
 
 # The sample in samples/eia-wpsr/: tables 1 and 4 of the issues released 2025-12-29 (a Monday,
 # 5:00 p.m. on the schedule, for the week ending 12-19) and 2025-12-31 (Wednesday 10:30, week
@@ -63,9 +64,10 @@ def acquire(raw_root: Path, selection: Mapping[str, Any], *,
     if chosen.pop("wayback", False):
         # A copy the Archive lists but will not serve stays listed without its file, so the
         # Adapter records a Gap for it: which copies are read decides which listing wins.
-        schedules += [capture_copy(raw_root, SCHEDULE_URL, stamp, "schedule.php")
-                      or f"wayback/{stamp}/schedule.php"
-                      for stamp in list_copies(SCHEDULE_URL, start="20170101", end=today)]
+        captures = list_captures(SCHEDULE_URL, start="20170101", end=today)
+        schedules += [capture_copy(raw_root, SCHEDULE_URL, row.timestamp, "schedule.php")
+                      or f"wayback/{row.timestamp}/schedule.php"
+                      for row in first_of_each_content(captures)]
     chosen["schedules"] = schedules
     write_selection(raw_root, chosen)
     return chosen
