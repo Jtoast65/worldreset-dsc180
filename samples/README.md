@@ -35,8 +35,9 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `eia-wpsr` | 69 KB | 164 | 0 | 2025-12-29T22:00:00Z .. 2025-12-31T15:30:00Z | a Monday 17:00 exception and a Wednesday 10:30 issue; week 12-19 in both issues (837.8 in the one-decimal table 1 of 12-29, 837.793 in the next issue's prior-week column: precision, not a revision); a CSV with two blocks; region rows under the row they break down (table 4's PADDs and Cushing under `Commercial (Excluding SPR)`) |
 | `eia-steo` | 1.3 MB | 1,934 | 0 | 2025-01-14T17:15:00Z (all) | an issue opening at 12:15 New York on the release day a Wayback copy of EIA's page states; a correction notice that did not replace the workbook; history and forecast in one issue |
 | `eia-electricity-930-daily` | 343 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT; AVA's life read from EIA's reference tables; the About page the gate cites |
+| `billboard-charts` | 35 KB | 302 | 0 | 2023-12-06T04:59:59.999999Z .. 2024-01-19T15:19:05Z | each chart week read at every re-host commit that changed it: the Billboard 200 of 2023-12-09, whose #200 Billboard fixed a day after posting (Metallica, then Olivia Rodrigo at the fix's commit time), and the Hot 100 of 2024-01-20, an MLK week posted on Wednesday, with a title fix two days later |
 | `eia-electricity-epm` | 612 KB | 3,917 | 0 | 2026-09-25T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | two issues dated by Wayback copies of the EPM page; July 2026's first print and revision; year-to-date rows and 6.1's windows named by month; a planned retirement that moves and 13 that leave (tombstones) |
-| total | 5.9 MB (3.1 MB gzipped) | 6,918 | 14 | | |
+| total | 5.9 MB (3.1 MB gzipped) | 7,220 | 14 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -60,6 +61,11 @@ sections give the exact requests.
   it and records each cut day as a Gap (`day_file_subsampled`), so the run claims no complete
   day. `NOTICE` names the dataset, its license and the change. Cutting again with the locked
   pyarrow (25.0.1 in `uv.lock`) gives byte-identical files.
+- `billboard-charts`: 4 files from github.com/utdata/rwd-billboard-data, each chart week's
+  `data-scraped/<chart>/<year>/<week>.csv` at every commit that changed it, downloaded from
+  raw.githubusercontent.com at that commit (the exact request is in each sidecar):
+  `billboard-200/2023-12-09` at `19017c2` and `a09071d`, `hot-100/2024-01-20` at `f1bf6cd` and
+  `bf7aac8`.
 - `reddit-submissions` and `reddit-comment-bundles`: one bounded capture of the Arctic Shift API
   (`https://arctic-shift.photon-reddit.com/api/{posts|comments}/search`, 100 items a page in
   ascending `created_utc`), made 2026-10-11T10:14Z by the former single `reddit` Source's
@@ -152,3 +158,6 @@ of `samples/`.
 - `treasury-rates`: a U.S. government work in the public domain; no obligations.
 - `ecb-fx`: the ECB's reference rates, free to reuse with the source cited ("Source: ECB
   statistics"), reproduced accurately, and saying when they were changed.
+- `billboard-charts`: Billboard's chart facts as collected by the utdata re-host; its MIT
+  licence covers the re-host's code only. We read the re-host's files, never billboard.com, and
+  use the rows for internal research only.
