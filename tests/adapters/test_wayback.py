@@ -121,6 +121,17 @@ def test_a_copy_labelled_gzip_whose_bytes_are_plain_is_read_as_sent(
     assert read_copy(partial(load_capture, tmp_path), copy.locator) == page
 
 
+def test_a_copy_sent_in_an_encoding_it_cannot_read_is_skipped_not_saved(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, archive_clock: ArchiveClock) -> None:
+    # The backfill's case: one kworb copy of 2022-2026 came brotli-encoded, which nothing here
+    # decodes. Raising stopped the whole run; saved, the copy would stop every later read.
+    body = bytes.fromhex("816a0e0b46a466f50068840e9ff39e52")
+    stamp = "20230105101010"
+    _archive(monkeypatch, archive_clock, {copy_url(stamp, PAGE): [_copy(body, content_encoding="br")]})
+    assert capture_copy(tmp_path, PAGE, stamp, "page.html", digest=_digest(body)) is None
+    assert not (tmp_path / "wayback").exists()
+
+
 def test_a_redirected_request_is_saved_under_the_capture_served(
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch, archive_clock: ArchiveClock) -> None:
     # The real case: the request for 20251105115012 (a 301 capture) is answered with the copy of

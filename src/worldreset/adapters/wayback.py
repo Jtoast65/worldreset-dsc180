@@ -171,7 +171,8 @@ def capture_copy(raw_root: Path, url: str, timestamp: str, name: str, *,
     one time to date the bytes by; its ``requested_url`` is the request that fetched it.
 
     Returns None and saves nothing when the Archive no longer serves the copy (a 4xx other than
-    429) or keeps cutting it off midway; when the bytes do not hash to ``digest`` (the listing
+    429) or keeps cutting it off midway; when it is sent in an encoding this module cannot read
+    (brotli); when the bytes do not hash to ``digest`` (the listing
     row's: the transfer was cut, or a redirect sent other content); or when the decoded body fails
     ``complete`` ("this xlsx opens", "this PDF parses to its last page", "this TSV ends with a
     newline": the crawler cut some bodies, and their digest is of the cut bytes). A 429 or 5xx
@@ -203,6 +204,11 @@ def capture_copy(raw_root: Path, url: str, timestamp: str, name: str, *,
             raise
         return None
     if digest is not None and base64.b32encode(hashlib.sha1(body).digest()).decode() != digest:
+        return None
+    # A copy in an encoding this module cannot read (a brotli body, rare: 0 of 10 sampled kworb
+    # copies of 2022-2026) is skipped like a cut one, so the caller tries another capture; saved,
+    # it would stop every later read of the copy.
+    if headers.get("content-encoding") not in READABLE_ENCODINGS:
         return None
     if complete is not None:
         try:
@@ -310,6 +316,7 @@ def _rows(text: str) -> list[CdxRow]:
 
 
 GZIP_MAGIC = b"\x1f\x8b"
+READABLE_ENCODINGS = (None, "identity", "gzip")
 
 
 def _stamp_time(timestamp: str) -> datetime:
