@@ -309,6 +309,9 @@ def _rows(text: str) -> list[CdxRow]:
     return sorted(kept, key=lambda row: (row.timestamp, row.original or "", row.digest, row.statuscode))
 
 
+GZIP_MAGIC = b"\x1f\x8b"
+
+
 def _stamp_time(timestamp: str) -> datetime:
     return datetime.strptime(timestamp, "%Y%m%d%H%M%S").replace(tzinfo=UTC)
 
@@ -325,5 +328,9 @@ def _decoded(body: bytes, encoding: str | None) -> bytes:
     if encoding in (None, "identity"):
         return body
     if encoding == "gzip":
-        return gzip.decompress(body)
+        # The Archive replays some captures with the origin's "Content-Encoding: gzip" over a body
+        # it stored decoded (kworb and TSA pages, 2022-2025): the bytes decide, not the label. A
+        # body that is neither gzip nor a whole page fails the copy's ``complete`` check or its
+        # reader, as any other unreadable copy does.
+        return gzip.decompress(body) if body[:2] == GZIP_MAGIC else body
     raise ValueError(f"copy sent with Content-Encoding {encoding!r}")

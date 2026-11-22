@@ -107,6 +107,20 @@ def test_a_gzip_stored_copy_is_kept_as_sent_and_read_back_decoded(
     assert capture_copy(tmp_path, PAGE, stamp, "page.html", digest=_digest(wire)) == copy and len(sent) == 1
 
 
+def test_a_copy_labelled_gzip_whose_bytes_are_plain_is_read_as_sent(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, archive_clock: ArchiveClock) -> None:
+    # The backfill's case (kworb and TSA pages): the Archive sent "Content-Encoding: gzip" over a
+    # body it had stored decoded. Decoding by the label stopped the whole run.
+    page = b"<!DOCTYPE html><html><title>Spotify Daily Chart</title></html>"
+    stamp = "20230105101010"
+    _archive(monkeypatch, archive_clock, {copy_url(stamp, PAGE): [_copy(
+        page, content_encoding="gzip", content_type="text/html; charset=utf-8")]})
+    copy = capture_copy(tmp_path, PAGE, stamp, "page.html", digest=_digest(page),
+                        complete=lambda body: body.endswith(b"</html>"))
+    assert copy is not None and copy.path.read_bytes() == page
+    assert read_copy(partial(load_capture, tmp_path), copy.locator) == page
+
+
 def test_a_redirected_request_is_saved_under_the_capture_served(
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch, archive_clock: ArchiveClock) -> None:
     # The real case: the request for 20251105115012 (a 301 capture) is answered with the copy of
