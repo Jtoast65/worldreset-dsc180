@@ -289,9 +289,9 @@ of `samples/`.
   (free use, reproduced accurately, the ECB cited as the source).
 - `ecb-fx`: the ECB's reference rates, free to reuse with the source cited ("Source: ECB
   statistics"), reproduced accurately, and saying when they were changed.
-- `billboard-charts`: Billboard's chart facts as collected by the utdata re-host; its MIT
-  licence covers the re-host's code only. We read the re-host's files, never billboard.com, and
-  use the rows for internal research only.
+- `billboard-charts`: Billboard chart facts acquired from utdata. Its MIT licence covers the
+  re-host's code only. All seven internal uses are approved. Public materials may cite individual
+  facts. Publishing complete charts requires separate approval. [Source card](../src/worldreset/adapters/billboard_charts/README.md)
 - `ecb-spf`: the ECB's survey data, free to reuse with the ECB cited as the source; the
   consensus values are our averages of its anonymous replies, which we say.
 - `who-don`: listing fields from the WHO website under its
