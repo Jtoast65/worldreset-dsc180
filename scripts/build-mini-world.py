@@ -107,6 +107,11 @@ EXAMPLES = (
     # A local day of grid demand opens the next day at 10:00 New York (EDT from 2025-03-09).
     Example("eia-electricity-930-daily", "EIA-930 AVA daily demand 2025-03-09", _at("2025-03-10T14:01:00Z"),
             "eia-electricity-930-daily:AVA:2025-03-09", _at("2025-03-10T14:00:00Z")),
+    # Billboard fixed the Billboard 200's #200 a day after posting: the fix opens at its re-host
+    # commit time; a microsecond before, #200 is still Metallica.
+    Example("billboard-charts", "Billboard 200 2023-12-09 #200 Guts: The Secret Tracks Olivia Rodrigo",
+            _at("2023-12-06T15:20:00Z"), "billboard-charts:billboard-200:2023-12-09:200:a09071d",
+            _at("2023-12-06T15:19:19Z")),
     # The September 2026 EPM issue, dated by a Wayback copy of the EPM page, opens at the end of
     # 2026-09-24 New York.
     Example("eia-electricity-epm", "EPM Table 5.6.A California Residential July 2026",

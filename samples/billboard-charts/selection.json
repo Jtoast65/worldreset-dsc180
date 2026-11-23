@@ -1,0 +1,36 @@
+{
+  "weeks": [
+    {
+      "chart": "billboard-200",
+      "chart_week": "2023-12-09",
+      "commits": [
+        {
+          "commit": "19017c2",
+          "committed_at": "2023-12-05T15:19:08Z",
+          "filename": "billboard-200/2023-12-09@19017c2.csv"
+        },
+        {
+          "commit": "a09071d",
+          "committed_at": "2023-12-06T15:19:19Z",
+          "filename": "billboard-200/2023-12-09@a09071d.csv"
+        }
+      ]
+    },
+    {
+      "chart": "hot-100",
+      "chart_week": "2024-01-20",
+      "commits": [
+        {
+          "commit": "f1bf6cd",
+          "committed_at": "2024-01-17T15:19:36Z",
+          "filename": "hot-100/2024-01-20@f1bf6cd.csv"
+        },
+        {
+          "commit": "bf7aac8",
+          "committed_at": "2024-01-19T15:19:05Z",
+          "filename": "hot-100/2024-01-20@bf7aac8.csv"
+        }
+      ]
+    }
+  ]
+}
