@@ -34,6 +34,8 @@ SPEC = SourceSpec(
         "time_semantics": "Each snapshot is visible at its publication time; a row gone from a "
                           "snapshot is hidden from that time on.",
         "versions": "replace", "version_fields": ["since"], "form": "table",
+        "vertical": "records",              # a leaderboard week by week, as chart weeks
+        "naming": {"key": ["model"], "label": "{model}"},
         "table": {"columns": [("model", "model"), ("score", "score"), ("since", "since")],
                   "constants": [], "order": ["model"]},
     },

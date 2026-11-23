@@ -1,0 +1,16 @@
+{
+ "content-type": "text/html; charset=utf-8",
+ "memento-datetime": "Thu, 20 Jul 2023 23:45:29 GMT",
+ "x-archive-orig-cache-control": "max-age=92",
+ "x-archive-orig-connection": "close",
+ "x-archive-orig-date": "Thu, 20 Jul 2023 23:45:29 GMT",
+ "x-archive-orig-etag": "W/\"5c2a1-mlEWlFUMjg7LS5BRUrkOpo4OuJ4\"",
+ "x-archive-orig-expires": "Thu, 20 Jul 2023 23:47:01 GMT",
+ "x-archive-orig-set-cookie": "akamai_generated_location={\"zip\":\"94102-94105+94107-94112+94114-94134+94137+94139-94147+94151+94153-94154+94156+94159-94164+94171-94172+94177+94188\",\"city\":\"SANFRANCISCO\",\"state\":\"CA\",\"county\":\"SANFRANCISCO+SANMATEO\",\"areacode\":\"415+650\",\"lat\":\"37.7795\",\"long\":\"-122.4195\",\"countrycode\":\"US\"}; expires=Sat, 19-Aug-2023 23:45:29 GMT; path=/; domain=.rottentomatoes.com; secure",
+ "x-archive-orig-strict-transport-security": "max-age=31536000 ; includeSubDomains",
+ "x-archive-orig-x-akamai-transformed": "9 - 0 pmb=mRUM,1",
+ "x-archive-orig-x-content-type-options": "nosniff",
+ "x-archive-orig-x-frame-options": "SAMEORIGIN",
+ "x-archive-orig-x-response-time": "56.093ms",
+ "x-archive-src": "GDELT-20230720185749-crawl501/GDELT-20230720202641-00099.warc.gz"
+}

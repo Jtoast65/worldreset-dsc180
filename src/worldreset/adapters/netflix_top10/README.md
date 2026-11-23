@@ -1,0 +1,79 @@
+# Netflix weekly Top 10 (`netflix-top10`)
+
+Netflix's weekly Top 10, global and by country, from the Wayback Machine's copies of the two TSVs Netflix publishes on its Top 10 site: `all-weeks-global.tsv` (four global lists a week, with hours and, from week 2023-06-18, views) and `all-weeks-countries.tsv` (a films and a TV list a week for each country). Each file holds the whole history from week 2021-07-04, so each copy is a whole snapshot of its table. One Record is one row: a week, a list, a rank and a country. Archetype `event_tables`. Versions replace, named by `since`. `most-popular.tsv` has no week dates and is not this Source.
+
+## Records
+
+- `payload_kind` is `row`. The payload holds `week` (the Sunday that ends the week, `YYYY-MM-DD`), `category` (the list), `weekly_rank` (1-10), `country` (`Global` for the global file, otherwise `country_iso2`), `country_name` (null for `Global`), `show_title`, `season_title` (null where the file prints `N/A`, which it does for films), `hours_viewed` (global lists only), `runtime` (hours, global lists), `views`, `cumulative_weeks` (`cumulative_weeks_in_top_10`), `since` and `revised_not_first_print`.
+- `views` and `runtime` are null for every week before 2023-06-18, even if a later file printed a number (none does). From that week on they are `weekly_views` and `runtime`.
+- Lists: `Films (English)`, `Films (Non-English)`, `TV (English)` and `TV (Non-English)` for `Global`; `Films` and `TV` for a country.
+- `logical_key` is `week|category|rank|country`. `vintage_key`, `native_order` and `since` are the capture time of the copy the values come from (`YYYY-MM-DDTHH:MM:SSZ`, the capture the Archive served). `record_id` is `netflix-top10:<logical_key>:<vintage_key>`.
+- The catalog declares `form: "table"`, `versions: "replace"` and `version_fields: ["since"]`. A search shows each row as of the latest visible snapshot; `until` shows an earlier one; filtering on `since` finds the rows a snapshot changed. `season_title` is a filter (TV questions are about seasons).
+- `SPEC.shape` is `values`. The public URL (`provenance.url`) is the Wayback copy.
+
+### Layouts
+
+- Global header until the copies of 2023-06-09: `week, category, weekly_rank, show_title, season_title, weekly_hours_viewed, cumulative_weeks_in_top_10`. From the copy of 2023-06-21 (the first that ranks by views): `week, category, weekly_rank, show_title, season_title, weekly_hours_viewed, runtime, weekly_views, cumulative_weeks_in_top_10, is_staggered_launch, episode_launch_details`, still so in the copies of 2024-09/10. The copy of 2026-09-23 and today's file (2026-11) have dropped the last two. `is_staggered_launch` and `episode_launch_details` are not read: a column that comes and goes would make every row a new version (2 of 4,120 rows were staggered launches in 2023-06, 108 of 6,720 in 2024-09).
+- Countries header, every copy: `country_name, country_iso2, week, category, weekly_rank, show_title, season_title, cumulative_weeks_in_top_10`.
+- The countries file named its lists `Films (English)` and `TV (English)` from the launch until the file of 2021-12-07: the copy of 2021-11-30 05:10 UTC still has the old names (origin `Last-Modified` 2021-11-23 19:41:56 GMT), the next, 2021-12-08 03:30 UTC, has `Films` and `TV` (`Last-Modified` 2021-12-07 22:57:19 GMT, Tuesday afternoon PT). That copy is cut, so in a run the renamed rows' corrections open at the next whole copy, 2021-12-14 16:05:49 UTC: 1,095 rows changed against the copy of 2021-11-30 (907 titles, 459 season titles, 715 weeks-in-Top-10 counts), for example Austria's films #10 of 2021-07-04, `The Darkest Minds` then `The Intruder`. They were each country's whole list all along (Colombia's launch `TV (English)` list holds Spanish-language shows), and the renamed file holds the same weeks, ranks and countries, so the Adapter reads the old names as `Films` and `TV`: the renamed copy's corrections are versions at its capture, and no launch row is served twice.
+- 94 countries from the first week; Russia's lists stop after week 2022-02-27, so later weeks have 93.
+- Both files are sorted (global newest week first; countries by country name, then newest week first) and end without a final newline.
+
+## Available-at
+
+A row's first version opens when Netflix published its week: the end of the Tuesday after the week, America/Los_Angeles (`end_of_day`, so daylight time is handled), or the end of 2021-11-16 for the weeks the site launch published (2021-07-04..2021-11-14; the Tuesday of 2021-11-14 is the launch day). Precision `day`, basis `source_declared_time`, reference the launch post. Its values are those of the earliest copy that holds the row. A later copy that changes the row is a new version, open from that copy's capture (`copy_time` of the copy's Raw capture URL; precision `exact`, basis `exact_payload_capture`), and never before the week's own gate.
+
+`revised_not_first_print` is true when the file a version's values come from was written more than one Pacific day after the day the week was published (its Tuesday, or the launch day): the origin's `Last-Modified` the copy carries (every copy read has one; the capture time when one has none), not the capture time, so a copy captured days later of the file the Tuesday wrote is a first print. A first version with the flag opens at the week's gate with values that may already be revised: no copy of the Tuesday's file exists. On the 45 copies read on 2026-11-13, 450,460 of 526,840 first versions come from a file written after their week's gate (all of 2025 from 2026 files); the differences such files show are text (titles renamed, seasons relabelled `Limited Series`), never ranks, hours or weeks in the Top 10. Opening them at the file's `Last-Modified` instead is a decision pending with the maintainer (2026-11-14).
+
+Evidence:
+
+- The launch post, [about.netflix.com/en/news/new-top-10-on-netflix](https://about.netflix.com/en/news/new-top-10-on-netflix), dated 16 November 2021: "We will publish our new weekly 'Top 10 on Netflix' every Tuesday based on hours viewed from Monday to Sunday the previous week." Its note "Updated June 20, 2023" announces the lists ranked by views; June 20 is the Tuesday that published week 2023-06-18.
+- The Archive's first capture of `top10.netflix.com`, 2021-11-16 20:03 UTC, says "All data files start on June 28, 2021". The launch copies of both files (global 2021-11-16 22:24:32 UTC, countries 22:24:09 UTC) hold exactly the 20 weeks 2021-07-04..2021-11-14; the origin's `Last-Modified` on both is 2021-11-16 20:48:07 GMT.
+- The copies keep the Tuesday rule: of the 45 copies read on 2026-11-13 (22 global, 23 countries, 2021-11-16..2026-10-25), none taken after a week's gate lacks that week; 18 copies taken on a Tuesday afternoon or evening (12:04 to 22:58 PT) already hold the week that ended two days before, and two countries copies taken on a Tuesday morning (08:05 and 11:18 PT) do not yet. The plan review of 2026-10-27 found the same over 81 global copies (earliest at 11:57 PT). So the end of the Tuesday is safe; a finer time is not proven. The files' own `Last-Modified` agree: 44 of the 45 copies hold a file written on its week's Tuesday between 11:30 and 14:57 PT, 9.0 to 12.5 hours before the gate. The 45th, week 2023-06-04's first file at Tudum (copies of 2023-06-09), was written Wednesday 2023-06-07 13:59 PDT, but the week was public on its Tuesday: the Archive's copy of `https://www.netflix.com/tudum/top10/` of Tuesday 2023-06-06 12:08:57 PDT ([`20230606190857`](https://web.archive.org/web/20230606190857/https://www.netflix.com/tudum/top10/)) lists "May 29 - Jun 4, 2023" with the same ten Films (English) titles and hours as that file (The Mother, 16.48 million, to F9: The Fast Saga, 4.16 million), so the week keeps its gate.
+
+Never the gate: the Sunday label; the time WorldReset downloaded a copy; the time asked of the Archive (a request can be answered with a later capture); `most-popular.tsv`; a views number for a week before 2023-06-18.
+
+### How late the first copies are
+
+The copies are often taken days or months after the Tuesday. Days from a week's publication day to the first copy that holds it (the Archive's listings of 2026-11-13, weeks 2021-07-04..2026-08-23):
+
+| | 0-1 | 2-7 | 8-30 | 31-90 | over 90 |
+|---|---|---|---|---|---|
+| global | 71 | 38 | 53 | 44 | 63 |
+| countries | 71 | 40 | 49 | 33 | 76 |
+
+2025 is the worst year: 41 of its 52 global weeks and all 52 countries weeks are first held by a copy more than 90 days late (the countries file has no copy between 2024-11-18 and 2026-07-02; the global file none between 2025-02-21 and 2026-03-04, and none between 2026-03-04 and 2026-09-23).
+
+## Selection and Raw captures
+
+- `acquire(raw_root, selection)` reads `series` (`global`, `countries` or both) and `windows`, a list of `[first, last]` capture days (UTC). It saves the Archive's listings of both URLs each file has had, `https://top10.netflix.com/data/<file>` (2021-11-16..2023-05-29; a 301 after) and `https://www.netflix.com/tudum/top10/data/<file>` (from 2023-06-09), from the first window's first day to the last window's last day, as `wayback/cdx-<series>-<top10|tudum>-<from>-<to>.json`; merges them by time; and in each window captures the first capture of each run of equal content (`first_of_each_content`) with `wayback.capture_copy`, the row's digest and `copy_problem` as the completeness check. Copies are kept as the Archive sent them (some gzip-encoded) under the capture served, `wayback/<served>/<file>`, with their headers; `read_copy` decodes them. `capture_copy` has no size cap, so the 33 MB countries file is no problem there (`capture_url`'s 32 MiB cap would have been).
+- The selection it writes lists `listings`, `copies` (per series, in time order), `incomplete` (each `{copy, problem}`: a capture whose body is not the whole table, not saved) and `unserved` (captures the Archive would not serve whole, or whose bytes did not match their digest).
+- A whole copy (`copy_problem`) has the columns the Adapter reads, every line complete, every list of a week ranks 1-10 once, and every list of every week from 2021-07-04 to its latest week for every country it holds (Russia to 2022-02-27). The Adapter reads only the headers in `HEADERS`, checks each copy again as it reads it (`parse_copy`), and checks that it holds every list of the copy before it (a cut exactly between two countries passes the rest); a copy failing any of these is a Gap and is skipped, so no row ever leaves the table.
+- The Adapter reads one copy at a time (a countries copy of 2026 is about 520,000 rows).
+- The backfill selection is `{"series": ["global", "countries"], "windows": [["2021-11-16", "2026-10-31"]]}`. The capture days run past 2026-08-31 because the global file has no copy between 2026-03-04 and 2026-09-23 and the countries file none between 2026-07-25 and 2026-09-30: the weeks of 2026-03..08 are first held by those later copies (their rows open at their Tuesdays, flagged). Its listings hold 71 global and 81 countries contents (about 4.5 MB and 145 MB as sent; a countries copy of 2026 is 33 MB decoded): 4 listings and about 152 replays. The run of 2026-11-13 over 45 of those copies gave the same weeks a full run gives, 526,840 first versions (10,920 global, 515,920 countries), plus 15,693 later versions; a full run adds the versions of the copies it skipped, and Gaps for the six cut countries copies and the weeks after the last copy.
+- `filter` (the sample only): `weeks` and `countries`; each whole copy is also saved cut to those weeks (and, in the countries file, countries) as `filtered/<served>/<file>`, every kept line unchanged, with the copy's headers less its encoding and length; its URL is the copy's plus `#filtered=<the cut>`. The selection then lists the filtered copies.
+- `SAMPLE`: both series, capture windows 2021-11-16..2021-12-15 and 2023-06-15..25, filtered to weeks 2021-07-04, 2021-10-31, 2021-11-14, 2021-11-21 and 2023-06-18 and countries AT and US: the launch copies (old list names), the 2021-11-30 copy (week 2021-11-21, six days late), the cut copy of 2021-12-08 (a Gap), the renamed copy of 2021-12-14 (Austria's corrected #10), Bloodshot's revised hours (5,590,000 at launch, 5,600,000 on 2021-12-08), and the week views begin (Extraction 2: 88,400,000 hours, 42,800,000 views, open at the end of Tuesday 2023-06-20 PDT). 406 Records, 1 Gap.
+
+### Copies compared
+
+Read on 2026-11-13 in four capture windows (2021-11-16..2022-09-10, 2023-05-20..06-25, 2024-09-20..10-10, 2026-09-20..10-31): 22 global and 23 countries copies, plus three countries captures cut at 1 MiB (2021-12-08, 2022-05-28, 2022-08-17; their last lines have 3, 5 and 7 of 8 fields) and one the Archive would not serve (`20241007115210`, listed at 2.0 MB where its neighbours are 3.1 MB). The other three short captures in the listings (2022-10-04, 2022-12-02, 2023-04-02, 165-168 KB as stored) were not read.
+
+- Global: between consecutive copies read, 414 rows changed (61 titles, 350 season titles, 39 hours, all of the hours on 2021-12-08); 89 of the 800 launch rows differ in the copy of 2026-09-23.
+- Countries: 15,279 rows changed (2,859 titles, 13,978 season titles, and 715 weeks-in-Top-10 counts, all on 2021-12-14); 2,538 of the 37,600 launch rows differ in the copy of 2026-10-25. Season titles are relabelled in bulk (`Ray: Season 1` became `Ray: Limited Series`; 7,457 rows in the copy of 2024-09-21).
+- Countries per week: 94 through 2022-02-27, then 93 (Russia). Every copy read lists ranks 1-10 once per list.
+
+## License and use
+
+- `license_tag` is `netflix:top10-public-download` on every Record.
+- Netflix publishes both TSVs for anyone to download from its Top 10 site, with no terms of their own; the terms link of the Tudum site returned 404 on 2026-10-29. We follow that practice and add no limit of our own: all seven internal uses in [DATA-LICENSES.md](../../../../DATA-LICENSES.md) are allowed (the full tables, decided 2026-10-27).
+- Obligations: keep each row's capture URL and `since`; do not present a row flagged `revised_not_first_print` as the week's first print.
+
+## Gaps and limits
+
+- `copy_incomplete:<why>`: a capture whose body is not the whole table (from `acquire`, which does not save it: the crawler cut six countries copies at 1 MiB, mid-row), or a copy that lacks a list of the copy before it (from the Adapter). Neither is a snapshot: a cut copy would delete every row it misses and print its cut last row as a version.
+- `copy_unreadable:<why>`: a saved copy whose header is not one in `HEADERS` (`new layout: ...`; `acquire` keeps such a copy when it is whole, so adding the header needs no new download), a short line, a value that does not read or a list without ranks 1-10.
+- `copy_written_before_its_weeks:<why>`: a copy whose origin `Last-Modified` falls before the day its newest week was published. The file contradicts itself, and its date would make its late first versions look like first prints. No copy read does this.
+- `copy_not_served`: a listed capture the Archive would not serve whole or whose bytes did not match the listing's digest.
+- `week_not_captured:<series>|<week>`: a week published by the last selected day that no accepted copy holds.
+- `capture_missing`: a listing or copy the selection names is not in the raw root.
+- Not built: the Top 10 pages (`top10.netflix.com`, 256 capture days 2021-11-16..2023-05-31; `netflix.com/tudum/top10` and its country pages, 454 days 2023-06-06..2026-10-13). They would give first prints of the weeks whose first TSV copy is late (all 52 weeks of 2025 in the countries file) and show a week a capture taken after its gate still lacks. That needs a reader for each page era and about 710 replays of about 2 MB each; until then no week is delayed beyond its gate, and late first copies carry `revised_not_first_print`.

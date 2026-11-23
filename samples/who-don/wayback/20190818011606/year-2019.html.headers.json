@@ -1,0 +1,19 @@
+{
+ "content-length": "75049",
+ "content-type": "text/html",
+ "memento-datetime": "Sun, 18 Aug 2019 01:16:06 GMT",
+ "x-archive-orig-access-control-allow-origin": "*",
+ "x-archive-orig-cache-control": "public, max-age=720, s-maxage=720",
+ "x-archive-orig-connection": "close",
+ "x-archive-orig-content-length": "75049",
+ "x-archive-orig-date": "Sun, 18 Aug 2019 01:16:07 GMT",
+ "x-archive-orig-server": "Microsoft-IIS/10.0",
+ "x-archive-orig-vary": "Accept-Encoding,Host",
+ "x-archive-orig-via": "1.1 8ad5a9cbb864898c238f716c1a12623d.cloudfront.net (CloudFront)",
+ "x-archive-orig-x-amz-cf-id": "7f1PoYHz8ZRfpFN62RW5gDUN-yaWvHsJDBi4p2GSqhHYkQI4z0HSUg==",
+ "x-archive-orig-x-amz-cf-pop": "IAD89-C2",
+ "x-archive-orig-x-aspnet-version": "4.0.30319",
+ "x-archive-orig-x-cache": "Miss from cloudfront",
+ "x-archive-orig-x-sf-processing": "51",
+ "x-archive-src": "liveweb-20190818010824/live-20190818010044-wwwb-app6.us.archive.org.warc.gz"
+}

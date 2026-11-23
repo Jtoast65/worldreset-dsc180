@@ -1,0 +1,15 @@
+{
+ "bytes": 53428,
+ "kaggle_response": {
+  "content-length": "991225045",
+  "content-type": "application/zip",
+  "etag": "\"66f6ddc0575e7ee08419de67ca85b980\"",
+  "last-modified": "Wed, 09 Feb 2022 20:00:33 GMT",
+  "x-goog-generation": "1644436833606584",
+  "x-goog-hash": "crc32c=PoCwLA==, md5=ZvbdwFdefuCEGd5nyoW5gA=="
+ },
+ "member": "charts.csv",
+ "path": "kaggle/charts.zip",
+ "sha256": "5969db2a43b9e01184647dd2ae1b7f70b60cf541b35c1b67392558e4a79f53f7",
+ "url": "https://www.kaggle.com/api/v1/datasets/download/dhruvildave/spotify-charts#filtered=regions=global,us;charts=top200,viral50;days=2021-12-18..2021-12-21"
+}

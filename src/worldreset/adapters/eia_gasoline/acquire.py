@@ -8,8 +8,9 @@ from pathlib import Path
 from typing import Any
 
 from worldreset.adapters._eia.calendar import selected_days
-from worldreset.adapters._eia.wayback import capture_copies, capture_listing
+from worldreset.adapters._eia.wayback import capture_copies
 from worldreset.adapters.capture import capture_url, write_selection
+from worldreset.adapters.wayback import capture_listing
 
 ALL_SERIES = "pswrgvwall.xls"
 

@@ -27,6 +27,7 @@ SPEC = SourceSpec(
                    "parent_id": field("integer", "Parent revision identifier")},
         "time_semantics": "A revision is visible from its edit time.",
         "versions": "replace", "version_fields": ["revision_id", "parent_id"], "form": "documents",
+        "vertical": "reference",
     },
     title=title,
     shape=PayloadShape("wikitext", body_field="wikitext", url_fields=("attribution_url",)),

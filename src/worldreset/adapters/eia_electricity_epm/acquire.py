@@ -14,7 +14,7 @@ from typing import Any
 
 import httpx
 
-from worldreset.adapters._eia.wayback import capture_copy, list_copies
+from worldreset.adapters._eia.wayback import capture_copy, daily_copies
 from worldreset.adapters.capture import capture_url, load_capture, record_capture, write_selection
 from worldreset.adapters.eia_electricity_epm.adapter import (
     MONTHS,
@@ -101,9 +101,8 @@ def dating_copies(raw_root: Path, months: list[str], *, tries: int = 10) -> list
     fetches an issue. Every copy fetched is kept (it may date another issue).
     """
     last = shift(max(months), 1)
-    stamps = list_copies(PAGE_URL, start=min(months).replace("-", "") + "01",
-                         end=f"{last.replace('-', '')}{calendar.monthrange(int(last[:4]), int(last[5:]))[1]:02d}",
-                         collapse="timestamp:8")
+    stamps = daily_copies(PAGE_URL, start=min(months).replace("-", "") + "01",
+                          end=f"{last.replace('-', '')}{calendar.monthrange(int(last[:4]), int(last[5:]))[1]:02d}")
     saved: list[str] = []
     for month in months:
         key, data_month = month.replace("-", ""), shift(month, -2)

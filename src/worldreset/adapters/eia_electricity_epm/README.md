@@ -4,7 +4,7 @@ The U.S. Energy Information Administration's Electric Power Monthly (EPM): month
 
 ## Records
 
-- Scope of the first version (Xinyue's review, 2026-10-28), the tables the questions use; the rest come later:
+- Scope of the first version (the plan review, 2026-10-28), the tables the questions use; the rest come later:
   - prices: 5.3 (average retail price by sector, monthly and annual), 5.6.A (by state, the data month and a year earlier), 5.6.B (by state, year to date);
   - sales: 5.4.A (by state and sector, the month), 5.4.B (year to date);
   - generation: 1.1 (net generation by energy source, all sectors);

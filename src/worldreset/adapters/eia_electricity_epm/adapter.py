@@ -52,7 +52,7 @@ MONTHS = ["january", "february", "march", "april", "may", "june", "july", "augus
 # EPM prints September as "Sept" in its period rows.
 _MONTH_NUMBER = {name: number for number, name in enumerate(MONTHS, 1)} | {"sept": 9}
 _MONTH_NAME = "|".join(_MONTH_NUMBER)
-# Xinyue's first-version scope: prices (5.3, 5.6.A/B), sales (5.4.A/B), generation by source
+# The first version's scope (plan review, 2026-10-28): prices (5.3, 5.6.A/B), sales (5.4.A/B), generation by source
 # (1.1), capacity additions and retirements (every 6.x table).
 SCOPE = re.compile(r"Table_(1_01|5_03|5_04_[AB]|5_06_[AB]|6_\d{2}(?:_[A-Z])?)\.xlsx", re.IGNORECASE)
 LISTING_HEADER = ("Year", "Month", "Entity ID")

@@ -36,6 +36,7 @@ SPEC = SourceSpec(
                    "amendment_of": field("string", "Accession of the amended filing")},
         "time_semantics": "Visible at acceptance.",
         "versions": "amend", "form": "documents", "cover_page": True,
+        "vertical": "documents",
     },
     title=title,
     shape=PayloadShape("html", body_field="primary_html", url_fields=("primary_url",)),

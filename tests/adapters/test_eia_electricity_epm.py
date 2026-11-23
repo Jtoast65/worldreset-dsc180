@@ -334,7 +334,7 @@ def test_dating_copies_walk_past_the_issue_month_to_the_copy_naming_its_data_mon
              "20220702105225": PAGE_2022_MAY, "20220705181529": PAGE_2022_MAY, "20220708220543": PAGE_2022_JULY,
              "20220709000000": PAGE_2022_JULY}
     fetched: list[str] = []
-    monkeypatch.setattr(acquire, "list_copies", lambda *args, **kwargs: sorted(shows))
+    monkeypatch.setattr(acquire, "daily_copies", lambda *args, **kwargs: sorted(shows))
 
     def capture_copy(raw_root: Path, url: str, stamp: str, name: str) -> str:
         fetched.append(stamp)

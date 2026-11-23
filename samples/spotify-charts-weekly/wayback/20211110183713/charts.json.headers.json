@@ -1,0 +1,18 @@
+{
+ "content-length": "76435",
+ "content-type": "application/json",
+ "memento-datetime": "Wed, 10 Nov 2021 18:37:13 GMT",
+ "x-archive-orig-alt-svc": "clear",
+ "x-archive-orig-content-length": "76435",
+ "x-archive-orig-date": "Wed, 10 Nov 2021 18:37:13 GMT",
+ "x-archive-orig-grpc-accept-encoding": "gzip,x-snappy-framed",
+ "x-archive-orig-grpc-encoding": "identity",
+ "x-archive-orig-grpc-status": "0",
+ "x-archive-orig-server": "envoy",
+ "x-archive-orig-strict-transport-security": "max-age=31536000",
+ "x-archive-orig-vary": "Accept-Encoding",
+ "x-archive-orig-via": "HTTP/2 edgeproxy, 1.1 google",
+ "x-archive-orig-x-content-type-options": "nosniff",
+ "x-archive-orig-x-envoy-upstream-service-time": "10",
+ "x-archive-src": "archiveteam_urls_20211110184054_48d3e477/urls_20211110184054_48d3e477.1606352862.megawarc.warc.zst"
+}

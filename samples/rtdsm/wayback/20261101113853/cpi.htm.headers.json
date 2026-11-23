@@ -1,0 +1,19 @@
+{
+ "content-encoding": "gzip",
+ "content-length": "29868",
+ "content-type": "text/html",
+ "memento-datetime": "Sun, 01 Nov 2026 11:38:53 GMT",
+ "x-archive-orig-alt-svc": "h3=\":443\"; ma=93600",
+ "x-archive-orig-connection": "keep-alive",
+ "x-archive-orig-content-length": "29868",
+ "x-archive-orig-content-security-policy": "frame-ancestors https://*.bls.gov",
+ "x-archive-orig-cross-origin-opener-policy": "same-origin",
+ "x-archive-orig-date": "Sun, 01 Nov 2026 11:38:53 GMT",
+ "x-archive-orig-p3p": "CP=\"NOI DSP COR NID CURaADMa OUR STP\"",
+ "x-archive-orig-pool-info": "WP2",
+ "x-archive-orig-strict-transport-security": "max-age=31536000 ; includeSubDomains ; preload",
+ "x-archive-orig-vary": "Accept-Encoding",
+ "x-archive-orig-x-frame-options": "ALLOW-FROM https://www.bls.gov",
+ "x-archive-orig-x-xss-protection": "1; mode=block",
+ "x-archive-src": "spn2-20261101113809/spn2-20261101065246-wwwb-spn18.us.archive.org-8002.warc.gz"
+}

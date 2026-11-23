@@ -29,6 +29,7 @@ SPEC = SourceSpec(
                    "release_date": field("string", "Nominal release date", fmt="date")},
         "time_semantics": "Originals at their release time; a correction from its earliest public copy.",
         "versions": "replace", "version_fields": ["version"], "form": "documents",
+        "vertical": "documents",
     },
     title=title,
     # The narrative section is the text; the native table is shown as values.

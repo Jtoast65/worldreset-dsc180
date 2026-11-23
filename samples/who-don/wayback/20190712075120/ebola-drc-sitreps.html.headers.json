@@ -1,0 +1,20 @@
+{
+ "content-length": "94926",
+ "content-type": "text/html",
+ "memento-datetime": "Fri, 12 Jul 2019 07:51:20 GMT",
+ "x-archive-orig-accept-ranges": "bytes",
+ "x-archive-orig-access-control-allow-origin": "*",
+ "x-archive-orig-cache-control": "public, max-age=360, s-maxage=360",
+ "x-archive-orig-connection": "keep-alive",
+ "x-archive-orig-content-length": "94926",
+ "x-archive-orig-date": "Fri, 12 Jul 2019 07:51:20 GMT",
+ "x-archive-orig-server": "Microsoft-IIS/10.0",
+ "x-archive-orig-vary": "Accept-Encoding,Host",
+ "x-archive-orig-via": "1.1 f28e24fc77d1445f54200a346eb5a04f.cloudfront.net (CloudFront)",
+ "x-archive-orig-x-amz-cf-id": "zA7ysoVPiHaOckw_zMcOP3Yh5O3LXeMeI4k_r2luQqrCbvNMRpeD2w==",
+ "x-archive-orig-x-amz-cf-pop": "AMS50",
+ "x-archive-orig-x-aspnet-version": "4.0.30319",
+ "x-archive-orig-x-cache": "Miss from cloudfront",
+ "x-archive-orig-x-sf-processing": "56",
+ "x-archive-src": "archiveteam_archivebot_go_20190712130001/primepatriot.com-inf-20190711-145540-5de6i-00018.warc.gz"
+}

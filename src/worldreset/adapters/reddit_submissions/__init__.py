@@ -35,6 +35,7 @@ SPEC = SourceSpec(
         "time_semantics": "Visible from its creation time, or from its last edit when the archived "
                           "text is an edited version.",
         "versions": "replace", "version_fields": ["edited_at"], "form": "documents",
+        "vertical": "discussion",
     },
     title=title,
     # A submission's title leads its chunks; a link submission has no text of its own.

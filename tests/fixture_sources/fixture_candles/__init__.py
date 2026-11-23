@@ -28,6 +28,7 @@ SPEC = SourceSpec(
                    "open_time": field("datetime", "Candle opening time; use {from, to} for a range")},
         "time_semantics": "Each candle is visible at its close.",
         "versions": None, "form": "table",
+        "vertical": "markets",
         # Every value a row's question needs; the close time is the open time plus the interval.
         "table": {"columns": [("open_time", "open_time"), ("open", "open"), ("high", "high"),
                               ("low", "low"), ("close", "close"), ("volume_btc", "volume_base"),

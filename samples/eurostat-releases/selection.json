@@ -1,0 +1,36 @@
+{
+  "feed_pages": [
+    1
+  ],
+  "start_day": "2026-01-01",
+  "end_day": "2026-03-31",
+  "codes": [
+    "2-07012026-ap",
+    "2-19012026-ap",
+    "2-04022026-ap",
+    "2-25022026-ap"
+  ],
+  "documents": true,
+  "hicp": [
+    "2025-12",
+    "2026-01"
+  ],
+  "originals": [
+    {
+      "month": "2025-12",
+      "release": "FIN",
+      "node": "36f02bee-bccd-4578-b4f4-7fc0ad2f4718",
+      "format": "xlsx"
+    },
+    {
+      "month": "2026-01",
+      "release": "FIN",
+      "node": "b577b288-a161-49ae-8b2b-88f0a750f807",
+      "format": "eurobase"
+    }
+  ],
+  "filter": true,
+  "copies": {
+    "2-04022026-ap": "wayback/20260204102444/2-04022026-ap.html"
+  }
+}

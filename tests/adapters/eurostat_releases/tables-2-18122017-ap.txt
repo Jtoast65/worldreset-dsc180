@@ -1,0 +1,63 @@
+# The tables of 2-18122017-ap's EN PDF as pypdf reads its text layer (2-18122017-AP-EN.pdf): the areas table and
+# the euro area aggregates table, cut from the title line to the last row; non-ASCII characters
+# (the per mille sign) dropped. Everything else, the press office's contact box naming staff
+# included, is left out.
+Inflation rates (%) measured by the HICP
+
+Annual rate
+Monthly
+rate
+Nov 16 Jun 17 Jul 17 Aug 17 Sep 17 Oct 17 Nov 17  Nov 17
+Euro area 0.6 1.3 1.3 1.5 1.5 1.4 1.5  0.1
+EU 0.6 1.5 1.5 1.7 1.8 1.7 1.8  0.1
+Belgium 1.7 1.5 1.8 2.0 2.0 1.8 2.1  0.2
+Bulgaria -0.8 1.1 0.6 0.7 1.3 1.5 1.9  0.3
+Czech Republic 1.6 2.4 2.4 2.4 2.5 2.8 2.5  0.1
+Denmark 0.1 0.4 1.5 1.5 1.6 1.4 1.3  -0.3
+Germany 0.7 1.5 1.5 1.8 1.8 1.5 1.8  0.3
+Estonia 1.4 3.1 3.9 4.2 3.9 4.0 4.5  0.4
+Ireland -0.2 -0.6 -0.2 0.4 0.2 0.5 0.5  -0.1
+Greece -0.2 0.9 0.9 0.6 1.0 0.5 1.1  -0.9
+Spain 0.5 1.6 1.7 2.0 1.8 1.7 1.8  0.3
+France 0.7 0.8 0.8 1.0 1.1 1.2 1.2  0.1
+Croatia 0.2 1.1 1.2 1.5 1.6 1.6 1.6  -0.1
+Italy 0.1 1.2 1.2 1.4 1.3 1.1 1.1  -0.2
+Cyprus -0.8 0.9 -0.1 0.5 0.1 0.4 0.2  -1.2
+Latvia 1.2 3.1 2.6 3.2 3.0 2.7 2.7  0.1
+Lithuania 1.1 3.5 4.1 4.6 4.6 4.2 4.2  0.3
+Luxembourg 0.6 1.5 1.8 2.3 2.0 2.0 2.0  0.0
+Hungary 1.1 2.0 2.2 2.7 2.5 2.2 2.6  0.3
+Malta 0.8 1.0 1.2 1.2 1.2 1.5 1.5  -2.3
+Netherlands 0.4 1.0 1.5 1.5 1.4 1.3 1.5  -0.4
+Austria 1.5 2.0 2.0 2.1 2.5 2.4r 2.4  0.1
+Poland 0.2 1.3 1.4 1.4 1.6 1.6 2.0  0.4
+Portugal 0.5 1.0 1.0 1.3 1.6 1.9 1.8  -1.1
+Romania -0.2 0.7 0.9 0.6 1.3 2.0 2.6  0.6
+Slovenia 0.7 0.9 1.2 1.4 1.4 1.3 1.4  0.3
+Slovakia -0.2 1.0 1.5 1.6 1.8 1.8 2.1  0.3
+Finland 0.6 0.9 0.6 0.8 0.8 0.5 0.9  0.3
+Sweden 1.3 1.8 2.3 2.2 2.2 1.7 1.9  0.2
+United Kingdom 1.2 2.6 2.6 2.9 3.0 3.0 3.1  0.3
+Iceland 0.6 -2.6 -1.9 -2.6 -2.7 -1.2 -2.2  -1.8
+Norway 3.9 1.9 1.4 1.3 1.6 1.0 1.0  0.3
+Switzerland -0.2 0.4 0.6 0.5 0.8 0.8 0.8  -0.3
+Euro area inflation rates (%), selected aggregates
+
+Weight
+() Annual rate
+Monthly
+rate
+2017 Nov 16 Jun 17 Jul 17 Aug 17 Sep 17 Oct 17 Nov 17 Nov 17
+All-items HICP 1000.0 0.6 1.3 1.3 1.5 1.5 1.4 1.5  0.1
+All-items excluding:
+> energy 904.7 0.8 1.2 1.2 1.2 1.3 1.2 1.2  -0.1
+> energy, unprocessed food 829.5 0.8 1.2 1.3 1.3 1.3 1.1 1.1  -0.1
+> energy, food, alcohol & tobacco 708.8 0.8 1.1 1.2 1.2 1.1 0.9 0.9  -0.1
+> energy, seasonal food 864.3 0.8 1.2 1.3 1.3 1.3 1.1 1.1  -0.1
+> tobacco 976.3 0.5 1.2 1.3 1.5 1.5 1.3 1.5  0.1
+Food, alcohol & tobacco 195.9 0.7 1.4 1.4 1.4 1.9 2.3 2.2  0.2
+> processed food, alcohol & tobacco 120.8 0.7 1.6 1.9 2.0 2.0 2.1 2.1  0.3
+> unprocessed food 75.1 0.7 1.0 0.6 0.6 1.5 2.8 2.4  0.0
+Energy 95.3 -1.1 1.9 2.2 4.0 3.9 3.0 4.7  1.5
+Non-energy industrial goods 263.1 0.3 0.4 0.5 0.5 0.5 0.4 0.4  0.1
+Services 445.7 1.1 1.6 1.6 1.6 1.5 1.2 1.2  -0.3

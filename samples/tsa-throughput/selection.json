@@ -1,0 +1,72 @@
+{
+  "captures": [
+    [
+      "2020-03-21",
+      "2020-03-21"
+    ],
+    [
+      "2021-01-15",
+      "2021-01-15"
+    ],
+    [
+      "2025-12-28",
+      "2026-01-05"
+    ]
+  ],
+  "days": [
+    [
+      "2019-03-21",
+      "2019-03-21"
+    ],
+    [
+      "2019-07-01",
+      "2019-07-01"
+    ],
+    [
+      "2019-12-31",
+      "2020-01-03"
+    ],
+    [
+      "2020-03-19",
+      "2020-03-19"
+    ],
+    [
+      "2020-06-29",
+      "2020-06-29"
+    ],
+    [
+      "2020-12-30",
+      "2021-01-01"
+    ],
+    [
+      "2025-12-22",
+      "2025-12-31"
+    ]
+  ],
+  "listings": [
+    "wayback/cdx-passenger-throughput-20200321-20200321.json",
+    "wayback/cdx-passenger-volumes-20200321-20200321.json",
+    "wayback/cdx-passenger-volumes-2019-20200321-20200321.json",
+    "wayback/cdx-passenger-throughput-20210115-20210115.json",
+    "wayback/cdx-passenger-volumes-20210115-20210115.json",
+    "wayback/cdx-passenger-volumes-2019-20210115-20210115.json",
+    "wayback/cdx-passenger-volumes-2020-20210115-20210115.json",
+    "wayback/cdx-passenger-throughput-20251228-20260105.json",
+    "wayback/cdx-passenger-volumes-20251228-20260105.json",
+    "wayback/cdx-passenger-volumes-2019-20251228-20260105.json",
+    "wayback/cdx-passenger-volumes-2020-20251228-20260105.json",
+    "wayback/cdx-passenger-volumes-2021-20251228-20260105.json",
+    "wayback/cdx-passenger-volumes-2025-20251228-20260105.json"
+  ],
+  "copies": [
+    "wayback/20200321020324/passenger-throughput.html",
+    "wayback/20200321030920/passenger-throughput.html",
+    "wayback/20200321211909/passenger-throughput.html",
+    "wayback/20210115143158/passenger-throughput.html",
+    "wayback/20251228040213/passenger-volumes.html",
+    "wayback/20260105211550/passenger-volumes.html",
+    "wayback/20251230031558/passenger-volumes-2019.html",
+    "wayback/20260102170416/passenger-volumes-2025.html"
+  ],
+  "unserved": []
+}

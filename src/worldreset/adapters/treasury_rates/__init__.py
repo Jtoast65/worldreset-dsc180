@@ -28,6 +28,9 @@ SPEC = SourceSpec(
         },
         "time_semantics": "Each rate is visible at 18:00 New York time on its rate date.",
         "versions": None, "form": "table",
+        # One card per tenor: its last row in table order is the latest rate date.
+        "vertical": "statistics",
+        "naming": {"key": ["tenor"], "label": "US Treasury {tenor} par yield"},
         "table": {"columns": [("rate_date", "rate_date"), ("tenor", "tenor"), ("value", "value"),
                               ("kind", "kind")],
                   "constants": ["unit"], "order": ["rate_date", "tenor"]},

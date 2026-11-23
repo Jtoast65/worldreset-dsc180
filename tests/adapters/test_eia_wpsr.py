@@ -15,10 +15,10 @@ from typing import Any
 import httpx
 import pytest
 
-from worldreset.adapters._eia import wayback
 from worldreset.adapters.capture import record_capture
 from worldreset.adapters.eia_wpsr.acquire import acquire
 from worldreset.adapters.eia_wpsr.adapter import EiaWpsrAdapter
+from worldreset.adapters.wayback import CDX, LISTING_FIELDS
 from worldreset.core.models import AdapterRun, Record
 
 CAPTURED = datetime(2026, 10, 28, tzinfo=UTC)
@@ -301,13 +301,16 @@ def test_a_row_that_does_not_fit_its_header_is_a_gap(tmp_path: Path) -> None:
     assert run.raw_only_rows == 1
 
 
+@pytest.mark.usefixtures("archive_clock")
 def test_a_wayback_copy_the_archive_will_not_serve_is_a_gap(tmp_path: Path, monkeypatch) -> None:
     """acquire.py keeps a listed copy it could not fetch in ``schedules``; the Adapter records a
     Gap for it instead of silently reading one copy fewer."""
     def answer(request: httpx.Request) -> httpx.Response:
         url = str(request.url)
-        if url.startswith(wayback.CDX):
-            return httpx.Response(200, text=json.dumps([["timestamp"], ["20251228152631"], ["20260118223951"]]))
+        if url.startswith(CDX):
+            return httpx.Response(200, text=json.dumps([
+                LISTING_FIELDS, ["20251228152631", SCHEDULE_URL, "A" * 32, "200", "9000"],
+                ["20260118223951", SCHEDULE_URL, "B" * 32, "200", "9000"]]))
         if url == _copy_url("20251228152631"):
             return httpx.Response(200, text=COPIES["20251228152631"][1])
         if url == SCHEDULE_URL:
@@ -320,7 +323,6 @@ def test_a_wayback_copy_the_archive_will_not_serve_is_a_gap(tmp_path: Path, monk
     monkeypatch.setattr(httpx, "Client",
                         lambda **options: client(transport=httpx.MockTransport(answer), **options))
     monkeypatch.setattr(httpx, "get", lambda url, **options: httpx.Client().get(url, **options))
-    monkeypatch.setattr(wayback, "PAUSE_SECONDS", 0)
     selection = acquire(tmp_path, {"issues": ["2025_12_29"], "tables": ["1"], "wayback": True})
     assert selection["schedules"][1:] == ["wayback/20251228152631/schedule.php",
                                           "wayback/20260118223951/schedule.php"]
