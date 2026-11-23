@@ -39,6 +39,7 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `eia-wpsr` | 69 KB | 164 | 0 | 2025-12-29T22:00:00Z .. 2025-12-31T15:30:00Z | a Monday 17:00 exception and a Wednesday 10:30 issue; week 12-19 in both issues (837.8 in the one-decimal table 1 of 12-29, 837.793 in the next issue's prior-week column: precision, not a revision); a CSV with two blocks; region rows under the row they break down (table 4's PADDs and Cushing under `Commercial (Excluding SPR)`) |
 | `eia-steo` | 1.3 MB | 1,934 | 0 | 2025-01-14T17:15:00Z (all) | an issue opening at 12:15 New York on the release day a Wayback copy of EIA's page states; a correction notice that did not replace the workbook; history and forecast in one issue |
 | `eia-electricity-930-daily` | 343 KB | 10 | 0 | 2025-03-08T15:00:00Z .. 2025-03-12T14:00:00Z | US48 and AVA daily demand across the spring clock change (a 23-hour day); 10:00 New York in EST and EDT; AVA's life read from EIA's reference tables; the About page the gate cites |
+| `billboard-charts` | 35 KB | 302 | 0 | 2023-12-06T04:59:59.999999Z .. 2024-01-19T15:19:05Z | each chart week read at every re-host commit that changed it: the Billboard 200 of 2023-12-09, whose #200 Billboard fixed a day after posting (Metallica, then Olivia Rodrigo at the fix's commit time), and the Hot 100 of 2024-01-20, an MLK week posted on Wednesday, with a title fix two days later |
 | `eia-electricity-epm` | 612 KB | 3,917 | 0 | 2026-09-25T03:59:59.999999Z .. 2026-10-24T03:59:59.999999Z | two issues dated by Wayback copies of the EPM page; July 2026's first print and revision; year-to-date rows and 6.1's windows named by month; a planned retirement that moves and 13 that leave (tombstones) |
 | `rtdsm` | 880 KB | 23 | 0 | 2025-10-24T12:30:00Z .. 2025-12-18T13:30:00Z | PCPI vintages 2025M10 (newest month 2025:09, which BLS's archive page dates 2025-10-24: 08:30 EDT), 2025M11 (adds no month, no Record) and 2025M12 (November's CPI at 08:30 EST, and October 2025 as a `not_published` Record citing BLS's "Not published" line); the diagonal check against `pcpi_first_second_third.xlsx` |
 | `who-don` | 1.62 MB | 15 | 0 | 2017-01-26T23:59:59.999999Z .. 2026-05-17T23:59:59.999999Z | notices per time-rule branch (lag 0, re-created and captured on its display day, re-created and opened at DateCreated), pre-migration notices dated by their earliest evidence (an old page captured on its day; two opened at their old page's `DC.date.published`, 2019-DON176 a day after the date it prints; a date-only stamp that restates the printed date, 2019-DON169, opened at its first listing instead), stamps at Geneva midnight opened at the end of their Geneva date (the `2020-DON286` pair on 9 July, 2026-DON602, the 14 June 2019 press conference) unless captured on their UTC date (the Ebola DRC end), an OverrideTitle without its TitleSuffix, an empty DonId, a PHEIC declaration captured on its day under its pre-2020 URL, two statements sharing one UrlName, and a speech captured the same day |
@@ -52,7 +53,7 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `rotten-tomatoes-scores` | 434 KB | 10 | 0 | 2017-06-10T15:30:39Z .. 2025-11-07T09:09:18Z | a film page in each score block layout, 2017–2025, each cut to the parts about the film: The Mummy's 2017 panel (Tomatometer 17, not Certified Fresh, beside an audience meter of 45); Dunkirk's late-2018 panel and its 2024-05-01 scorecard, whose JSON-LD rates the audience score, not the Tomatometer; Tenet's verified audience score of 2020; Oppenheimer the evening before release (no audience score) and on its first three days, each a version; its 2024-06-03 page, which also lists The Batman's audience score 87 beside its own 91; 2025-11-07, gzip-encoded on the wire, with the audience score's certified badge |
 | `cbo-projections-archive-budget` | 2.9 MB | 10,188 | 1: `values_before_correction_not_archived` | 2020-03-20T03:59:59.999999Z .. 2023-10-17T03:59:59.999999Z | three 51118 budget files, each opening at the end of the day its report's page (a Wayback copy, the publication the first sheet names) prints: 2020-03 (tables numbered 1 to 6, an "adjusted" sheet, a report of 2020-03-19 in a file named for March); 2021-02, whose note restores Table 1-6 on 2021-03-11, so that table opens then and the rest at the report day; 2023-05 and its later copy, whose note of 2023-10-16 corrects two fund names in Supplemental Table 2 (the line called Coronavirus Relief Fund: 17.598, then 6.0; 14 tombstones retract the wrong name "Coronavirus State and Local Fiscal Recovery Funds"); sections nested by indent, totals filed under the group they sum |
 | `cbo-projections-archive-economic` | 311 KB | 12,810 | 3: `values_before_correction_not_archived` | 2020-02-05T04:59:59.999999Z .. 2025-09-13T03:59:59.999999Z | 51135-2020-01, whose first copy's note of 2020-02-04 names no table, so the whole file opens at its end and the week from the report day is a Gap per sheet; 51135-2025-09, first archived five months after its report and written on the report day, opening at the end of that day; the growth and %-of-GDP rows under each variable; actual or projected from the cell shading |
-| total | 21.1 MB (11.3 MB gzipped) | 68,137 | 25 | | |
+| total | 21.3 MB (11.3 MB gzipped) | 68,439 | 25 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
 reasons.
@@ -76,6 +77,11 @@ sections give the exact requests.
   it and records each cut day as a Gap (`day_file_subsampled`), so the run claims no complete
   day. `NOTICE` names the dataset, its license and the change. Cutting again with the locked
   pyarrow (25.0.1 in `uv.lock`) gives byte-identical files.
+- `billboard-charts`: 4 files from github.com/utdata/rwd-billboard-data, each chart week's
+  `data-scraped/<chart>/<year>/<week>.csv` at every commit that changed it, downloaded from
+  raw.githubusercontent.com at that commit (the exact request is in each sidecar):
+  `billboard-200/2023-12-09` at `19017c2` and `a09071d`, `hot-100/2024-01-20` at `f1bf6cd` and
+  `bf7aac8`.
 - `reddit-submissions` and `reddit-comment-bundles`: one bounded capture of the Arctic Shift API
   (`https://arctic-shift.photon-reddit.com/api/{posts|comments}/search`, 100 items a page in
   ascending `created_utc`), made 2026-10-11T10:14Z by the former single `reddit` Source's
@@ -283,6 +289,9 @@ of `samples/`.
   (free use, reproduced accurately, the ECB cited as the source).
 - `ecb-fx`: the ECB's reference rates, free to reuse with the source cited ("Source: ECB
   statistics"), reproduced accurately, and saying when they were changed.
+- `billboard-charts`: Billboard chart facts acquired from utdata. Its MIT licence covers the
+  re-host's code only. All seven internal uses are approved. Public materials may cite individual
+  facts. Publishing complete charts requires separate approval. [Source card](../src/worldreset/adapters/billboard_charts/README.md)
 - `ecb-spf`: the ECB's survey data, free to reuse with the ECB cited as the source; the
   consensus values are our averages of its anonymous replies, which we say.
 - `who-don`: listing fields from the WHO website under its
