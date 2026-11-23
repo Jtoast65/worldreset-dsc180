@@ -42,6 +42,8 @@ SPEC = SourceSpec(
                           "re-host recorded it.",
         "versions": "replace", "form": "table",
         "vertical": "records",
+        # Different artists can chart with the same title, and an album can share a song's name.
+        "naming": {"key": ["chart", "title", "performer"], "label": "{title} by {performer} ({chart})"},
         "table": {"columns": [("chart", "chart"), ("week", "chart_week"), ("rank", "rank"),
                               ("title", "title"), ("performer", "performer"),
                               ("last week", "last_week"), ("peak", "peak_pos"),
@@ -49,5 +51,5 @@ SPEC = SourceSpec(
                   "constants": [], "order": ["chart", "chart_week", "rank"]},
     },
     title=title,
-    shape=PayloadShape("values", url_fields=("provenance.url",)),
+    shape=PayloadShape("values", url_fields=("provenance.url",), title_field="title"),
 )
