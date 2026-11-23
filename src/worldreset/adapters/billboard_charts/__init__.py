@@ -41,6 +41,7 @@ SPEC = SourceSpec(
                           "holiday); a fix Billboard made later is visible from the time the "
                           "re-host recorded it.",
         "versions": "replace", "form": "table",
+        "vertical": "records",
         "table": {"columns": [("chart", "chart"), ("week", "chart_week"), ("rank", "rank"),
                               ("title", "title"), ("performer", "performer"),
                               ("last week", "last_week"), ("peak", "peak_pos"),
