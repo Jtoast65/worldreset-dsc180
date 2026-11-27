@@ -29,6 +29,7 @@ SPEC = SourceSpec(
                    "capture_day": field("string", "Archive capture day", fmt="date")},
         "time_semantics": "Visible at the end of its UTC capture day; the publisher's claimed date is in the title.",
         "versions": None, "form": "documents",
+        "vertical": "news",
     },
     title=title,
     # The article body is plain text; dense chunks lead with its own headline.

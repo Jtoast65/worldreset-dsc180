@@ -39,6 +39,11 @@ SPEC = SourceSpec(
         "time_semantics": "Each issue is visible on its release day at 12:15 New York; a repost "
                           "from the time its correction notice states.",
         "versions": "replace", "version_fields": ["issue_month"], "form": "table",
+        # An issue prints measured months and projected ones. The projections are EIA's
+        # forecasts, so hiding the forecasts vertical hides them and keeps the history; the
+        # payload kind tells the two apart, and a series has one card of each.
+        "vertical": "statistics", "vertical_of": {"forecast": "forecasts"},
+        "naming": {"key": ["payload_kind", "series"], "label": "{name}, STEO {payload_kind}"},
         # The series name is a column, not a constant: a search over several series shows each.
         "table": {"columns": [("month", "observed_month"), ("series", "series"), ("name", "name"),
                               ("value", "value"), ("kind", "kind"), ("issue", "issue_month"),

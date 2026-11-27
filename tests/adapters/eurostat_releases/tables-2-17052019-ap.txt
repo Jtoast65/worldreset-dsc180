@@ -1,0 +1,57 @@
+# The tables of 2-17052019-ap's EN PDF as pypdf reads its text layer (2-17052019-AP-EN.pdf): the areas table and
+# the euro area aggregates table, cut from the title line to the last row; non-ASCII characters
+# (the per mille sign) dropped. Everything else, the press office's contact box naming staff
+# included, is left out.
+Inflation rates (%) measured by the HICP
+Monthly
+rate
+Apr 18 Nov 18 Dec 18 Jan 19 Feb 19 Mar 19 Apr 19 Apr 19
+Euro area 1.2 1.9 1.5 1.4 1.5 1.4 1.7 0.7
+EU 1.5 2.0 1.6 1.5 1.6 1.6 1.9 0.7
+Belgium 1.6 2.9 2.2 1.8 2.0 2.2 2.0 0.2
+Bulgaria 1.7 3.0 2.3 2.3 2.4 2.8 3.1 0.6
+Czechia 1.8 1.6 1.6 2.0 2.4 2.6 2.4 0.1
+Denmark 0.7 0.7 0.7 1.2 1.1 1.2 0.9 0.3
+Germany 1.3 2.2 1.7 1.7 1.7 1.4 2.1 1.0
+Estonia 2.9 3.2 3.3 2.8 1.9 2.2 3.2 1.5
+Ireland -0.1 0.8 0.8 0.8 0.7 1.1 1.7 0.4
+Greece 0.5 1.1 0.6 0.5 0.8 1.0 1.1 1.0
+Spain 1.1 1.7 1.2 1.0 1.1 1.3 1.6 1.1
+France 1.8 2.2 1.9 1.4 1.6 1.3 1.5 0.4
+Croatia 1.4 1.3 1.0 0.6 0.8 1.1 0.8 0.6
+Italy 0.6 1.6 1.2 0.9 1.1 1.1 1.1 0.5
+Cyprus -0.3 1.6 1.0 2.1 0.8 1.1 1.2 1.3
+Latvia 2.1 2.9 2.5 2.9 2.8 2.7 3.3 0.9
+Lithuania 2.2 2.4 1.8 1.6 2.0 2.6 2.7 0.9
+Luxembourg 1.3 2.6 1.9 1.6 2.1 2.4 2.2 0.3
+Hungary 2.4 3.2 2.8 2.8 3.2 3.8 3.9 0.9
+Malta 1.4 1.4 1.2 1.0 1.3 1.3 1.7 3.0
+Netherlands 1.0 1.8 1.8 2.0 2.6 2.9 3.0 1.1
+Austria 2.0 2.3 1.7 1.7 1.4 1.7 1.7 0.3
+Poland 0.9 1.1 0.9 0.6 1.3 1.7 2.1 1.0
+Portugal 0.3 0.9 0.6 0.6 0.9 0.8 0.9 1.0
+Romania 4.3 3.2 3.0 3.2 4.0 4.2 4.4 0.7
+Slovenia 1.9 2.1 1.4 1.2 1.3 1.6 1.8 0.7
+Slovakia 3.0 2.0 1.9 2.2 2.3 2.7 2.4 0.2
+Finland 0.8 1.4 1.3 1.2 1.3 1.1 1.5 0.7
+Sweden 1.8 2.1 2.2 2.0 1.9 1.8 2.1 0.7
+United Kingdom 2.4 2.3 2.1 1.8 1.9 1.9 : :
+Iceland -0.7 1.5 2.0 1.8 1.0 1.3 3.2 1.8
+Norway 2.6 3.8 3.9 3.6 3.4 3.2 3.1 0.5
+Switzerland 0.4 1.0 0.8 0.7 0.7 0.7 1.1 0.6
+Euro area inflation rate (%), selected aggregates
+2019 Apr 18 Nov 18 Dec 18 Jan 19 Feb 19 Mar 19 Apr 19 Apr 19
+All-items HICP 1000.0 1.2 1.9 1.5 1.4 1.5 1.4 1.7 0.7
+All-items excluding:
+> energy 898.7 1.1 1.2 1.1 1.3 1.3 1.0 1.3 0.7
+> energy, unprocessed food 854.0 1.0 1.1 1.1 1.2 1.2 1.0 1.4 0.8
+> energy, food, alcohol & tobacco 708.5 0.7 0.9 0.9 1.1 1.0 0.8 1.3 0.9
+> energy, seasonal food 873.5 1.1 1.1 1.1 1.2 1.2 1.0 1.4 0.8
+> tobacco 977.4 1.1 1.8 1.4 1.3 1.4 1.3 1.7 0.7
+Food, alcohol & tobacco 190.1 2.4 1.9 1.8 1.8 2.3 1.8 1.5 0.0
+> processed food, alcohol &
+tobacco 145.4 2.5 2.0 1.7 1.8 2.1 2.0 1.7 0.2
+> unprocessed food 44.7 1.9 1.8 1.8 1.8 2.9 1.1 0.8 -0.4
+Energy 101.3 2.6 9.1 5.5 2.7 3.6 5.3 5.3 0.7
+Non-energy industrial goods 263.8 0.2 0.2 0.2 0.3 0.4 0.1 0.2 0.8
+Services 444.7 1.0 1.4 1.3 1.6 1.4 1.1 1.9 1.0

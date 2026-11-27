@@ -1,0 +1,20 @@
+{
+ "content-length": "74325",
+ "content-type": "text/html",
+ "memento-datetime": "Sun, 14 Jul 2019 18:57:12 GMT",
+ "x-archive-orig-accept-ranges": "bytes",
+ "x-archive-orig-access-control-allow-origin": "*",
+ "x-archive-orig-cache-control": "public, max-age=23, s-maxage=23",
+ "x-archive-orig-connection": "close",
+ "x-archive-orig-content-length": "74325",
+ "x-archive-orig-date": "Sun, 14 Jul 2019 18:57:12 GMT",
+ "x-archive-orig-server": "Microsoft-IIS/10.0",
+ "x-archive-orig-vary": "Accept-Encoding,Host",
+ "x-archive-orig-via": "1.1 ac2b2afd66b6aef623f9c570e5db36eb.cloudfront.net (CloudFront)",
+ "x-archive-orig-x-amz-cf-id": "HAeOQmmJUSMQdWGLqSQpb23De9Nb7UcalMr5h2BmdQLKt7PwTi14lg==",
+ "x-archive-orig-x-amz-cf-pop": "SFO5-C1",
+ "x-archive-orig-x-aspnet-version": "4.0.30319",
+ "x-archive-orig-x-cache": "Miss from cloudfront",
+ "x-archive-orig-x-sf-processing": "49",
+ "x-archive-src": "ARCHIVEIT-8937-MONTHLY-JOB944852-SEED1453559-20190714-00000/ARCHIVEIT-8937-MONTHLY-JOB944852-SEED1453559-20190714175412468-00000-h3.warc.gz"
+}

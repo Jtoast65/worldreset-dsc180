@@ -1,0 +1,12 @@
+{
+  "start_week": "2021-11-04",
+  "end_week": "2021-11-11",
+  "listing": "wayback/cdx-charts-20211104-20211125.json",
+  "copies": [
+    "wayback/20211110164754/charts.json",
+    "wayback/20211110183713/charts.json",
+    "wayback/20211111012557/charts.json",
+    "wayback/20211111120711/charts.json"
+  ],
+  "unserved": []
+}

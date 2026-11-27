@@ -1,0 +1,16 @@
+{
+ "content-type": "text/html;charset=UTF-8",
+ "memento-datetime": "Sat, 10 Jun 2017 15:30:39 GMT",
+ "x-archive-orig-cache-control": "max-age=900, public",
+ "x-archive-orig-connection": "close",
+ "x-archive-orig-content-language": "en-US",
+ "x-archive-orig-content-length": "234550",
+ "x-archive-orig-date": "Sat, 10 Jun 2017 15:30:39 GMT",
+ "x-archive-orig-server": "Apache-Coyote/1.1",
+ "x-archive-orig-set-cookie": "JSESSIONID=8B76BFAAC7C7109B71731E12923815F9; Path=/; Secure; HttpOnly",
+ "x-archive-orig-vary": "Accept-Encoding",
+ "x-archive-orig-via": "1.1 73b5e08c6138e8537ea4c8edfef5e6df.cloudfront.net (CloudFront)",
+ "x-archive-orig-x-amz-cf-id": "je-IwU_0n8s33WNEEd8EOfqq2O0uLsE3KUQzXDOANK_fO45DQ6EmDw==",
+ "x-archive-orig-x-cache": "Miss from cloudfront",
+ "x-archive-src": "liveweb-20170610145427/live-20170610145436-wwwb-app8.us.archive.org.warc.gz"
+}

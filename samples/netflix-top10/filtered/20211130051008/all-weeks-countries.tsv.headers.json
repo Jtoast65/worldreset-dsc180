@@ -1,0 +1,18 @@
+{
+ "content-type": "text/tab-separated-values",
+ "memento-datetime": "Tue, 30 Nov 2021 05:10:08 GMT",
+ "x-archive-orig-accept-ranges": "bytes",
+ "x-archive-orig-cache-control": "max-age=300",
+ "x-archive-orig-connection": "close",
+ "x-archive-orig-content-length": "2822283",
+ "x-archive-orig-date": "Tue, 30 Nov 2021 05:10:09 GMT",
+ "x-archive-orig-etag": "\"99050a8159ee74af41bcf0eddb25ec1d\"",
+ "x-archive-orig-last-modified": "Tue, 23 Nov 2021 19:41:56 GMT",
+ "x-archive-orig-server": "AmazonS3",
+ "x-archive-orig-vary": "Accept-Encoding",
+ "x-archive-orig-via": "1.1 969054bdb3a3ab0ab0c42213e2a06ed9.cloudfront.net (CloudFront)",
+ "x-archive-orig-x-amz-cf-id": "1LmdN2EpE0Q7Y9x1NlkCLpzCaBpWfjiX6Dt_LuNBUTObh6JLakiDNA==",
+ "x-archive-orig-x-amz-cf-pop": "SFO5-C3",
+ "x-archive-orig-x-cache": "RefreshHit from cloudfront",
+ "x-archive-src": "SPNOUTLINKS-20211130045406-crawl409/SPNOUTLINKS-20211130050955-03520.warc.gz"
+}

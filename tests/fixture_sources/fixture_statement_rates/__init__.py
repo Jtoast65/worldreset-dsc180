@@ -31,7 +31,10 @@ SPEC = SourceSpec(
         "fields": {"meeting": field("string", "Meeting date YYYY-MM-DD", fmt="date")},
         "time_semantics": "A statement and its decision are visible at the statement's release.",
         "versions": None, "form": "documents",
+        "vertical": "documents", "vertical_of": {"rate_decision": "statistics"},
         "table_kinds": ["rate_decision"], "table_link": "meeting",
+        # Every decision is one measure: its rows are one group, named by their kind.
+        "naming": {"key": ["payload_kind"], "label": "Policy rate target range"},
         "table": {"columns": [("meeting", "meeting"), ("lower %", "lower"), ("upper %", "upper")],
                   "constants": [], "order": ["meeting"]},
     },

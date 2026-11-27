@@ -15,10 +15,11 @@ from typing import Any
 import pytest
 from eia_workbooks import dnav_workbook
 
+from worldreset.adapters._eia import wayback as eia_wayback
 from worldreset.adapters._eia.calendar import is_business_day
-from worldreset.adapters._eia.wayback import LISTING_FIELDS, copy_time, copy_url, listing_url
 from worldreset.adapters.capture import record_capture
 from worldreset.adapters.eia_gasoline.adapter import EiaGasolineAdapter, calendar_release_day
+from worldreset.adapters.wayback import CDX, CUT_OFF_TRIES, copy_time, copy_url
 from worldreset.core.models import Record
 
 URL = "https://www.eia.gov/petroleum/gasdiesel/xls/pswrgvwall.xls"
@@ -38,9 +39,11 @@ def _capture(raw_root: Path, filename: str, url: str, body: bytes, final_url: st
 
 
 def _listing(raw_root: Path, rows: list[tuple[str, str, str]]) -> str:
-    """The Archive's listing of pswrgvwall.xls captures as acquire.py saves it."""
-    _capture(raw_root, "wayback/cdx.json", listing_url(URL, start="20170101", end="20260907"),
-             json.dumps([LISTING_FIELDS, *map(list, rows)]).encode())
+    """The Archive's listing of pswrgvwall.xls captures as acquire.py saved it before 2026-11-13,
+    with three fields: the backfill's listings have this form (the shared ``read_listing`` reads
+    it and today's five-field form alike)."""
+    _capture(raw_root, "wayback/cdx.json", f"{CDX}?url={URL}&fl=timestamp,digest,statuscode",
+             json.dumps([["timestamp", "digest", "statuscode"], *map(list, rows)]).encode())
     return "wayback/cdx.json"
 
 
@@ -218,61 +221,27 @@ def sample_records(tmp_path: Path) -> list[Record]:
     return list(EiaGasolineAdapter(tmp_path, write_sample(tmp_path)).run(run_id="sample").records)
 
 
-def test_wayback_requests_are_paced_and_retried_when_refused() -> None:
-    import httpx
-
-    from worldreset.adapters._eia import wayback
-
-    waits: list[float] = []
-    outcomes = [httpx.ConnectError("refused"), httpx.ConnectError("refused"), "copy"]
-
-    def call() -> str:
-        outcome = outcomes.pop(0)
-        if isinstance(outcome, Exception):
-            raise outcome
-        return outcome
-
-    assert wayback._politely(call, sleep=waits.append) == "copy"
-    pause, first, second = wayback.PAUSE_SECONDS, *wayback.RETRY_WAITS[:2]
-    assert waits == [pause, first, pause, second, pause]
-    # A plain 404 is not retried.
-    request = httpx.Request("GET", "https://web.archive.org/x")
-    missing = httpx.HTTPStatusError("404", request=request, response=httpx.Response(404, request=request))
-
-    def gone() -> str:
-        raise missing
-
-    waits.clear()
-    with pytest.raises(httpx.HTTPStatusError):
-        wayback._politely(gone, sleep=waits.append)
-    assert waits == [pause]
-
-
+@pytest.mark.usefixtures("archive_clock")
 @pytest.mark.parametrize(("status", "skipped"), [(404, True), (403, True), (429, False), (503, False)])
 def test_a_copy_the_archive_no_longer_serves_is_skipped_but_a_refused_one_stops_the_run(
         tmp_path: Path, monkeypatch: Any, status: int, skipped: bool) -> None:
     import httpx
 
-    from worldreset.adapters._eia import wayback
-
     def refuse(*args: Any, **kwargs: Any) -> None:
         request = httpx.Request("GET", args[2])
         raise httpx.HTTPStatusError(str(status), request=request, response=httpx.Response(status, request=request))
 
-    monkeypatch.setattr(wayback, "capture_url", refuse)
-    monkeypatch.setattr(wayback, "PAUSE_SECONDS", 0.0)
-    monkeypatch.setattr(wayback, "RETRY_WAITS", (0.0,) * 5)
+    monkeypatch.setattr(eia_wayback, "capture_url", refuse)
     if skipped:
-        assert wayback.capture_copy(tmp_path, "https://www.eia.gov/x", "20200101000000", "x.html") is None
+        assert eia_wayback.capture_copy(tmp_path, "https://www.eia.gov/x", "20200101000000", "x.html") is None
     else:
         with pytest.raises(httpx.HTTPStatusError):
-            wayback.capture_copy(tmp_path, "https://www.eia.gov/x", "20200101000000", "x.html")
+            eia_wayback.capture_copy(tmp_path, "https://www.eia.gov/x", "20200101000000", "x.html")
 
 
+@pytest.mark.usefixtures("archive_clock")
 def test_a_copy_the_archive_keeps_cutting_off_is_skipped(tmp_path: Path, monkeypatch: Any) -> None:
     import httpx
-
-    from worldreset.adapters._eia import wayback
 
     tries: list[str] = []
 
@@ -280,8 +249,6 @@ def test_a_copy_the_archive_keeps_cutting_off_is_skipped(tmp_path: Path, monkeyp
         tries.append(args[2])
         raise httpx.RemoteProtocolError("peer closed connection without sending complete message body")
 
-    monkeypatch.setattr(wayback, "capture_url", cut_off)
-    monkeypatch.setattr(wayback, "PAUSE_SECONDS", 0.0)
-    monkeypatch.setattr(wayback, "RETRY_WAITS", (0.0,) * 5)
-    assert wayback.capture_copy(tmp_path, "https://www.eia.gov/x", "20200101000000", "x.html") is None
-    assert len(tries) == wayback.CUT_OFF_TRIES
+    monkeypatch.setattr(eia_wayback, "capture_url", cut_off)
+    assert eia_wayback.capture_copy(tmp_path, "https://www.eia.gov/x", "20200101000000", "x.html") is None
+    assert len(tries) == CUT_OFF_TRIES

@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import os
+import subprocess
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+from worldreset.adapters.billboard_charts import acquire as acquisition
 from worldreset.adapters.billboard_charts.adapter import BillboardChartsAdapter, posting_day
 from worldreset.adapters.capture import record_capture
 from worldreset.adapters.registry import load_adapter
@@ -20,8 +23,18 @@ HEADER = "chart_week,current_week,title,performer,last_week,peak_pos,wks_on_char
 
 
 def _commit(raw_root: Path, chart: str, week: str, commit: str, committed_at: str,
-            rows: str, header: str = HEADER) -> dict[str, str]:
+            rows: str, header: str = HEADER, *, complete: bool = True) -> dict[str, str]:
     """Save one made-up chart file as it was at one commit; return its selection entry."""
+    if complete:
+        dates = {}
+        for line in rows.splitlines():
+            day, rank, _ = line.split(",", 2)
+            dates.setdefault(day, set()).add(int(rank))
+        size = 100 if chart == "hot-100" else 200
+        extra = ",0" if "weeks_at_no1" in header else ""
+        for day, ranks in dates.items():
+            rows += "".join(f"{day},{rank},Title {rank},Artist,-,{rank},1{extra}\n"
+                            for rank in range(1, size + 1) if rank not in ranks)
     filename = f"{chart}/{week}@{commit}.csv"
     record_capture(raw_root, filename, URL.format(commit=commit, chart=chart, year=week[:4], week=week),
                    (header + rows).encode(), captured_at=datetime(2026, 11, 17, tzinfo=UTC))
@@ -139,6 +152,115 @@ def test_missing_weeks_are_gaps(tmp_path: Path) -> None:
     run = BillboardChartsAdapter(tmp_path, write_sample(tmp_path)).run(run_id="test")
     assert sorted(gap.locator for gap in run.gaps) == ["hot-100/2018-01-03", "hot-100/2024-02-03@fff6666.csv"]
     assert not any(r.payload["chart_week"] in ("2018-01-03", "2024-02-03") for r in run.records)
+
+
+@pytest.mark.parametrize(("chart", "size"), [("hot-100", 100), ("billboard-200", 200)])
+def test_redesign_fix_opens_only_after_unreadable_capture(tmp_path: Path, chart: str, size: int) -> None:
+    week = "2025-08-02"
+    commits = [
+        _commit(tmp_path, chart, week, "broken1", "2025-07-29T15:19:54Z",
+                f"{week},1,Song,Artist,LW,PEAK,1\n"),
+        _commit(tmp_path, chart, week, "e404fda", "2025-08-02T14:19:37Z",
+                f"{week},1,Song,Artist,-,1,1\n"),
+    ]
+    run = BillboardChartsAdapter(tmp_path, {"weeks": [
+        {"chart": chart, "chart_week": week, "commits": commits}]}).run(run_id="redesign")
+    assert {r.payload["rank"] for r in run.records} == set(range(1, size + 1))
+    assert {r.available_at for r in run.records} == {_utc(2025, 8, 2, 14, 19, 37)}
+    assert [g.locator for g in run.gaps] == [commits[0]["filename"]]
+
+
+@pytest.mark.parametrize("ranks", [range(1, 101), [*range(1, 201), 200], range(2, 202)])
+def test_short_duplicate_or_out_of_range_chart_does_not_replace_ranks(tmp_path: Path, ranks) -> None:
+    week = "2026-09-26"
+    rows = "".join(f"{week},{rank},Partial,Artist,-,1,1\n" for rank in ranks)
+    commit = _commit(tmp_path, "billboard-200", week, "short01", "2026-09-26T02:00:06Z",
+                     rows, complete=False)
+    run = BillboardChartsAdapter(tmp_path, {"weeks": [
+        {"chart": "billboard-200", "chart_week": week, "commits": [commit]}]}).run(run_id="short")
+    assert not run.records
+    assert len(run.gaps) == 1 and run.gaps[0].reason.startswith("invalid_chart:")
+
+
+def test_one_bad_week_in_shared_archive_leaves_neighbor_readable(tmp_path: Path) -> None:
+    good, bad = "2017-03-04", "2017-03-11"
+    rows = "".join(f"{good},{rank},Song,Artist,-,1,1\n" for rank in range(1, 101))
+    commit = _commit(tmp_path, "hot-100", "archive", "abc1234", "2022-07-24T01:46:31Z",
+                     rows + f"{bad},1,Song,Artist,LW,PEAK,1\n", complete=False)
+    run = BillboardChartsAdapter(tmp_path, {"weeks": [
+        {"chart": "hot-100", "chart_week": day, "commits": [commit]} for day in (bad, good)
+    ]}).run(run_id="mixed")
+    assert len(run.records) == 100 and {r.payload["chart_week"] for r in run.records} == {good}
+    assert [gap.time_range for gap in run.gaps] == [(bad, bad)]
+
+
+def test_acquisition_replays_moves_and_reuses_historical_archive(tmp_path: Path, monkeypatch) -> None:
+    """Exercise Git discovery, immutable URLs, the persistent cache and the real adapter together."""
+    repo, raw = tmp_path / "upstream", tmp_path / "raw"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    monkeypatch.setattr(acquisition, "clone", lambda: repo)
+    downloads = []
+
+    def download(url: str) -> bytes:
+        downloads.append(url)
+        sha, path = url.removeprefix(acquisition.RAW.split("{sha}")[0]).split("/", 1)
+        return subprocess.check_output(["git", "-C", str(repo), "show", f"{sha}:{path}"])
+
+    monkeypatch.setattr(acquisition, "_download", download)
+
+    def commit(when: str) -> None:
+        subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True)
+        subprocess.run(["git", "-C", str(repo), "-c", "user.name=Test", "-c",
+                        "user.email=test@example.org", "commit", "-qm", "update"],
+                       env={**os.environ, "GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when},
+                       check=True)
+
+    def rows(week: str, artist: str) -> str:
+        return "".join(f"{week},{rank},Song,{artist if rank == 22 else 'Artist'},-,1,1\n"
+                       for rank in range(1, 101))
+
+    week = "2022-07-09"
+    old = repo / f"data-download/hot100-scraped/2022/{week}.csv"
+    current = repo / f"data-scraped/hot-100/2022/{week}.csv"
+    old.parent.mkdir(parents=True)
+    old.write_text(HEADER + rows(week, "Charlie Puth & Jung Kook"))
+    commit("2022-07-06T15:16:55Z")
+    old.write_text(HEADER + rows(week, "Charlie Puth Featuring Jung Kook"))
+    commit("2022-07-07T15:20:43Z")
+    current.parent.mkdir(parents=True)
+    current.write_bytes(old.read_bytes())
+    archive = current.parent.parent / "previous_archive.csv"
+    archive.write_text(HEADER + rows("2017-03-04", "A") + rows("2017-03-11", "B"))
+    commit("2022-07-24T01:46:31Z")
+    old.unlink()
+    commit("2022-07-24T02:14:51Z")
+
+    window = {"charts": ["hot-100"], "start_week": "2017-03-04", "end_week": week}
+    def replay():
+        return BillboardChartsAdapter(raw, acquisition.acquire(raw, window)).run(run_id="test")
+
+    first = replay()
+    versions = _versions(first, f"hot-100:{week}:22")
+    assert [(r.payload["performer"], r.available_at) for r in versions] == [
+        ("Charlie Puth & Jung Kook", _utc(2022, 7, 7, 3, 59, 59, 999999)),
+        ("Charlie Puth Featuring Jung Kook", _utc(2022, 7, 7, 15, 20, 43)),
+    ]
+    assert len(first.records) == 301
+    assert len(downloads) == 3  # two weekly versions plus one archive for both old weeks
+    assert replay().records == first.records and len(downloads) == 3
+
+    (repo / "data-out").mkdir()
+    (repo / "data-out/hot-100-current.csv").write_text(HEADER + rows("2026-11-21", "New"))
+    commit("2026-11-17T15:00:00Z")
+    assert replay().records == first.records and len(downloads) == 3
+    archive.write_text(archive.read_text().replace("Song,B,", "Song,Corrected,"))
+    commit("2026-11-18T15:00:00Z")
+    revised = replay()
+    assert len(downloads) == 4
+    assert _versions(revised, "hot-100:2017-03-04:22") == _versions(first, "hot-100:2017-03-04:22")
+    assert [r.payload["performer"] for r in _versions(revised, "hot-100:2017-03-11:22")] == [
+        "B", "Corrected"]
 
 
 # Posting days worked out by hand from the rule (Tuesday = chart_week - 4, or - 11 in 2017; a Monday

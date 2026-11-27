@@ -39,7 +39,7 @@ from worldreset.core.time_rules import at_local, end_of_day
 
 SOURCE_ID = "eia-steo"
 ARCHETYPE = "numeric_releases"
-ADAPTER_VERSION = "eia-steo-v2"      # raise it whenever a parsing or time rule changes
+ADAPTER_VERSION = "eia-steo-v3"      # raise it whenever a parsing or time rule changes
 # release_schedule.php: "The STEO is normally released between 12:00 pm (noon) and 12:15 pm".
 RELEASE_TIME = time(12, 15)
 SCHEDULE_URL = "https://www.eia.gov/outlooks/steo/release_schedule.php"
@@ -356,7 +356,9 @@ class EiaSteoAdapter:
             recorder.record(Record(
                 record_id=f"{SOURCE_ID}:{logical}:{vintage}", source_id=SOURCE_ID, archetype=ARCHETYPE,
                 logical_key=logical, vintage_key=vintage, native_order=vintage,
-                available_at=available, availability=evidence, payload_kind="monthly_value",
+                available_at=available, availability=evidence,
+                # The kind decides the row's vertical (SPEC: forecasts for a projection).
+                payload_kind="history" if month <= history_end else "forecast",
                 payload={"series": code, "name": name, "observed_month": month, "issue_month": issue.month,
                          "post": post, "value": value, "unit": unit,
                          "kind": "value" if month <= history_end else "forecast",

@@ -39,8 +39,8 @@ def main() -> None:
     parser.add_argument("--selection", type=Path,
                         help="a JSON selection to capture instead of the Source's SAMPLE (one Source only)")
     parser.add_argument("--contact-email",
-                        help="address for the contact-bearing User-Agent some providers require "
-                             "(defaults to git config user.email)")
+                        help="address for the contact-bearing User-Agent some providers require; "
+                             "never taken from the machine")
     args = parser.parse_args()
     if args.selection and args.source == "all":
         parser.error("--selection names one Source's files: give --source <id>")

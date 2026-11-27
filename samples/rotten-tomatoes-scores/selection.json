@@ -1,0 +1,82 @@
+{
+  "films": [
+    {
+      "url": "https://www.rottentomatoes.com/m/the_mummy_2017",
+      "days": [
+        [
+          "2017-06-10",
+          "2017-06-10"
+        ]
+      ],
+      "listing": "wayback/cdx-the_mummy_2017-20170101-20260831.json",
+      "copies": [
+        "cut/20170610153039/the_mummy_2017.html"
+      ],
+      "unserved": []
+    },
+    {
+      "url": "https://www.rottentomatoes.com/m/dunkirk_2017",
+      "days": [
+        [
+          "2018-11-04",
+          "2018-11-04"
+        ],
+        [
+          "2024-05-01",
+          "2024-05-01"
+        ]
+      ],
+      "listing": "wayback/cdx-dunkirk_2017-20170101-20260831.json",
+      "copies": [
+        "cut/20181104015906/dunkirk_2017.html",
+        "cut/20240501034017/dunkirk_2017.html"
+      ],
+      "unserved": []
+    },
+    {
+      "url": "https://www.rottentomatoes.com/m/tenet",
+      "days": [
+        [
+          "2020-09-15",
+          "2020-09-15"
+        ]
+      ],
+      "listing": "wayback/cdx-tenet-20170101-20260831.json",
+      "copies": [
+        "cut/20200915154920/tenet.html"
+      ],
+      "unserved": []
+    },
+    {
+      "url": "https://www.rottentomatoes.com/m/oppenheimer_2023",
+      "days": [
+        [
+          "2023-07-20",
+          "2023-07-23"
+        ],
+        [
+          "2024-06-03",
+          "2024-06-03"
+        ],
+        [
+          "2025-11-07",
+          "2025-11-07"
+        ]
+      ],
+      "listing": "wayback/cdx-oppenheimer_2023-20170101-20260831.json",
+      "copies": [
+        "cut/20230720234529/oppenheimer_2023.html",
+        "cut/20230721200932/oppenheimer_2023.html",
+        "cut/20230722235817/oppenheimer_2023.html",
+        "cut/20230723202441/oppenheimer_2023.html",
+        "cut/20240603055431/oppenheimer_2023.html",
+        "cut/20251107090918/oppenheimer_2023.html"
+      ],
+      "unserved": []
+    }
+  ],
+  "cut": [
+    "root.RottenTomatoes.context.franchiseVeneerMoviesAndTvList = ",
+    "<media-scorecard"
+  ]
+}

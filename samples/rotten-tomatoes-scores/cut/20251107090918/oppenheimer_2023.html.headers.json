@@ -1,0 +1,18 @@
+{
+ "content-type": "text/html; charset=utf-8",
+ "memento-datetime": "Fri, 07 Nov 2025 09:09:18 GMT",
+ "x-archive-orig-akamai-grn": "0.244e4317.1762506558.4df84fcd",
+ "x-archive-orig-cache-control": "max-age=120",
+ "x-archive-orig-connection": "close",
+ "x-archive-orig-content-length": "40876",
+ "x-archive-orig-date": "Fri, 07 Nov 2025 09:09:18 GMT",
+ "x-archive-orig-etag": "W/\"395e6-D+RYN7grCtY2qJXb8tmDtj8R9xo\"",
+ "x-archive-orig-expires": "Fri, 07 Nov 2025 09:11:18 GMT",
+ "x-archive-orig-set-cookie": "akamai_generated_location={\"zip\":\"94102-94105+94107-94112+94114-94134+94137+94139-94147+94151+94153-94154+94156+94159-94164+94171-94172+94177+94188\",\"city\":\"SANFRANCISCO\",\"state\":\"CA\",\"county\":\"SANFRANCISCO+SANMATEO\",\"areacode\":\"415+650\",\"lat\":\"37.7795\",\"long\":\"-122.4195\",\"countrycode\":\"US\"}; expires=Sun, 07-Dec-2025 09:09:18 GMT; path=/; domain=.rottentomatoes.com; secure, akacd_RTReplatform=2147483647~rv=86~id=6aede7020443f5fb383d6c0c943c358c; path=/; Expires=Tue, 19 Jan 2038 03:14:07 GMT; Secure; SameSite=None",
+ "x-archive-orig-strict-transport-security": "max-age=31536000 ; includeSubDomains",
+ "x-archive-orig-vary": "Accept-Encoding",
+ "x-archive-orig-x-content-type-options": "nosniff",
+ "x-archive-orig-x-frame-options": "SAMEORIGIN",
+ "x-archive-orig-x-response-time": "24.597ms",
+ "x-archive-src": "GDELT-20251107043614-crawl921/GDELT-20251107085208-00179.warc.gz"
+}

@@ -41,6 +41,7 @@ SPEC = SourceSpec(
                           "which the thread's new comments reach 16,000 characters, else the end "
                           "of the day; it holds only comments visible by then.",
         "versions": None, "form": "documents",
+        "vertical": "discussion",
     },
     title=title,
     # The text is the comments in order, each after one header line; a bundle has no title of

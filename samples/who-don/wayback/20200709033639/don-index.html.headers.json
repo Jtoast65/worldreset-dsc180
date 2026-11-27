@@ -1,0 +1,21 @@
+{
+ "content-length": "71165",
+ "content-type": "text/html",
+ "memento-datetime": "Thu, 09 Jul 2020 03:36:39 GMT",
+ "x-archive-orig-accept-ranges": "bytes",
+ "x-archive-orig-access-control-allow-origin": "*",
+ "x-archive-orig-cache-control": "public, max-age=720, s-maxage=720",
+ "x-archive-orig-connection": "close",
+ "x-archive-orig-content-length": "71165",
+ "x-archive-orig-date": "Thu, 09 Jul 2020 03:36:40 GMT",
+ "x-archive-orig-server": "Microsoft-IIS/10.0",
+ "x-archive-orig-vary": "Accept-Encoding,Host",
+ "x-archive-orig-via": "1.1 366f8b73c917b9815b93f1cf0b9f8e96.cloudfront.net (CloudFront)",
+ "x-archive-orig-x-amz-cf-id": "45KajoaZWfq1_tjkA-PPxPw7ycNJFST55XXHORDz68bvDlQc3pYKCQ==",
+ "x-archive-orig-x-amz-cf-pop": "SFO20-C1",
+ "x-archive-orig-x-aspnet-version": "4.0.30319",
+ "x-archive-orig-x-cache": "Miss from cloudfront",
+ "x-archive-orig-x-powered-by": "ASP.NET",
+ "x-archive-orig-x-sf-processing": "24",
+ "x-archive-src": "ARCHIVEIT-4887-WEEKLY-JOB1231758-SEED2136084-20200708-00000/ARCHIVEIT-4887-WEEKLY-JOB1231758-SEED2136084-20200708212348464-00000-h3.warc.gz"
+}

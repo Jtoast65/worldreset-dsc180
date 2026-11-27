@@ -1,0 +1,24 @@
+{
+  "start_day": "2017-10-31",
+  "end_day": "2017-10-31",
+  "today": "https://www.fda.gov/media/89850/download",
+  "cut": [
+    "205885",
+    "210816"
+  ],
+  "listings": [
+    "wayback/cdx-old-20171031-20171031.json",
+    "wayback/cdx-new-20171031-20171031.json"
+  ],
+  "copies": [
+    {
+      "filename": "cut/20171031150246/drugsatfda.zip",
+      "stamp": "20171031150246"
+    },
+    {
+      "filename": "cut/today/drugsatfda.zip",
+      "stamp": "20261127221757"
+    }
+  ],
+  "unserved": []
+}

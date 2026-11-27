@@ -1,0 +1,19 @@
+{
+ "content-length": "776219",
+ "content-type": "application/octet-stream",
+ "memento-datetime": "Tue, 20 Oct 2020 00:11:12 GMT",
+ "x-archive-orig-accept-ranges": "bytes",
+ "x-archive-orig-cache-control": "max-age=60",
+ "x-archive-orig-connection": "close",
+ "x-archive-orig-content-length": "776219",
+ "x-archive-orig-date": "Tue, 20 Oct 2020 00:11:13 GMT",
+ "x-archive-orig-expires": "Tue, 20 Oct 2020 00:12:13 GMT",
+ "x-archive-orig-last-modified": "Tue, 05 Nov 2019 02:25:54 GMT",
+ "x-archive-orig-server": "nginx",
+ "x-archive-orig-strict-transport-security": "max-age=31536000 ; includeSubDomains ; preload",
+ "x-archive-orig-x-age": "0",
+ "x-archive-orig-x-ah-environment": "prod",
+ "x-archive-orig-x-content-type-options": "nosniff",
+ "x-archive-orig-x-request-id": "v-c36e97b0-1268-11eb-bbf2-33a1b9e5d174",
+ "x-archive-src": "EOT20-20201019233412-crawl800/EOT20-20201019235235-01928.warc.gz"
+}

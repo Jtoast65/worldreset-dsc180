@@ -35,6 +35,14 @@ ARCHETYPES = {
     "pdf_spreadsheet_releases": "PDF / spreadsheet releases",
     "weather_geo_data": "Weather & geo data",
 }
+# The vertical a new Source of each Archetype usually joins (catalog "vertical"); the generated
+# SPEC says to check it against the row, since a vertical is an evidence role, not a data form.
+ARCHETYPE_VERTICALS = {
+    "text_documents": "documents", "numeric_releases": "statistics", "event_tables": "records",
+    "market_prices": "markets", "prediction_market_prices": "forecasts",
+    "web_page_snapshots": "documents", "pdf_spreadsheet_releases": "statistics",
+    "weather_geo_data": "statistics",
+}
 
 INIT = '''"""{name} (see README.md)."""
 
@@ -66,6 +74,10 @@ SPEC = SourceSpec(
         # "table" when the sheet's "Index & retrieval" names a table or price lookup, else
         # "documents" (README, Adding a Source).
         "form": "documents",
+        # The kind of evidence the Records are, which decides the block a search shows them in:
+        # news, reference, discussion, documents, statistics, records, markets or forecasts.
+        # Records of several kinds add "vertical_of": {{"<payload_kind>": "<vertical>"}}.
+        "vertical": "{vertical}",
     }},
     title=title,
     # How the payloads read as text (adapters/spec.py lists the handlers): "html",
@@ -234,7 +246,8 @@ def main() -> None:
     package = args.source_id.replace("-", "_")
     adapter_class = "".join(part.capitalize() for part in package.split("_")) + "Adapter"
     values = {"source_id": args.source_id, "name": args.name, "archetype": args.archetype,
-              "package": package, "adapter_class": adapter_class}
+              "package": package, "adapter_class": adapter_class,
+              "vertical": ARCHETYPE_VERTICALS[args.archetype]}
     directory = args.root / "src" / "worldreset" / "adapters" / package
     test_file = args.root / "tests" / "adapters" / f"test_{package}.py"
     if directory.exists() or test_file.exists():

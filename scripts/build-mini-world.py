@@ -62,6 +62,7 @@ class Example:
     expect: str
     opens: datetime              # the expected Record's Available-at, stated, not read back
     sort: str | None = None      # None: by relevance
+    filters: dict[str, Any] | None = None   # e.g. a table kind of a documents-form Source
 
 
 def _at(text: str) -> datetime:
@@ -70,6 +71,17 @@ def _at(text: str) -> datetime:
 
 # One search per Source, at an As-of time shortly after the Record it expects became visible.
 EXAMPLES = (
+    # The December 2025 final printed 1.9% (Eurostat's original of 17 January); the dataset's
+    # overwrite to 2.0 opens at the end of 2026-02-06 Luxembourg, so before it 1.9 is the latest.
+    Example("eurostat-releases", "HICP All-items euro area 2025-12 FIN", _at("2026-02-07T00:00:00Z"),
+            "eurostat-releases:hicp:CP00:EA:2025-12:FIN-corrected-2026-02-06",
+            _at("2026-02-06T22:59:59.999999Z"), filters={"payload_kind": "hicp", "geo": "EA", "coicop": "CP00",
+                                                          "month": "2025-12"}),
+    # The database update of 2025-10-20 revised euro area GDP 2025-Q1; it opens at the end of
+    # that day in Luxembourg, after the t+65 vintage of 2025-09-05.
+    Example("eurostat-gdp", "euro area real GDP 2025:Q1", _at("2025-10-21T00:00:00Z"),
+            "eurostat-gdp:EA:SCA:CLV05_MEUR:B1GQ:2025:Q1:2025-10-20",
+            _at("2025-10-20T21:59:59.999999Z")),
     # An article captured on 2 August opens at the end of that UTC day, after those of 1 August.
     Example("forecast-news", "wildfires evacuations", _at("2026-08-03T00:00:00Z"),
             "forecast-news:3394a25f73270de1de24eb9b48816e6b38251a1e17bea71bb44371b68a9a7335",
@@ -89,6 +101,13 @@ EXAMPLES = (
     # ECB reference rates open at 16:00 Frankfurt; a minute before, only the previous day's.
     Example("ecb-fx", "ECB reference rate USD per EUR 2022-03-04", _at("2022-03-04T15:01:00Z"),
             "ecb-fx:USD:2022-03-04", _at("2022-03-04T15:00:00Z")),
+    # The later of two SPF rounds: 2024Q4's consensus opens at the end of its results day in
+    # Frankfurt (18 October 2024, CEST), so at 22:00 UTC; before it only 2024Q3's view of 2025.
+    Example("ecb-spf", "ECB SPF 2024Q4 HICP inflation forecast for 2025", _at("2024-10-18T22:00:00Z"),
+            "ecb-spf:2024Q4:HICP:2025", _at("2024-10-18T21:59:59.999999Z")),
+    # A scheduled ECB decision opens at 14:15 Frankfurt from 2022-07-21 (13:45 before).
+    Example("ecb-decisions", "ECB deposit facility rate decision September 2024",
+            _at("2024-09-12T12:16:00Z"), "ecb-decisions:mp240912", _at("2024-09-12T12:15:00Z")),
     # Retail gasoline in the Tuesday 10:00 era, after the Memorial Day week.
     Example("eia-gasoline", "Weekly U.S. Regular Retail Gasoline Prices week of 2025-06-02",
             _at("2025-06-03T14:01:00Z"), "eia-gasoline:EMM_EPMR_PTE_NUS_DPG:2025-06-02",
@@ -112,12 +131,67 @@ EXAMPLES = (
     Example("billboard-charts", "Billboard 200 2023-12-09 #200 Guts: The Secret Tracks Olivia Rodrigo",
             _at("2023-12-06T15:20:00Z"), "billboard-charts:billboard-200:2023-12-09:200:a09071d",
             _at("2023-12-06T15:19:19Z")),
+    # ANDA 205885's full approval is dated Friday 2019-03-29; it opens at the end of the 5th business
+    # day after, Friday 2019-04-05 New York (daylight time). A microsecond before, its tentative
+    # approval of 2017 is the version shown.
+    Example("drugs-at-fda-actions", "tadalafil ANDA 205885 ORIG-1 approval", _at("2019-04-06T12:00:00Z"),
+            "drugs-at-fda-actions:205885:ORIG:1:20261126193006", _at("2019-04-06T03:59:59.999999Z")),
     # The September 2026 EPM issue, dated by a Wayback copy of the EPM page, opens at the end of
     # 2026-09-24 New York.
     Example("eia-electricity-epm", "EPM Table 5.6.A California Residential July 2026",
             _at("2026-09-25T04:01:00Z"),
             "eia-electricity-epm:5.6.A:California:Residential / July 2026:2026-09",
             _at("2026-09-25T03:59:59.999999Z")),
+    # October 2025 CPI was never collected: the first vintage that shows the hole, PCPI25M12,
+    # opens at the BLS release of November's CPI, 2025-12-18 08:30 New York.
+    Example("rtdsm", "RTDSM PCPI 2025:10 vintage PCPI25M12", _at("2025-12-18T13:31:00Z"),
+            "rtdsm:PCPI:2025:10:PCPI25M12", _at("2025-12-18T13:30:00Z")),
+    # Bundibugyo DON, stamped 2026-05-16T22:00Z: Geneva midnight of 17 May, the day it was
+    # created (09:35 UTC) and first captured, so the Record opens at the end of 17 May.
+    Example("who-don", "Bundibugyo virus Congo Uganda", _at("2026-05-18T00:30:00Z"),
+            "who-don:2026-DON602:1", _at("2026-05-17T23:59:59.999999Z")),
+    # Kaggle's global Top 200 of 2021-12-20 opens at the end of the next UTC day.
+    Example("spotify-charts-daily", "All I Want for Christmas Is You global top200 2021-12-20",
+            _at("2021-12-22T00:01:00Z"), "spotify-charts-daily:2021-12-20|global|top200|1:1",
+            _at("2021-12-21T23:59:59.999999Z")),
+    # The 2021-11-10 16:47:54 copy is the first to show the week ending 2021-11-04.
+    Example("spotify-charts-weekly", "Easy On Me", _at("2021-11-10T16:47:55Z"),
+            "spotify-charts-weekly:2021-11-04|songs|1:1", _at("2021-11-10T16:47:54Z")),
+    # SEC re-stamped 201910a on 2020-12-19; its Wayback copy carries the posting's Last-Modified,
+    # and the listing captured 2019-10-16 (before it) lacked the file. AAPL's close of 2019-09-30.
+    Example("sec-ftd-closes", "AAPL close 2019-09-30", _at("2019-11-05T02:26:00Z"),
+            "sec-ftd-closes:037833100:2019-10-01", _at("2019-11-05T02:25:54Z")),
+    # The 2025Q1 survey's 2028 real GDP median as the erratum of 2025-05-16 changed it (printed
+    # 25291, then 25297.09), open from the end of that day in New York.
+    Example("spf", "SPF 2025:Q1 Real GDP (RGDP) 2028", _at("2025-05-17T04:00:00Z"),
+            "spf:2025Q1|RGDP|2028:2025-05-16", _at("2025-05-17T03:59:59.999999Z")),
+    # TSA did not update over Christmas 2025: 12/23 is on no copy of the main page and opens
+    # with the /2025 year page, captured 2026-01-02 17:04:16 UTC.
+    Example("tsa-throughput", "2822653", _at("2026-01-02T17:04:17Z"),
+            "tsa-throughput:2025-12-23:2026-01-02T17:04:16Z", _at("2026-01-02T17:04:16Z")),
+    # Bloodshot, week ending 2021-10-31, was first on the launch-day TSV at 5,590,000 hours.
+    # That week opens at the end of 2021-11-16 Pacific. A 2021-12-08 copy revises the hours.
+    Example("netflix-top10", "Bloodshot", _at("2021-11-17T08:00:00Z"),
+            "netflix-top10:2021-10-31|Films (English)|8|Global:2021-11-16T22:24:32Z",
+            _at("2021-11-17T07:59:59.999999Z")),
+    # CBO reposted its May 2023 budget file on 2023-10-16 to correct two fund names in
+    # Supplemental Table 2: the line called Coronavirus Relief Fund printed 17.598 for 2023 at the
+    # report (2023-05-12) and 6.0 from the end of 2023-10-16 in New York.
+    Example("cbo-projections-archive-budget", "CBO budget 2023-05 Coronavirus Relief Fund 2023",
+            _at("2023-10-17T04:00:00Z"),
+            "cbo-projections-archive-budget:2023-05-supplemental-2-other-programs-coronavirus-relief-fund-billions-of-dollar-be6022d7aa:2023-10-16",
+            _at("2023-10-17T03:59:59.999999Z"), filters={"vintage": "2023-05", "table": "supplemental 2"}),
+    # CBO's January 2020 economic file: its first copy's note of 2020-02-04 names no table, so
+    # the whole file opens at the end of that day in New York, a week after the report.
+    Example("cbo-projections-archive-economic", "CBO economic 2020-01 Real GDP Percentage change 2021 calendar year",
+            _at("2020-02-05T05:00:00Z"),
+            "cbo-projections-archive-economic:2020-01-calendar-year-output-real-gdp-percentage-change-annual-rate-2021-4f7cda3d04:2020-02-04",
+            _at("2020-02-05T04:59:59.999999Z"), filters={"vintage": "2020-01", "table": "calendar year"}),
+    # Oppenheimer's page of 2024-06-03 05:54:31 UTC: Tomatometer 93, verified audience score 91
+    # (the page also lists The Batman's 87, which the first reader of this Source took).
+    Example("rotten-tomatoes-scores", "Oppenheimer", _at("2024-06-03T06:00:00Z"),
+            "rotten-tomatoes-scores:m/oppenheimer_2023:2024-06-03T05:54:31Z",
+            _at("2024-06-03T05:54:31Z")),
 )
 
 
@@ -187,7 +261,8 @@ def run_example(service: ResearchService, example: Example, as_of: datetime | No
                 limit: int = TOP) -> dict[str, Any]:
     """The example's search at ``as_of`` (default: its own As-of time)."""
     return service.search(SearchRequest(context={"as_of": as_of or example.as_of}, query=example.query,
-                                         source=example.source, sort=example.sort, limit=limit))
+                                         source=example.source, sort=example.sort, limit=limit,
+                                         filters=example.filters))
 
 
 def _when(instant: datetime) -> str:

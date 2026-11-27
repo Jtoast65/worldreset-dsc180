@@ -29,6 +29,9 @@ SPEC = SourceSpec(
         },
         "time_semantics": "Each rate is visible at 16:00 Frankfurt time on its rate date.",
         "versions": None, "form": "table",
+        # A reference rate the ECB sets once a day, not a traded price: statistics, not markets.
+        "vertical": "statistics",
+        "naming": {"key": ["currency"], "label": "ECB euro reference rate, {currency} per EUR"},
         "table": {"columns": [("rate_date", "rate_date"), ("currency", "currency"),
                               ("value", "value"), ("unit", "unit"), ("kind", "kind")],
                   "constants": ["label"], "order": ["rate_date", "currency"]},

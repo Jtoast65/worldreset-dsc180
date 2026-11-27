@@ -11,7 +11,7 @@ from typing import Any
 import openpyxl
 
 from worldreset.adapters._eia import ZONE
-from worldreset.adapters._eia.wayback import capture_copies, capture_copy, list_copies
+from worldreset.adapters._eia.wayback import capture_copies, capture_copy, daily_copies
 from worldreset.adapters.capture import capture_url, write_selection
 from worldreset.adapters.eia_steo.adapter import (
     RELEASE_TIME,
@@ -54,8 +54,7 @@ def dating_copies(raw_root: Path, months: list[str]) -> tuple[list[str], dict[st
     """
     last = _month_after(max(months))
     end = f"{last.replace('-', '')}{calendar.monthrange(int(last[:4]), int(last[5:]))[1]:02d}"
-    stamps = list_copies(PAGE_URL, start=f"{min(months).replace('-', '')}01", end=end,
-                         collapse="timestamp:8")
+    stamps = daily_copies(PAGE_URL, start=f"{min(months).replace('-', '')}01", end=end)
     saved: list[str] = []
     stated: dict[str, date] = {}
     for month in months:

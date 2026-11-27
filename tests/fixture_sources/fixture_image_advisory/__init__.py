@@ -47,6 +47,7 @@ SPEC = SourceSpec(
                    "graphic_type": field("string", "Graphic product")},
         "time_semantics": "Advisories at their issue time; a graphic 15 minutes after its advisory.",
         "versions": "replace", "version_fields": ["corrected"], "form": "documents",
+        "vertical": "documents",
     },
     title=title,
     # Advisories are plain text; graphics are image Records with no text.
