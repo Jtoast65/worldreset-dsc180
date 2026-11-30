@@ -131,6 +131,11 @@ EXAMPLES = (
     Example("billboard-charts", "Billboard 200 2023-12-09 #200 Guts: The Secret Tracks Olivia Rodrigo",
             _at("2023-12-06T15:20:00Z"), "billboard-charts:billboard-200:2023-12-09:200:a09071d",
             _at("2023-12-06T15:19:19Z")),
+    # ANDA 205885's full approval is dated Friday 2019-03-29; it opens at the end of the 5th business
+    # day after, Friday 2019-04-05 New York (daylight time). A microsecond before, its tentative
+    # approval of 2017 is the version shown.
+    Example("drugs-at-fda-actions", "tadalafil ANDA 205885 ORIG-1 approval", _at("2019-04-06T12:00:00Z"),
+            "drugs-at-fda-actions:205885:ORIG:1:20261126193006", _at("2019-04-06T03:59:59.999999Z")),
     # The September 2026 EPM issue, dated by a Wayback copy of the EPM page, opens at the end of
     # 2026-09-24 New York.
     Example("eia-electricity-epm", "EPM Table 5.6.A California Residential July 2026",
