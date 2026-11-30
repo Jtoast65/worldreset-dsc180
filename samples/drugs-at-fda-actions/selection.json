@@ -13,11 +13,13 @@
   "copies": [
     {
       "filename": "cut/20171031150246/drugsatfda.zip",
-      "stamp": "20171031150246"
+      "stamp": "20171031150246",
+      "seen_until": "20171031150246"
     },
     {
       "filename": "cut/today/drugsatfda.zip",
-      "stamp": "20261127221757"
+      "stamp": "20261127221757",
+      "seen_until": "20261127221757"
     }
   ],
   "unserved": []

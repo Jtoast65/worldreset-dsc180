@@ -3,7 +3,9 @@
 FDA overwrites rows of the zip in place, so the old states exist only in the Archive's copies. The
 zip is at ``OLD_URL`` until 2019-04 and at ``NEW_URL`` after that. For each URL the Archive's
 listing from ``start_day`` to ``end_day`` is saved, and one copy of each change of content (one
-digest) is captured as the Archive sent it. ``today`` names FDA's own download, captured now.
+digest) is captured as the Archive sent it. Each copy's entry also keeps ``seen_until``, the last
+capture (a revisit included) before the content changed: the Adapter needs it to see that a row was
+still missing from the file FDA served then. ``today`` names FDA's own download, captured now.
 
     {"start_day": "2017-01-01", "end_day": "2026-08-31",
      "today": "https://www.fda.gov/media/89850/download", "cut": ["205885", "210816"]}
@@ -84,14 +86,23 @@ def acquire(raw_root: Path, selection: Mapping[str, Any], *,
     for label, url in (("old", OLD_URL), ("new", NEW_URL)):
         listing = capture_listing(root, url, f"wayback/cdx-{label}-{start}-{end}.json", start=start, end=end)
         listings.append(listing)
-        for row in first_of_each_content(read_listing(root / listing)):
+        rows = read_listing(root / listing)
+        firsts = first_of_each_content(rows)
+        for index, row in enumerate(firsts):
+            following = firsts[index + 1] if index + 1 < len(firsts) else None
             copy = capture_copy(root, row.original or url, row.timestamp, NAME,
                                 digest=row.digest, complete=_whole_zip)
             if copy is None:
                 unserved.append(copy_url(row.timestamp, row.original or url))
                 continue
             filename = _cut(root, copy, keep) if keep else copy.locator
-            copies.append({"filename": filename, "stamp": _stamp(copy.url)})
+            # The last capture of the same content before the next change: the file FDA still served.
+            # (The Archive may serve a capture other than the listed one; that one counts too.)
+            stamp = _stamp(copy.url)
+            seen_until = max(stamp, *(other.timestamp for other in rows if other.digest == row.digest
+                                      and other.statuscode in ("200", "-") and row.timestamp <= other.timestamp
+                                      and (following is None or other.timestamp < following.timestamp)))
+            copies.append({"filename": filename, "stamp": stamp, "seen_until": seen_until})
     if chosen.get("today"):
         # FDA's own file: its time is the timestamp inside it, so the download time dates nothing.
         today = capture_url(root, f"today/{NAME}", chosen["today"], timeout=300.0, max_bytes=256 * 1024 * 1024)
@@ -99,7 +110,8 @@ def acquire(raw_root: Path, selection: Mapping[str, Any], *,
         record_capture(root, f"today/{NAME}.headers.json", today.requested_url, headers,
                        captured_at=today.captured_at, content_type="application/json", final_url=today.url)
         filename = _cut(root, today, keep) if keep else today.locator
-        copies.append({"filename": filename, "stamp": f"{today.captured_at:%Y%m%d%H%M%S}"})
+        downloaded = f"{today.captured_at:%Y%m%d%H%M%S}"
+        copies.append({"filename": filename, "stamp": downloaded, "seen_until": downloaded})
     chosen.update(listings=listings, copies=sorted(copies, key=lambda c: c["stamp"]), unserved=unserved)
     write_selection(root, chosen)
     return chosen

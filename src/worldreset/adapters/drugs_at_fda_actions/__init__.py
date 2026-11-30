@@ -56,7 +56,7 @@ SPEC = SourceSpec(
         },
         "time_semantics": "A row is visible from the end of the fifth business day after its action "
                           "date, New York time, or from the first copy of FDA's file that has it "
-                          "when a copy made after that day still lacked it.",
+                          "when a copy FDA still served after that day lacked it.",
         "versions": "replace", "version_fields": ["status"], "form": "table",
         "vertical": "records",
         # One group is one submission: its versions share the key, whatever their status or date.

@@ -1,8 +1,11 @@
 """Drugs@FDA actions: one Record per submission version, read from Wayback copies of FDA's zip.
 
-A selection names the saved copies of the zip (acquire.py writes it):
+A selection names the saved copies of the zip (acquire.py writes it). ``stamp`` is the first capture
+of a copy's content, ``seen_until`` the last capture before the file changed (UTC; for today's file
+both are the download time):
 
-    {"copies": [{"filename": "wayback/20190410000000/drugsatfda.zip", "stamp": "20190410000000"}, ...]}
+    {"copies": [{"filename": "wayback/20190410000000/drugsatfda.zip", "stamp": "20190410000000",
+                 "seen_until": "20190417120000"}, ...]}
 
 Each copy is a whole snapshot of the tables. A submission is keyed ApplNo x SubmissionType x
 SubmissionNo; its version is its status and status date. Only what was true on the action day is
@@ -11,9 +14,14 @@ the first copy made after the action (today's copy only when no older one has th
 
 When a version becomes visible:
 - the end of the 5th business day after its status date, New York time;
-- unless a copy made after that time lacks it: then the first copy that has it, at that copy's time.
-A copy's time is the timestamp on the files inside its zip. A later version never opens before the
-earlier one of the same submission, and a submission gone from a later copy gets a tombstone.
+- unless an earlier copy, one that lacks it, was still served after that time: then when the first
+  copy that has it became public.
+A copy is public from the timestamp on the files inside its zip, unless the Archive still served an
+older copy after that time (the file was built but not yet posted): then from its own first capture.
+The last capture of a copy, not its build time, is what shows a row was still missing: FDA's file
+stayed at its 2025-01-14 build until at least 2025-02-07, and 449 rows dated from 2025-01-13 were
+missing from it after their 5th business day. A later version never opens before the earlier one of
+the same submission, and a submission gone from a later copy gets a tombstone.
 """
 
 from __future__ import annotations
@@ -67,10 +75,19 @@ def _holidays(year: int) -> frozenset[date]:
             _nth_weekday(year, 9, 0, 1), _nth_weekday(year, 10, 0, 2), _nth_weekday(year, 11, 3, 4)}
     fixed = [(1, 1), (7, 4), (11, 11), (12, 25)] + ([(6, 19)] if year >= 2021 else [])
     days |= {_observed(date(year, month, day)) for month, day in fixed}
-    # Days federal offices were closed by order: the national days of mourning for G. H. W. Bush
-    # and J. Carter (2018-12-05 and 2025-01-09; Source card, Gaps and limits).
-    days |= {day for day in (date(2018, 12, 5), date(2025, 1, 9)) if day.year == year}
+    # Inauguration Day is a holiday for federal employees around Washington, FDA's included
+    # (5 U.S.C. 6103(c)): January 20 after each presidential election, the 21st when the 20th is a Sunday.
+    if year % 4 == 1:
+        days.add(date(year, 1, 21) if date(year, 1, 20).weekday() == 6 else date(year, 1, 20))
+    # Days federal offices were closed by executive order: the national days of mourning for
+    # G. H. W. Bush and J. Carter, and Christmas Eves (EO 13854, 13900, 13961, 14129) and
+    # 2025-12-26 (EO 14371).
+    days |= {day for day in CLOSED_BY_ORDER if day.year == year}
     return frozenset(days)
+
+
+CLOSED_BY_ORDER = (date(2018, 12, 5), date(2018, 12, 24), date(2019, 12, 24), date(2020, 12, 24),
+                   date(2024, 12, 24), date(2025, 1, 9), date(2025, 12, 24), date(2025, 12, 26))
 
 
 def is_business_day(day: date) -> bool:
@@ -95,6 +112,8 @@ class Copy:
     filename: str
     capture: CapturedArtifact
     made_at: datetime                                       # the timestamp on the zip's files, UTC
+    first_seen: datetime                                    # the first capture of this content
+    seen_until: datetime                                    # the last capture before the file changed
     stamp: str                                              # made_at as YYYYMMDDHHMMSS
     actions: dict[str, tuple[str, date, dict[str, Any]]]    # key -> status, status date, submission fields
     applications: dict[str, dict[str, Any]]                 # ApplNo -> sponsor, drug name, ingredient
@@ -171,7 +190,8 @@ def _read(recorder: RunRecorder, item: Mapping[str, str]) -> Copy:
             recorder.raw_only_row(f"{filename}#{appl}:{kind}:{number}", "invalid_status_date_or_number")
             continue
         actions[f"{appl}:{kind}:{number}"] = (row["SubmissionStatus"], status_day, fields)
-    return Copy(filename, capture, made_at, made_at.strftime("%Y%m%d%H%M%S"), actions, applications)
+    seen = [datetime.strptime(item[name], "%Y%m%d%H%M%S").replace(tzinfo=UTC) for name in ("stamp", "seen_until")]
+    return Copy(filename, capture, made_at, *seen, made_at.strftime("%Y%m%d%H%M%S"), actions, applications)
 
 
 # ---------- the Adapter ----------
@@ -204,10 +224,20 @@ class DrugsAtFdaActionsAdapter:
             else:
                 usable.append(copy)
         by_stamp = {copy.stamp: copy for copy in usable}
+        # A copy is public from the time inside its zip, unless the Archive still served an older copy
+        # after that time: then the file was built but not yet posted, and its own first capture is
+        # the earliest evidence.
+        public: dict[str, tuple[datetime, str]] = {}
+        served_until: datetime | None = None
+        for copy in usable:
+            public[copy.stamp] = ((copy.made_at, "zip_time") if served_until is None or copy.made_at > served_until
+                                  else (copy.first_seen, "first_capture"))
+            served_until = max(served_until or copy.seen_until, copy.seen_until)
 
         snapshots = [Snapshot(
-            vintage_key=copy.stamp, order=copy.stamp, available_at=copy.made_at,
-            availability=AvailabilityEvidence("exact", "exact_payload_capture", f"{copy.capture.locator}#zip_time", ZONE),
+            vintage_key=copy.stamp, order=copy.stamp, available_at=public[copy.stamp][0],
+            availability=AvailabilityEvidence("exact", "exact_payload_capture",
+                                              f"{copy.capture.locator}#{public[copy.stamp][1]}", ZONE),
             provenance=copy.capture.as_provenance(),
             rows={key: {"status": status, "status_date": day.isoformat()}
                   for key, (status, day, _) in copy.actions.items()}) for copy in usable]
@@ -222,8 +252,10 @@ class DrugsAtFdaActionsAdapter:
                 continue
             status, status_day, fields = copy.actions[key]
             by_rule = end_of_day(business_day_after(status_day, BUSINESS_DAYS), ZONE)
-            late = any(by_rule < other.made_at < copy.made_at for other in usable)
-            opens, evidence = (copy.made_at, AvailabilityEvidence(
+            # Every copy before this one lacks this version; one still served after the rule's time
+            # shows the row was not public then (its last capture counts, not its build time).
+            late = any(other.made_at < copy.made_at and other.seen_until > by_rule for other in usable)
+            opens, evidence = (snapshot.available_at, AvailabilityEvidence(
                 "exact", "exact_payload_capture", f"{copy.capture.locator}#key={key}")) if late else (
                 by_rule, AvailabilityEvidence(
                     "day", "source_declared_time",

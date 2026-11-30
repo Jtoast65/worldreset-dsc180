@@ -96,8 +96,10 @@ def _zip(made_at: tuple[int, int, int, int, int], actions: dict[str, tuple[str, 
 
 
 def _copy(raw_root: Path, stamp: str, made_at: tuple[int, int, int, int, int],
-          actions: dict[str, tuple[str, str]], sponsors: dict[str, str] | None = None) -> dict[str, str]:
-    """Save one made-up Wayback copy (`stamp` is the Archive's UTC capture time); return its selection entry."""
+          actions: dict[str, tuple[str, str]], sponsors: dict[str, str] | None = None, *,
+          seen_until: str | None = None) -> dict[str, str]:
+    """Save one made-up Wayback copy (`stamp` is the Archive's UTC capture time, `seen_until` its last
+    capture before the file changed, by default the same); return its selection entry."""
     sponsors = sponsors or {no: "EXAMPLE PHARMA" for no in actions}
     filename = f"wayback/{stamp}/drugsatfda.zip"
     captured_at = datetime.strptime(stamp, "%Y%m%d%H%M%S").replace(tzinfo=UTC)
@@ -106,7 +108,7 @@ def _copy(raw_root: Path, stamp: str, made_at: tuple[int, int, int, int, int],
     # wayback.capture_copy saves the copy's headers beside it; wayback.read_copy needs them.
     record_capture(raw_root, f"{filename}.headers.json", copy_url(stamp, FDA_URL),
                    json.dumps({"content-type": "application/zip"}).encode(), captured_at=captured_at)
-    return {"filename": filename, "stamp": stamp}
+    return {"filename": filename, "stamp": stamp, "seen_until": seen_until or stamp}
 
 
 def write_sample(raw_root: Path) -> dict[str, Any]:
@@ -145,7 +147,8 @@ def write_sample(raw_root: Path) -> dict[str, Any]:
               {"205885": "EXAMPLE PHARMA", "210816": "EXAMPLE PHARMA", "900001": "EXAMPLE PHARMA",
                "900002": "NEW SPONSOR", "900003": "TODAY SPONSOR"}),
     ]
-    copies.insert(3, {"filename": "wayback/20190116000000/drugsatfda.zip", "stamp": "20190116000000"})
+    copies.insert(3, {"filename": "wayback/20190116000000/drugsatfda.zip", "stamp": "20190116000000",
+                      "seen_until": "20190116000000"})
     return {"copies": copies}
 
 
@@ -171,7 +174,8 @@ def test_records_carry_evidence_backed_available_at(tmp_path: Path) -> None:
     # Tue 2017-11-21: Thursday 2017-11-23 is Thanksgiving, so the 5th business day is Wed 2017-11-29.
     # No copy shows the row for months, but none made after that day lacks it either.
     assert opens["205885:ORIG:1", "TA", "2017-11-21"] == _utc(2017, 11, 30, 4, 59, 59, 999999)
-    # Xinyue's example: Fri 2019-03-29, 5th business day Fri 2019-04-05, end of day New York (daylight time).
+    # The plan review's example: Fri 2019-03-29, 5th business day Fri 2019-04-05, end of day New York
+    # (daylight time).
     assert opens["205885:ORIG:1", "AP", "2019-03-29"] == _utc(2019, 4, 6, 3, 59, 59, 999999)
     # Fri 2017-10-20: 5th business day Fri 2017-10-27.
     assert opens["210816:ORIG:1", "AP", "2017-10-20"] == _utc(2017, 10, 28, 3, 59, 59, 999999)
@@ -200,6 +204,27 @@ def test_a_date_moved_backwards_opens_at_the_first_copy_that_has_it(tmp_path: Pa
     assert (original.payload["status_date"], original.available_at) == (
         "2017-10-20", _utc(2017, 10, 28, 3, 59, 59, 999999))
     assert (moved.payload["status_date"], moved.available_at) == ("2017-08-22", _utc(2018, 4, 17, 18, 30))
+
+
+@pytest.mark.parametrize(("next_built", "opens"), [
+    # FDA served its 2025-01-14 build until at least 2025-02-07 (the Archive's last capture of it), so
+    # the row opens when the next copy, built 2025-02-25, became public: at its build time.
+    ((2025, 2, 25, 14, 30), _utc(2025, 2, 25, 19, 30)),
+    # A copy built before the older one's last capture was not posted yet: its first capture counts.
+    ((2025, 2, 4, 14, 30), _utc(2025, 2, 27, 3, 37, 59)),
+])
+def test_a_copy_still_served_after_the_rule_time_holds_the_row_back(
+        tmp_path: Path, next_built: tuple[int, int, int, int, int], opens: datetime) -> None:
+    """The last capture of a copy, not its build time, shows the row was still missing. By the rule
+    alone, Mon 2025-01-13 opens at the end of Tue 2025-01-21 (Mon 2025-01-20 is MLK Day and
+    Inauguration Day), two weeks before the Archive saw FDA still serving the file without it."""
+    frozen = _copy(tmp_path, "20250126204337", (2025, 1, 14, 14, 30), {"900001": ("AP", "2019-03-08")},
+                   seen_until="20250207034428")
+    later = _copy(tmp_path, "20250227033759", next_built,
+                  {"900001": ("AP", "2019-03-08"), "900002": ("AP", "2025-01-13")})
+    run = DrugsAtFdaActionsAdapter(tmp_path, {"copies": [frozen, later]}).run(run_id="frozen")
+    (action,) = _versions(run, "900002:ORIG:1")
+    assert action.available_at == opens and action.availability.precision == "exact"
 
 
 def test_application_fields_come_from_the_first_copy_after_the_action(tmp_path: Path) -> None:
@@ -317,6 +342,8 @@ def test_acquire_takes_one_copy_per_change_and_todays_file_and_the_adapter_reads
     assert [c["filename"] for c in chosen["copies"]] == [
         f"wayback/{old_copy}/drugsatfda.zip", f"wayback/{new_copy}/drugsatfda.zip", "today/drugsatfda.zip"]
     assert [c["stamp"] for c in chosen["copies"][:2]] == [old_copy, new_copy] and chosen["unserved"] == []
+    # The revisit is not fetched, but it shows FDA still served the same bytes then.
+    assert [c["seen_until"] for c in chosen["copies"]] == [old_copy, "20190417120000", chosen["copies"][2]["stamp"]]
     assert copy_url("20190417120000", NEW_URL) not in asked          # the revisit is never fetched
     run = DrugsAtFdaActionsAdapter(tmp_path, chosen).run(run_id="acquired")
     assert not run.gaps
