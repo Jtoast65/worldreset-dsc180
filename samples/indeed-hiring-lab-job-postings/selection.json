@@ -1,0 +1,84 @@
+{
+  "repository": "https://github.com/hiring-lab/job_postings_tracker",
+  "branch": "master",
+  "commits_named": [
+    "17210ea",
+    "1f4c96f",
+    "91c26e5",
+    "71a02cf",
+    "e9f7503"
+  ],
+  "commits": [
+    {
+      "commit": "17210ea489bc03a4a15b137dbe891c791f3cb4a4",
+      "committed_at": "2020-06-10T15:23:34Z",
+      "files": [
+        {
+          "path": "US/postings_trend_US.csv",
+          "status": "A",
+          "filename": "US/postings_trend_US.csv@17210ea"
+        }
+      ]
+    },
+    {
+      "commit": "1f4c96f8b429e9e82cc5e8e769059e6134983a07",
+      "committed_at": "2020-06-18T16:45:38Z",
+      "files": [
+        {
+          "path": "US/postings_trend_US.csv",
+          "status": "M",
+          "filename": "US/postings_trend_US.csv@1f4c96f"
+        }
+      ]
+    },
+    {
+      "commit": "91c26e5ef4edc9ab3b36fc4926837b8ed835bb0c",
+      "committed_at": "2020-07-21T22:33:58Z",
+      "files": [
+        {
+          "path": "US/YoY_postings_trend_ratio_US.csv",
+          "status": "A",
+          "filename": "US/YoY_postings_trend_ratio_US.csv@91c26e5"
+        },
+        {
+          "path": "US/postings_trend_US.csv",
+          "status": "D"
+        }
+      ]
+    },
+    {
+      "commit": "71a02cfa0cb4b59d4a82ca0b9fef84e2122db9c1",
+      "committed_at": "2021-02-04T19:02:41Z",
+      "files": [
+        {
+          "path": "US/YoY_postings_trend_ratio_US.csv",
+          "status": "D"
+        },
+        {
+          "path": "US/aggregate_job_postings_US.csv",
+          "status": "A",
+          "filename": "US/aggregate_job_postings_US.csv@71a02cf"
+        }
+      ]
+    },
+    {
+      "commit": "e9f75036cdb3c1a80734d66bfd1cd7fc4ce4693c",
+      "committed_at": "2021-02-10T18:55:36Z",
+      "files": [
+        {
+          "path": "US/aggregate_job_postings_US.csv",
+          "status": "M",
+          "filename": "US/aggregate_job_postings_US.csv@e9f7503"
+        }
+      ]
+    }
+  ],
+  "countries": [
+    "US"
+  ],
+  "kinds": [
+    "postings_trend",
+    "YoY_postings_trend_ratio",
+    "aggregate_job_postings"
+  ]
+}

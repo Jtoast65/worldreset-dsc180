@@ -1,0 +1,39 @@
+# Indeed Hiring Lab job postings index (`indeed-hiring-lab-job-postings`)
+
+Indeed Hiring Lab's daily index of job postings on Indeed, for eleven countries and the euro area, national and by occupational sector, read from its public GitHub repository [hiring-lab/job_postings_tracker](https://github.com/hiring-lab/job_postings_tracker). Hiring Lab rewrites the CSV files in place with each weekly update, so the repository's history is the only record of what was printed when: one Record is one value as one commit printed it. Archetype `numeric_releases`.
+
+## Records
+
+- `payload_kind` is `observation`. The payload holds `country` (Indeed's code: US, CA, GB, AU, DE, FR, IE, ES, IT, NL, EA), `country_name`, `sector` (the file's `display_name`; `all` on national rows), `measure`, `postings` (`total` or `new`), `date` (the day measured), `value` and `value_nsa` as printed, `unit`, `column` (the printed value columns), and `commit`, `committed_at`, `file` and `url` (the file at that commit on GitHub).
+- `measure` is `index` for `CC/aggregate_job_postings_CC.csv` (from 2021-02-04) and `CC/job_postings_by_sector_CC.csv` (from 2021-05-27), and `trend` for the old method's files: `CC/postings_trend_CC.csv` and `CC/new_postings_trend_CC.csv` (2020-06-10 to 2020-07-21), renamed `CC/YoY_postings_trend_ratio_CC.csv` and `CC/YoY_new_postings_trend_ratio_CC.csv` (to 2021-02-04, when the index replaced them). Both are kept, never spliced.
+- `unit` says what the numbers are, from the column names: `% change since 2020-02-01` (the index files to 2022-12-12, `pct_chng_feb_1`, with `seasonally_adjusted_` and `non_seasonally_adjusted_` columns from 2022), then `index, 2020-02-01 = 100` (`indeed_job_postings_index_SA` in `value`, `..._NSA` in `value_nsa`; the sector files print one index); `% change in the postings trend since 2020-02-01` for `trend`. The 2022-12-12 rescale to an index changes every value, so it is a version of every row.
+- `logical_key` is `<country>:<sector>:<measure>:<postings>:<date>`; `vintage_key` is the commit's first 7 characters, and `native_order` its time. `record_id` is `indeed-hiring-lab-job-postings:<logical_key>:<commit>`.
+- **Versions** (`versions: "replace"`, `version_fields: ["commit"]`): the Adapter walks the commits of `master`'s first-parent line oldest first and keeps each key's latest print. A row is a Record when its key is new or its `value`, `value_nsa` or `unit` differs from that print, so a weekly update makes Records for its new days and for every day it revised, and each of the 18 rewrites of history (and the 2022-12-12 rescale) makes one for every value it changed. Values are compared as printed, so a reprint of the same number with more decimals (2021-02-10 after 2021-02-04) is a version too. No tag marks a methodology: the per-commit versions show every change. A search shows the latest version visible; `commit` shows one update's values.
+- An unchanged row makes nothing: the 2021-03-09 commits that deleted every file and added it back, the 2020-07-21 rename of the trend files, and a file that moves to new column names with the same numbers. A deleted file (France's files, for one) ends its series: its rows stay as last printed, and no tombstone hides them.
+- Search: the Source is a table; `naming` groups one series by `country`, `sector`, `measure` and `postings` (`postings` is added to the key Xinyue gave, so that total and new postings are separate series).
+
+## Available-at
+
+- A Record opens at the time its commit reached `master` (precision `exact`, basis `direct_public_time`; reference the commit URL, the file and the capture's SHA-256): the committer time of the commit on the first-parent line, which is the merge commit for a pull request and the commit itself for a push straight to `master`. `git log --first-parent` lists exactly these.
+- Evidence: the repository's history. A pull request's own commits are made before its merge (13:54 and 13:58 New York for pull request #7, merged 14:02:41 on 2021-02-04; up to 167 hours before in other pull requests) and were not on `master` until the merge, so they are never the gate. GitHub serves a repository's default branch publicly the moment a merge lands.
+- Never the gate: the `date` column (the day measured, published days later), GitHub's `updated_at`, a file's download time, or a pull request branch's commit times. The push-event check and the Wayback fallback of the first plan are dropped (Xinyue, 2026-11-28): GitHub keeps push events only a few weeks, and the Archive holds almost no copies of the raw files before 2026.
+- Limit: committer times are set by the client that made the commit. A merge made on github.com gets GitHub's own clock; a commit pushed straight to `master` from a laptop carries the laptop's clock. No commit in the window has a time before its parent's.
+
+## Selection and Raw captures
+
+- `acquire.py` clones the repository's history only (`git clone --filter=blob:none`, under `data/cache/`), lists `master`'s first-parent commits with the files each one added, changed or deleted against its first parent (`git log --first-parent --diff-merges=first-parent --raw --no-renames`, so a rename is a deletion and an addition), and downloads every tracked file at every commit that adds or changes it from `https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/<sha>/<path>`, about one file a second. Each capture is `<path>@<sha7>` with its `.capture.json` sidecar. No account or contact is needed.
+- The selection the Adapter reads: `{"repository", "branch", "commits": [{"commit": <sha>, "committed_at": <UTC>, "files": [{"path", "status": "A"|"M"|"D", "filename"}]}]}`, plus `start_day`/`end_day` (UTC days of the commit times; such a run states a frontier) or the `commits_named`, and optional `countries` and `kinds`. The backfill is `{"start_day": "2020-06-10", "end_day": "2026-08-31"}`: about 376 commits and 11 countries' national and sector files.
+- The sample (`SAMPLE`, 120 KB in `samples/indeed-hiring-lab-job-postings/`): the US national files at `17210ea` (2020-06-10, the first trend file), `1f4c96f` (2020-06-18), `91c26e5` (2020-07-21, the rename, which revised 43 days), `71a02cf` (pull request #7, the first index file) and `e9f7503` (2021-02-10).
+
+## License and use
+
+- `license_tag`: `indeed-hiring-lab:cc-by-4.0:attribute-indeed-hiring-lab`.
+- The repository's README and LICENSE: "The data generated by Indeed Hiring Lab are available under the Creative Commons Attribution 4.0 International License … freely available for public use, as long as Indeed Hiring Lab is cited as a source." [README](https://github.com/hiring-lab/job_postings_tracker#licence), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Read 2026-12-01.
+- All seven internal uses in [DATA-LICENSES.md](../../../../DATA-LICENSES.md) are allowed under CC BY 4.0; what binds them is attribution: cite Indeed Hiring Lab, keep the licence named, and say that values were compared across commits (each Record keeps its file's URL at its commit).
+
+## Gaps and limits
+
+- A file that cannot be read becomes a `file_unreadable` Gap and the rows it printed keep their earlier print: an unknown header (a new value column), a row whose country is not the folder's, a row with the wrong number of cells, or a key printed twice with different values. Two files of one commit printing one observation differently are a `rows_disagree_with_another_file` Gap for the second.
+- Not read: the metro, state, province, region and city files, the 2020 category and wage-tier files, `metro_indexed` and the `*_pct_gap_in_trend` files, and two stray `aggregate_job_postings_*.csv` committed at the repository's root.
+- No as-of data exists before 2020-06-10: the first commit with data prints values back to 2020-02-01, and they open at 2020-06-10.
+- The sample has only US national rows; sector rows are checked in the synthetic tests.
