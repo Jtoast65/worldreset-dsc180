@@ -192,6 +192,15 @@ EXAMPLES = (
     Example("rotten-tomatoes-scores", "Oppenheimer", _at("2024-06-03T06:00:00Z"),
             "rotten-tomatoes-scores:m/oppenheimer_2023:2024-06-03T05:54:31Z",
             _at("2024-06-03T05:54:31Z")),
+    # US postings trend of 2020-06-05, first printed 2020-06-18 and revised by the renamed file
+    # of 2020-07-21, which opens at that commit's time.
+    Example("indeed-hiring-lab-job-postings", "Indeed job postings US all trend total 2020-06-05",
+            _at("2020-07-21T22:34:00Z"), "indeed-hiring-lab-job-postings:US:all:trend:total:2020-06-05:91c26e5",
+            _at("2020-07-21T22:33:58Z")),
+    # The US AI share of 2019-01-29 as pull request #1 (merged 2024-05-15) revised it.
+    Example("indeed-hiring-lab-ai-tracker", "Indeed AI tracker US share of job postings AI 2019-01-29",
+            _at("2024-05-15T13:53:00Z"), "indeed-hiring-lab-ai-tracker:US:AI:all:2019-01-29:1202f32",
+            _at("2024-05-15T13:52:03Z")),
 )
 
 

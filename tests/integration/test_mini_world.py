@@ -53,6 +53,8 @@ EXPECTED = {
     "cbo-projections-archive-budget": (10188, 1, "2020-03-20T03:59:59.999999Z", "2023-10-17T03:59:59.999999Z"),
     "cbo-projections-archive-economic": (12810, 3, "2020-02-05T04:59:59.999999Z", "2025-09-13T03:59:59.999999Z"),
     "drugs-at-fda-actions": (5, 0, "2017-01-19T04:59:59.999999Z", "2026-11-26T19:30:06Z"),
+    "indeed-hiring-lab-job-postings": (1105, 0, "2020-06-10T15:23:34Z", "2021-02-10T18:55:36Z"),
+    "indeed-hiring-lab-ai-tracker": (2895, 0, "2024-04-29T18:27:56Z", "2024-05-15T13:52:03Z"),
 }
 
 

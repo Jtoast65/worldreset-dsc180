@@ -1,0 +1,42 @@
+{
+  "repository": "https://github.com/hiring-lab/ai-tracker",
+  "branch": "main",
+  "commits_named": [
+    "963076f",
+    "1202f32"
+  ],
+  "commits": [
+    {
+      "commit": "963076f54214d0b8de7bf72c12bb46b65c637575",
+      "committed_at": "2024-04-29T18:27:56Z",
+      "files": [
+        {
+          "path": "AI_posting_2024-03-31_clean.csv",
+          "status": "A",
+          "filename": "AI_posting_2024-03-31_clean.csv@963076f"
+        }
+      ]
+    },
+    {
+      "commit": "1202f32d29222dbf14ae1baa3c85b3e481a7cb28",
+      "committed_at": "2024-05-15T13:52:03Z",
+      "files": [
+        {
+          "path": "AI_posting_2024-03-31_clean.csv",
+          "status": "D"
+        },
+        {
+          "path": "AI_posting_2024-04-30_clean.csv",
+          "status": "A",
+          "filename": "AI_posting_2024-04-30_clean.csv@1202f32"
+        }
+      ]
+    }
+  ],
+  "measures": [
+    "AI"
+  ],
+  "countries": [
+    "US"
+  ]
+}
