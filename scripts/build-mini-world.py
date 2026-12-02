@@ -192,6 +192,10 @@ EXAMPLES = (
     Example("rotten-tomatoes-scores", "Oppenheimer", _at("2024-06-03T06:00:00Z"),
             "rotten-tomatoes-scores:m/oppenheimer_2023:2024-06-03T05:54:31Z",
             _at("2024-06-03T05:54:31Z")),
+    # The FOMC's 75 bp hike of 2022-06-15, released at 2:00 p.m. New York.
+    Example("fed-fomc", "FOMC statement raise target range federal funds rate inflation Ukraine",
+            _at("2022-06-15T18:05:00Z"), "fed-fomc:monetary20220615a:first_print",
+            _at("2022-06-15T18:00:00Z")),
 )
 
 

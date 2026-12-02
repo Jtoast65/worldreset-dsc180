@@ -1,0 +1,54 @@
+{
+  "start_day": "2019-08-21",
+  "end_day": "2022-06-15",
+  "days": [
+    "2019-08-21",
+    "2020-03-15",
+    "2022-05-04",
+    "2022-06-15"
+  ],
+  "release_day_copies": false,
+  "listing": "listing/ne-press-20261202T000936.420665Z.json",
+  "pages": {
+    "/newsevents/pressreleases/monetary20190821a.htm": {
+      "file": "pages/newsevents/pressreleases/monetary20190821a.htm",
+      "copy": null
+    },
+    "/monetarypolicy/fomcminutes20190731.htm": {
+      "file": "pages/monetarypolicy/fomcminutes20190731.htm",
+      "copy": null
+    },
+    "/newsevents/pressreleases/monetary20200315a.htm": {
+      "file": "pages/newsevents/pressreleases/monetary20200315a.htm",
+      "copy": null
+    },
+    "/newsevents/pressreleases/monetary20200315a1.htm": {
+      "file": "pages/newsevents/pressreleases/monetary20200315a1.htm",
+      "copy": null
+    },
+    "/newsevents/pressreleases/monetary20220504a.htm": {
+      "file": "pages/newsevents/pressreleases/monetary20220504a.htm",
+      "copy": null
+    },
+    "/newsevents/pressreleases/monetary20220504a1.htm": {
+      "file": "pages/newsevents/pressreleases/monetary20220504a1.htm",
+      "copy": null
+    },
+    "/newsevents/pressreleases/monetary20220615a.htm": {
+      "file": "pages/newsevents/pressreleases/monetary20220615a.htm",
+      "copy": null
+    },
+    "/newsevents/pressreleases/monetary20220615a1.htm": {
+      "file": "pages/newsevents/pressreleases/monetary20220615a1.htm",
+      "copy": null
+    },
+    "/newsevents/pressreleases/monetary20220615b.htm": {
+      "file": "pages/newsevents/pressreleases/monetary20220615b.htm",
+      "copy": null
+    },
+    "/monetarypolicy/fomcprojtabl20220615.htm": {
+      "file": "pages/monetarypolicy/fomcprojtabl20220615.htm",
+      "copy": null
+    }
+  }
+}
