@@ -192,6 +192,10 @@ EXAMPLES = (
     Example("rotten-tomatoes-scores", "Oppenheimer", _at("2024-06-03T06:00:00Z"),
             "rotten-tomatoes-scores:m/oppenheimer_2023:2024-06-03T05:54:31Z",
             _at("2024-06-03T05:54:31Z")),
+    # Election day 2020 on the IEM's winner-takes-all market, open at the end of the day in Iowa City.
+    Example("iem-markets", "PRES20_WTA DEM20_WTA", _at("2020-11-04T06:00:00Z"),
+            "iem-markets:PRES20_WTA:DEM20_WTA:2020-11-03", _at("2020-11-04T05:59:59.999999Z"),
+            filters={"payload_kind": "daily_price", "trade_day": "2020-11-03"}),
 )
 
 

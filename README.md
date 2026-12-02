@@ -151,6 +151,7 @@ a Source: `_reddit` holds the archive capture, page reading and time rules of bo
 | `treasury-rates` | numeric releases | [treasury_rates](src/worldreset/adapters/treasury_rates/README.md) |
 | `tsa-throughput` | numeric releases | [tsa_throughput](src/worldreset/adapters/tsa_throughput/README.md) |
 | `who-don` | event / record tables | [who_don](src/worldreset/adapters/who_don/README.md) |
+| `iem-markets` | prediction market prices | [iem_markets](src/worldreset/adapters/iem_markets/README.md) |
 
 Which Sources to build, who builds each and its Status are in the
 [Sources tab](https://docs.google.com/spreadsheets/d/1zPwYnjgffily-Ia6JLvOyrjvhm0O6R2zX9WHuZZIUy8/edit#gid=1749661697);

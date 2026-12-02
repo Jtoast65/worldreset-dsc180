@@ -1,0 +1,30 @@
+{
+  "start_day": "2017-01-01",
+  "end_day": "2026-08-31",
+  "markets": [
+    {
+      "slug": "pres20_wta",
+      "info": "info/pres20_wta.html",
+      "market": "PRES20_WTA",
+      "market_id": 384,
+      "prospectus": null,
+      "prices": {
+        "2020-11": "prices/384/2020-11.html"
+      }
+    },
+    {
+      "slug": "2026-u-s-congressional-control-winner-takes-all-market",
+      "info": "info/2026-u-s-congressional-control-winner-takes-all-market.html",
+      "market": "Congress26",
+      "market_id": 442,
+      "prospectus": "prospectus/2026-u-s-congressional-control-winner-takes-all-market.html",
+      "prices": {
+        "2025-11": "prices/442/2025-11.html"
+      }
+    }
+  ],
+  "probed": [],
+  "lists": {},
+  "wayback": false,
+  "named": true
+}
