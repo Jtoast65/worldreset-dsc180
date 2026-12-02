@@ -192,6 +192,18 @@ EXAMPLES = (
     Example("rotten-tomatoes-scores", "Oppenheimer", _at("2024-06-03T06:00:00Z"),
             "rotten-tomatoes-scores:m/oppenheimer_2023:2024-06-03T05:54:31Z",
             _at("2024-06-03T05:54:31Z")),
+    # The JOLTS total private job openings level for December 2025 as the release of 2026-02-05 printed it.
+    Example("bls-labour-programs-jolts", "JOLTS job openings level Total private seasonally adjusted",
+            _at("2026-02-05T15:05:00Z"),
+            "bls-labour-programs-jolts:job openings|industry|total private|level|seasonally adjusted:2025-12:2026-02-05:first_print",
+            _at("2026-02-05T15:00:00Z"),
+            filters={"payload_kind": "release_table", "series": "job openings|industry|total private|level|seasonally adjusted",
+                     "period": "2025-12"}),
+    # The May 2024 national median annual wage, released 2025-04-02 at 10:00 a.m. Eastern.
+    Example("bls-labour-programs-oews", "OEWS All Occupations annual median wage May 2024",
+            _at("2025-04-02T14:05:00Z"), "bls-labour-programs-oews:2024:00-0000:A_MEDIAN",
+            _at("2025-04-02T14:00:00Z"),
+            filters={"payload_kind": "release_table", "occupation_code": "00-0000", "measure": "a_median"}),
 )
 
 
