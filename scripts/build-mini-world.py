@@ -192,6 +192,10 @@ EXAMPLES = (
     Example("rotten-tomatoes-scores", "Oppenheimer", _at("2024-06-03T06:00:00Z"),
             "rotten-tomatoes-scores:m/oppenheimer_2023:2024-06-03T05:54:31Z",
             _at("2024-06-03T05:54:31Z")),
+    # BTOS 202520, the last period of the original AI wording, published 2025-10-09.
+    Example("census-btos", "business use Artificial Intelligence producing goods services",
+            _at("2025-10-10T04:00:00Z"), "census-btos:national:US:969b8054b2:yes:202520",
+            _at("2025-10-10T03:59:59.999999Z"), filters={"period": "202520", "answer": "Yes"}),
 )
 
 
