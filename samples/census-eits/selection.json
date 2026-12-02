@@ -1,0 +1,22 @@
+{
+  "first_report": "2020-03",
+  "last_report": "2020-04",
+  "release_day_copies": false,
+  "listing": "listing/historic_releases-20261202.html",
+  "folder": "listing/marts-folder-20261202.html",
+  "release_dates": "listing/MARTSreleasedates-20261202.xlsx",
+  "reports": {
+    "2020-03": {
+      "pdf": "reports/adv2003.pdf",
+      "twin": "reports/rs2003.xls",
+      "copy": null,
+      "archive_listing": null
+    },
+    "2020-04": {
+      "pdf": "reports/adv2004.pdf",
+      "twin": "reports/rs2004.xls",
+      "copy": null,
+      "archive_listing": null
+    }
+  }
+}
