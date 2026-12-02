@@ -192,6 +192,10 @@ EXAMPLES = (
     Example("rotten-tomatoes-scores", "Oppenheimer", _at("2024-06-03T06:00:00Z"),
             "rotten-tomatoes-scores:m/oppenheimer_2023:2024-06-03T05:54:31Z",
             _at("2024-06-03T05:54:31Z")),
+    # April 2020 grocery sales, seasonally adjusted, in the advance report of 2020-05-15 08:30 New York.
+    Example("census-eits", "retail sales grocery stores", _at("2020-05-15T12:31:00Z"),
+            "census-eits:4451:2020-04:sa:2020-04", _at("2020-05-15T12:30:00Z"),
+            filters={"naics": "4451", "reference_month": "2020-04", "adjusted": True}),
 )
 
 
