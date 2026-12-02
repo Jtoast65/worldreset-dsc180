@@ -1,0 +1,22 @@
+{
+  "start_day": "2020-06-09",
+  "end_day": "2026-02-05",
+  "days": [
+    "2020-06-09",
+    "2026-02-05"
+  ],
+  "release_day_copies": false,
+  "listing": "listing/jolts-20261201.htm",
+  "releases": [
+    {
+      "release_day": "2020-06-09",
+      "archive": "archives/jolts_06092020.htm",
+      "copy": null
+    },
+    {
+      "release_day": "2026-02-05",
+      "archive": "archives/jolts_02052026.htm",
+      "copy": null
+    }
+  ]
+}
