@@ -1,0 +1,17 @@
+{
+  "periods": [
+    "202319",
+    "202520",
+    "202524"
+  ],
+  "levels": [
+    "national"
+  ],
+  "files": {
+    "ai_core": "files/AI Core Questions.xlsx",
+    "national": "files/National.xlsx"
+  },
+  "copies": {},
+  "supplement_listing": null,
+  "wayback": false
+}

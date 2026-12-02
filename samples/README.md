@@ -54,6 +54,7 @@ microsecond before the Record's Available-at. Any one Source runs on its own too
 | `rotten-tomatoes-scores` | 434 KB | 10 | 0 | 2017-06-10T15:30:39Z .. 2025-11-07T09:09:18Z | a film page in each score block layout, 2017–2025, each cut to the parts about the film: The Mummy's 2017 panel (Tomatometer 17, not Certified Fresh, beside an audience meter of 45); Dunkirk's late-2018 panel and its 2024-05-01 scorecard, whose JSON-LD rates the audience score, not the Tomatometer; Tenet's verified audience score of 2020; Oppenheimer the evening before release (no audience score) and on its first three days, each a version; its 2024-06-03 page, which also lists The Batman's audience score 87 beside its own 91; 2025-11-07, gzip-encoded on the wire, with the audience score's certified badge |
 | `cbo-projections-archive-budget` | 2.9 MB | 10,188 | 1: `values_before_correction_not_archived` | 2020-03-20T03:59:59.999999Z .. 2023-10-17T03:59:59.999999Z | three 51118 budget files, each opening at the end of the day its report's page (a Wayback copy, the publication the first sheet names) prints: 2020-03 (tables numbered 1 to 6, an "adjusted" sheet, a report of 2020-03-19 in a file named for March); 2021-02, whose note restores Table 1-6 on 2021-03-11, so that table opens then and the rest at the report day; 2023-05 and its later copy, whose note of 2023-10-16 corrects two fund names in Supplemental Table 2 (the line called Coronavirus Relief Fund: 17.598, then 6.0; 14 tombstones retract the wrong name "Coronavirus State and Local Fiscal Recovery Funds"); sections nested by indent, totals filed under the group they sum |
 | `cbo-projections-archive-economic` | 311 KB | 12,810 | 3: `values_before_correction_not_archived` | 2020-02-05T04:59:59.999999Z .. 2025-09-13T03:59:59.999999Z | 51135-2020-01, whose first copy's note of 2020-02-04 names no table, so the whole file opens at its end and the week from the report day is a Gap per sheet; 51135-2025-09, first archived five months after its report and written on the report day, opening at the end of that day; the growth and %-of-GDP rows under each variable; actual or projected from the cell shading |
+| `census-btos` | 1.2 MB | 12 | 1: `question_relabelled_in_first_copy_held` | 2023-10-27T03:59:59.999999Z .. 2025-10-10T03:59:59.999999Z | national AI rows of 202319 (opening with the first AI publication, 2023-10-26) and 202520 (the last of the original wording, from AI Core Questions.xlsx), each at the end of its publication day in New York; 202524 a Gap, because the only copy held is today's National.xlsx with the later "Super Intelligence (SI)" label |
 | total | 21.3 MB (11.3 MB gzipped) | 68,439 | 25 | | |
 
 Each Source card (`src/worldreset/adapters/<package>/README.md`) explains its rules and Gap
@@ -257,6 +258,9 @@ sections give the exact requests.
   of 56020 and 61236; and each file's and page's CDX listing. These files' document properties
   name no one; the files of 2017-2020, 2023-02 and 2025-01 name their authors, so they are left
   out (the tests read 2019-08's and 2020-01's repost notes as text).
+- `census-btos`: `National.xlsx` and `AI Core Questions.xlsx` from
+  `https://www.census.gov/hfp/btos/downloads/`, captured 2026-12-02 with `acquire.py`'s `SAMPLE` and
+  `wayback: false`.
 
 ## Licenses and attribution
 
@@ -325,3 +329,5 @@ of `samples/`.
   scores and credits; the scores are facts. Keep each copy's Wayback URL. Do not fetch
   rottentomatoes.com.
 - `drugs-at-fda-actions`: FDA's website content is in the public domain and may be reused freely without permission. All seven internal uses are approved. [Source card](../src/worldreset/adapters/drugs_at_fda_actions/README.md)
+- `census-btos`: Census Bureau data are U.S. Government works, not subject to copyright; cite
+  the Census Bureau as the source.
