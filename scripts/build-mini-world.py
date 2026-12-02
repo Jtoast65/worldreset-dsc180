@@ -192,6 +192,10 @@ EXAMPLES = (
     Example("rotten-tomatoes-scores", "Oppenheimer", _at("2024-06-03T06:00:00Z"),
             "rotten-tomatoes-scores:m/oppenheimer_2023:2024-06-03T05:54:31Z",
             _at("2024-06-03T05:54:31Z")),
+    # GISTEMP's October 2026 anomaly in today's table, the first copy held (no Wayback copy from the cloud).
+    Example("nasa-gistemp", "GISTEMP global temperature anomaly", _at("2026-12-02T01:07:35Z"),
+            "nasa-gistemp:2026-10:2026-10", _at("2026-12-02T01:07:34.687115Z"),
+            filters={"month": "2026-10"}),
 )
 
 

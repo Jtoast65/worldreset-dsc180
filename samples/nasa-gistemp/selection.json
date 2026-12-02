@@ -1,0 +1,18 @@
+{
+  "start_day": "2017-01-01",
+  "end_day": "2026-12-02",
+  "months": [
+    "2019-06",
+    "2023-07",
+    "2026-10"
+  ],
+  "today": {
+    "v4_txt": "files/v4_txt/GLB.Ts+dSST.txt",
+    "v4_csv": "files/v4_csv/GLB.Ts+dSST.csv",
+    "release_dates": "files/release_dates.html"
+  },
+  "copies": [],
+  "release_dates": [],
+  "listings": {},
+  "wayback": false
+}
