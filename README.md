@@ -289,7 +289,8 @@ and its review results go under [question_sets/](question_sets/README.md).
 
 The provisional Politics QA vertical slice is documented in
 [`docs/qa-pipeline-v0.md`](docs/qa-pipeline-v0.md). It generates and reviews pipeline-private QA
-candidates without enabling QA in the accepted Question format.
+candidates without enabling QA in the accepted Question format. See the
+[November pilot reproduction instructions](docs/qa-pilot-reproduction.md) for saved-run analysis.
 
 ## Agent research Tools
 
