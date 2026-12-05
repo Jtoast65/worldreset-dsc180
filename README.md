@@ -93,6 +93,60 @@ uv run python -m worldreset.clients.cli browse --source-id reddit-comment-bundle
 WORLDRESET_AS_OF=2019-06-16T00:00:00Z uv run python -m worldreset.clients.mcp   # MCP over stdio
 ```
 
+## Reproducing our Q1 results
+
+Our Q1 project has two results: a baseline forecasting pilot and the Politics QA question
+pilot. Both run from the repository root after the Quick start setup (`uv sync --dev`, Python
+3.11+). The baseline pilot needs no download and no API keys.
+
+### Baseline pilot: two naive forecasters
+
+The pilot generates quant Questions from the Treasury par yield and ECB exchange rate samples
+(the value 1, 3 and 5 business days ahead), then scores two naive forecasters, a random walk and
+climatology, with mean pinball loss. Every read goes through the time-gated HTTP API.
+
+1. Build the mini world from `samples/` (no download):
+
+   ```bash
+   uv run python scripts/build-mini-world.py --data-root /tmp/mini-world
+   ```
+
+2. Serve it, in a first terminal:
+
+   ```bash
+   export WORLDRESET_DATA_ROOT=/tmp/mini-world WORLDRESET_API_KEY=dev-key
+   export WORLDRESET_RETRIEVERS='{"forecast-news": "exact-bm25"}'
+   uv run python -m worldreset.api
+   ```
+
+3. In a second terminal, generate the Questions and score the forecasters:
+
+   ```bash
+   uv run python scripts/generate_pilot_questions.py --out pilot_questions.jsonl
+   uv run python scripts/baseline_pilot.py pilot_questions.jsonl --out losses.csv
+   ```
+
+The first command writes 194 treasury-rates and 93 ecb-fx Questions. The second prints mean
+pinball loss per Treasury tenor and per currency for both forecasters, and writes every
+per-forecast loss to `losses.csv`. `uv run pytest -q tests/test_baseline_pilot.py` tests the
+pilot without a server.
+
+### Politics QA pilot
+
+[docs/qa-pilot-reproduction.md](docs/qa-pilot-reproduction.md) gives the full steps and the
+expected counts. The summary of the saved November run makes no model requests:
+
+```bash
+python3 scripts/summarize-qa-pilot.py data/questions/politics-qa-pilots-2026-11-10
+```
+
+The saved pilot bundle is not in git (`data/` is git-ignored); ask the pilot owner for it. Without
+it, this test runs the whole pipeline with a fake model and fake reviews:
+
+```bash
+uv run pytest -q tests/question_pipeline/test_qa_pipeline.py::test_end_to_end_fake_run_outputs_twenty_candidates_and_five_selections
+```
+
 ## Layout
 
 ```
