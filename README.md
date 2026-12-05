@@ -333,6 +333,11 @@ and what is to be built, one module per stage. Its dependencies go in the `quest
 never depends on them. Working files go under the git-ignored `data/questions/`; an accepted set
 and its review results go under [question_sets/](question_sets/README.md).
 
+The provisional Politics QA vertical slice is documented in
+[`docs/qa-pipeline-v0.md`](docs/qa-pipeline-v0.md). It generates and reviews pipeline-private QA
+candidates without enabling QA in the accepted Question format. See the
+[November pilot reproduction instructions](docs/qa-pilot-reproduction.md) for saved-run analysis.
+
 ## Agent research Tools
 
 The MCP server exposes three Tools. The launcher binds the As-of time; no Tool lets the model set it.
